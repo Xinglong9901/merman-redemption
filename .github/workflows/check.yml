@@ -1,5 +1,5 @@
 name: 验证游戏
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -16,3 +16,26 @@ jobs:
       - run: git diff --exit-code -- public/assets/campaign
       - run: npm test -- --maxWorkers=1
       - run: npm run build
+      - name: 上传游戏页面
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: game
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 发布试玩地址
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,5 +1,7 @@
 # 莫尔曼的救赎
 
+[直接在浏览器里玩](https://xinglong9901.github.io/merman-redemption/)
+
 基于旧 Windows 正式发布包恢复的 Three.js / TypeScript 静态网页游戏。原 Unity 工程和发布包保持只读。
 
 完整流程：开始／继续 → 五页原版序章（黑幕独白及三张信纸）→ 来访、工厂、自由、渎职、重逢 → 约29秒原版结局 → 旅途完成面板。不含独立教学关卡。
@@ -25,7 +27,7 @@ npm run build
 npm run preview
 ```
 
-`dist/` 为可迁移的纯静态发布包。部署时复制目录中的全部游戏文件，保留子目录和中文文件名。正式站的托管配置位于 `.openai/hosting.json`；自行托管只需静态文件。选择支持 WebGL2 的浏览器打开。
+`main` 分支更新并通过测试后，GitHub Actions 会将 `dist/` 发布到上方的试玩地址。自行托管时复制此目录中的全部游戏文件，保留子目录和中文文件名。选择支持 WebGL2 的浏览器打开。
 
 只想玩的朋友可以从 [Releases](https://github.com/Xinglong9901/merman-redemption/releases) 下载 `merman-five-chapters.zip`。完整解压后，在有 `index.html` 的目录运行 `python -m http.server 8000 --bind 127.0.0.1`，打开 `http://127.0.0.1:8000/`。这条路径需要 Python 3，下载完成后可断网游玩，关闭终端即可停止。
 
