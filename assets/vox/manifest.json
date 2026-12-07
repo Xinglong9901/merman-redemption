@@ -1,0 +1,1930 @@
+{
+  "generatedAt": "2026-08-27T18:01:00.562Z",
+  "assets": [
+    {
+      "id": "level-3-files-dao-vox-dao-2-0-mini-items-box-a4247e71",
+      "source": "Assets/Level-3-Files-dao/vox-dao-2.0/mini_items_box.vox",
+      "sha256": "0a161ff72b7ccd51ca52fdff638fd47ee425cd7ac56a066f4673ba05f019c664",
+      "output": "assets/vox/level-3-files-dao-vox-dao-2-0-mini-items-box-a4247e71.glb",
+      "voxelCount": 33516,
+      "vertices": 6564,
+      "triangles": 3282,
+      "quads": 1641,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -17,
+          0,
+          -16
+        ],
+        "max": [
+          17,
+          34,
+          18
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-files-huge-tree-65fb9cdb",
+      "source": "Assets/Level-4-Files/vox files/huge tree.vox",
+      "sha256": "cee1bade125e82bd67e52fb6e6c25c3720fd887882794e7ce381385bf4b8a2fd",
+      "output": "assets/vox/level-4-files-vox-files-huge-tree-65fb9cdb.glb",
+      "voxelCount": 12444,
+      "vertices": 17384,
+      "triangles": 8692,
+      "quads": 4346,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          50,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-files-little-tree1-558b62d2",
+      "source": "Assets/Level-4-Files/vox files/little tree1.vox",
+      "sha256": "6f8f16031b5f15de2d6e79cf5ca72c553be9e4f9a16c0f64f7a82543595852d5",
+      "output": "assets/vox/level-4-files-vox-files-little-tree1-558b62d2.glb",
+      "voxelCount": 5101,
+      "vertices": 5528,
+      "triangles": 2764,
+      "quads": 1382,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          33,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-12-2-zf1-plain-5d540753",
+      "source": "Assets/Level-4-Files/vox-12.2/zf1-plain.vox",
+      "sha256": "727ec27ac4e98e627550087fac9bee94232ffd7cd11e21b87dbae970d6a3439f",
+      "output": "assets/vox/level-4-files-vox-12-2-zf1-plain-5d540753.glb",
+      "voxelCount": 186229,
+      "vertices": 16564,
+      "triangles": 8282,
+      "quads": 4141,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          80,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-12-2-zf1-f6d64eeb",
+      "source": "Assets/Level-4-Files/vox-12.2/zf1.vox",
+      "sha256": "65445c433ea6ead6a9e472459a2d92b5e70a6d865f7d1af55b4dc0212bae9304",
+      "output": "assets/vox/level-4-files-vox-12-2-zf1-f6d64eeb.glb",
+      "voxelCount": 168217,
+      "vertices": 31124,
+      "triangles": 15562,
+      "quads": 7781,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          80,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-12-2-zf2-3c733266",
+      "source": "Assets/Level-4-Files/vox-12.2/zf2.vox",
+      "sha256": "0f3b2c25903d02e55bedc1b9b9409f7faa659b48fa7bca2d4084bf4cb779caf5",
+      "output": "assets/vox/level-4-files-vox-12-2-zf2-3c733266.glb",
+      "voxelCount": 177550,
+      "vertices": 28248,
+      "triangles": 14124,
+      "quads": 7062,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          80,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-12-2-zpo-new-1-new-ac485615",
+      "source": "Assets/Level-4-Files/vox-12.2/zpo-new(1)new.vox",
+      "sha256": "95e2dd6272e1d81dd6a79e5305b3b8504714631c6baa573b856374695628aaa6",
+      "output": "assets/vox/level-4-files-vox-12-2-zpo-new-1-new-ac485615.glb",
+      "voxelCount": 106627,
+      "vertices": 1392,
+      "triangles": 696,
+      "quads": 348,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          78,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-a2-5bee691f",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/a2.vox",
+      "sha256": "81e4ff44341b53a27155dfb38b21614d1429ef6c09ac56dbd55fd3d5e971fc6a",
+      "output": "assets/vox/level-4-files-vox-han-11-30-a2-5bee691f.glb",
+      "voxelCount": 354000,
+      "vertices": 32728,
+      "triangles": 16364,
+      "quads": 8182,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -50,
+          0,
+          -50
+        ],
+        "max": [
+          50,
+          73,
+          50
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-b-bc0ff801",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/b.vox",
+      "sha256": "9d556baf74317f3cbae69dab46aa069542c089c087a4b7e5f780b30a48db7013",
+      "output": "assets/vox/level-4-files-vox-han-11-30-b-bc0ff801.glb",
+      "voxelCount": 245058,
+      "vertices": 31660,
+      "triangles": 15830,
+      "quads": 7915,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -50,
+          0,
+          -50
+        ],
+        "max": [
+          50,
+          80,
+          50
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-c-04dd4a0b",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/c.vox",
+      "sha256": "0b0e128de4f70c8374fb286c5f3e83608c1f26f070eb344bd14bc33c3bd0bef7",
+      "output": "assets/vox/level-4-files-vox-han-11-30-c-04dd4a0b.glb",
+      "voxelCount": 421360,
+      "vertices": 37140,
+      "triangles": 18570,
+      "quads": 9285,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -50,
+          0,
+          -50
+        ],
+        "max": [
+          50,
+          80,
+          50
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-cliff-new-1-6c5b1d2f",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/cliff-new 1.vox",
+      "sha256": "0c422dbb7c05015fc29226dd40c14f55d84077d592ccabf18467ad8daf06a744",
+      "output": "assets/vox/level-4-files-vox-han-11-30-cliff-new-1-6c5b1d2f.glb",
+      "voxelCount": 76378,
+      "vertices": 22812,
+      "triangles": 11406,
+      "quads": 5703,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          52,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-cliff-new-68597c6b",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/cliff-new.vox",
+      "sha256": "bbd78b65a3e98a75b1f3a1f7d9d5e753c1c279b514cf5010ec9ecac7a1de6b3c",
+      "output": "assets/vox/level-4-files-vox-han-11-30-cliff-new-68597c6b.glb",
+      "voxelCount": 140808,
+      "vertices": 34204,
+      "triangles": 17102,
+      "quads": 8551,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          70,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-d-6ecddcc4",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/d.vox",
+      "sha256": "b4fd3b10410c26ffaad5ff5773f455d4704c69d80daa5aa45d212086ae415416",
+      "output": "assets/vox/level-4-files-vox-han-11-30-d-6ecddcc4.glb",
+      "voxelCount": 279116,
+      "vertices": 19344,
+      "triangles": 9672,
+      "quads": 4836,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -50,
+          0,
+          -50
+        ],
+        "max": [
+          50,
+          69,
+          50
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-e1-54989225",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/e1.vox",
+      "sha256": "0f0aec35ea41fe95324af021be8197ab1faf0e8e25298c6909a2c5fe12ac980a",
+      "output": "assets/vox/level-4-files-vox-han-11-30-e1-54989225.glb",
+      "voxelCount": 312195,
+      "vertices": 24256,
+      "triangles": 12128,
+      "quads": 6064,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -50
+        ],
+        "max": [
+          25,
+          70,
+          50
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-f-94035dd8",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/f.vox",
+      "sha256": "d172756c3a1a37d6f82918ef630739160466cfe5cddec190cf6757183b554e2e",
+      "output": "assets/vox/level-4-files-vox-han-11-30-f-94035dd8.glb",
+      "voxelCount": 50000,
+      "vertices": 72,
+      "triangles": 36,
+      "quads": 18,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          20,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-g-3c5ad693",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/g.vox",
+      "sha256": "a1e46f1fc3bddfd3768dbacd5c4b83673db334cc7d079a21faa2fe3564fb5c76",
+      "output": "assets/vox/level-4-files-vox-han-11-30-g-3c5ad693.glb",
+      "voxelCount": 73356,
+      "vertices": 15896,
+      "triangles": 7948,
+      "quads": 3974,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          70,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-high-f-2faces-new-97c03462",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/high f 2faces-new.vox",
+      "sha256": "0d9d0d63e49c90adf26c508ee37e7ed32b616e4e202f1126a138dfc8b59d9efa",
+      "output": "assets/vox/level-4-files-vox-han-11-30-high-f-2faces-new-97c03462.glb",
+      "voxelCount": 158417,
+      "vertices": 11152,
+      "triangles": 5576,
+      "quads": 2788,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          70,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-high-f-hole2-new-44b0df9a",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/high f hole2-new.vox",
+      "sha256": "60dea9d70e6621800a96ffdb9b9a434928c0fcb1c78afc5443959341be8400e5",
+      "output": "assets/vox/level-4-files-vox-han-11-30-high-f-hole2-new-44b0df9a.glb",
+      "voxelCount": 158793,
+      "vertices": 12640,
+      "triangles": 6320,
+      "quads": 3160,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          74,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-high-f-b83c166b",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/high f.vox",
+      "sha256": "377d1c87be0d6cdaea1d18265f355a17659a5b0e2c0ffb87838a6979016a751b",
+      "output": "assets/vox/level-4-files-vox-han-11-30-high-f-b83c166b.glb",
+      "voxelCount": 175000,
+      "vertices": 56,
+      "triangles": 28,
+      "quads": 14,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          70,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-high-ground3-new-bf8d0bd4",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/high ground3-new.vox",
+      "sha256": "eb682a831b00957a6fc630aa60785839f07c412143f44671dc4198bc0d1a6b51",
+      "output": "assets/vox/level-4-files-vox-han-11-30-high-ground3-new-bf8d0bd4.glb",
+      "voxelCount": 166467,
+      "vertices": 6976,
+      "triangles": 3488,
+      "quads": 1744,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          70,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-mountain2-d53037d6",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/mountain2.vox",
+      "sha256": "32efff26bc9376a679aa91782a02872c26509d91bbbf2abaab2b7180468ac2d0",
+      "output": "assets/vox/level-4-files-vox-han-11-30-mountain2-d53037d6.glb",
+      "voxelCount": 112100,
+      "vertices": 11836,
+      "triangles": 5918,
+      "quads": 2959,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          70,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-mountain3-b75848c3",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/mountain3.vox",
+      "sha256": "2048387e87b0d8845396c169b37a09f0abfd7a0ab097ee0ad5a36dcf484d7ba5",
+      "output": "assets/vox/level-4-files-vox-han-11-30-mountain3-b75848c3.glb",
+      "voxelCount": 103213,
+      "vertices": 11564,
+      "triangles": 5782,
+      "quads": 2891,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          66,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-river-square-16e06c86",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/river-square.vox",
+      "sha256": "c2de811be0a2d7517c34937375fb3fe2a2e97d6b7439a5275413813fc66cffa9",
+      "output": "assets/vox/level-4-files-vox-han-11-30-river-square-16e06c86.glb",
+      "voxelCount": 27389,
+      "vertices": 2236,
+      "triangles": 1118,
+      "quads": 559,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          25,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-4-files-vox-han-11-30-tree4-ea257673",
+      "source": "Assets/Level-4-Files/vox-HAN-11.30/tree4.vox",
+      "sha256": "e912b001fb1083445383f33bab798bdb0725eebecc84b6340ea937ec2c3203ce",
+      "output": "assets/vox/level-4-files-vox-han-11-30-tree4-ea257673.glb",
+      "voxelCount": 5163,
+      "vertices": 9496,
+      "triangles": 4748,
+      "quads": 2374,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          34,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-3-black-hole1-0d713e5d",
+      "source": "Assets/Level-5-Files/vox HYX 3/black hole1.vox",
+      "sha256": "31108cf682af0e8dd2fdeeda20208a6faf6f38d52ebc68426c7ee592e0efc166",
+      "output": "assets/vox/level-5-files-vox-hyx-3-black-hole1-0d713e5d.glb",
+      "voxelCount": 3943,
+      "vertices": 3948,
+      "triangles": 1974,
+      "quads": 987,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          13,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-3-cactus1-74797a7a",
+      "source": "Assets/Level-5-Files/vox HYX 3/cactus1.vox",
+      "sha256": "3802ecaae5e6206ce9e9777f09d718c9e989a350799a98a8491495476fcb7cf7",
+      "output": "assets/vox/level-5-files-vox-hyx-3-cactus1-74797a7a.glb",
+      "voxelCount": 11861,
+      "vertices": 4648,
+      "triangles": 2324,
+      "quads": 1162,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          38,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-3-ground-dd754c47",
+      "source": "Assets/Level-5-Files/vox HYX 3/ground.vox",
+      "sha256": "b6e0b30136a96469d862bb3fb8b590bbddbba6eff9f98b884c0b62e45aa40c29",
+      "output": "assets/vox/level-5-files-vox-hyx-3-ground-dd754c47.glb",
+      "voxelCount": 2500,
+      "vertices": 456,
+      "triangles": 228,
+      "quads": 114,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          1,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-3-key2-126126126-86c09ead",
+      "source": "Assets/Level-5-Files/vox HYX 3/key2 126126126.vox",
+      "sha256": "4f9c668c7d30f26ce1dfbbb12150cfd0bb768f854c7a07627b8d34fcd586115e",
+      "output": "assets/vox/level-5-files-vox-hyx-3-key2-126126126-86c09ead.glb",
+      "voxelCount": 406301,
+      "vertices": 60284,
+      "triangles": 30142,
+      "quads": 15071,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -63,
+          0,
+          -63
+        ],
+        "max": [
+          63,
+          65,
+          63
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-3-mountain1-6d0c4cc4",
+      "source": "Assets/Level-5-Files/vox HYX 3/mountain1.vox",
+      "sha256": "164635777f04d85183092de06cfeaeb1074cb15d203afda9d0d7a296b139fbfd",
+      "output": "assets/vox/level-5-files-vox-hyx-3-mountain1-6d0c4cc4.glb",
+      "voxelCount": 29931,
+      "vertices": 13512,
+      "triangles": 6756,
+      "quads": 3378,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          47,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-3-mountain2-36b418f2",
+      "source": "Assets/Level-5-Files/vox HYX 3/mountain2.vox",
+      "sha256": "e1ed7c063078ff14b46ced1f5f154101e7221598757f3fd6c59eccc56cb1374c",
+      "output": "assets/vox/level-5-files-vox-hyx-3-mountain2-36b418f2.glb",
+      "voxelCount": 72235,
+      "vertices": 21856,
+      "triangles": 10928,
+      "quads": 5464,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -50
+        ],
+        "max": [
+          25,
+          50,
+          50
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-key-hyx-cactus2-09933fcd",
+      "source": "Assets/Level-5-Files/vox HYX new/key HYX/cactus2.vox",
+      "sha256": "a2e5c349785670223867d63b914b56a82a0c7303286ca7b4daa3b6ab1080cf06",
+      "output": "assets/vox/level-5-files-vox-hyx-new-key-hyx-cactus2-09933fcd.glb",
+      "voxelCount": 3722,
+      "vertices": 3624,
+      "triangles": 1812,
+      "quads": 906,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          19,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-key-hyx-key2-627b6954",
+      "source": "Assets/Level-5-Files/vox HYX new/key HYX/key2 .vox",
+      "sha256": "a92dfbcfcaf51aa2ed139506af0f95a88fa9bc98f0c9b1d40260f6f4b889d8c5",
+      "output": "assets/vox/level-5-files-vox-hyx-new-key-hyx-key2-627b6954.glb",
+      "voxelCount": 406301,
+      "vertices": 61100,
+      "triangles": 30550,
+      "quads": 15275,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -63,
+          0,
+          -63
+        ],
+        "max": [
+          63,
+          65,
+          63
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-key-hyx-key2-24-126-flip-79ecae86",
+      "source": "Assets/Level-5-Files/vox HYX new/key HYX/key2 24 126 flip.vox",
+      "sha256": "60ab266e12c480623d8eea55c2f9b845dcc841b43c31cfce9f806013b7ac27e3",
+      "output": "assets/vox/level-5-files-vox-hyx-new-key-hyx-key2-24-126-flip-79ecae86.glb",
+      "voxelCount": 3024,
+      "vertices": 600,
+      "triangles": 300,
+      "quads": 150,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -12,
+          0,
+          -63
+        ],
+        "max": [
+          12,
+          1,
+          63
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-key-hyx-key2-24-126-5052e31c",
+      "source": "Assets/Level-5-Files/vox HYX new/key HYX/key2 24 126.vox",
+      "sha256": "03199e80500fb8fc3e0c8155c9fc7d6665d2d765ae1a6e5058acd853407eacf1",
+      "output": "assets/vox/level-5-files-vox-hyx-new-key-hyx-key2-24-126-5052e31c.glb",
+      "voxelCount": 3024,
+      "vertices": 568,
+      "triangles": 284,
+      "quads": 142,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -12,
+          0,
+          -63
+        ],
+        "max": [
+          12,
+          1,
+          63
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-key-hyx-key2-24-24-48a97cf3",
+      "source": "Assets/Level-5-Files/vox HYX new/key HYX/key2 24 24.vox",
+      "sha256": "e12bdac3026e647454555f57f4a25b49b8ed87c2ff07b403a1ee9bf5cd06f7f2",
+      "output": "assets/vox/level-5-files-vox-hyx-new-key-hyx-key2-24-24-48a97cf3.glb",
+      "voxelCount": 576,
+      "vertices": 160,
+      "triangles": 80,
+      "quads": 40,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -12,
+          0,
+          -12
+        ],
+        "max": [
+          12,
+          1,
+          12
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-key-hyx-key2-noway-24-126-flip-936f2c9c",
+      "source": "Assets/Level-5-Files/vox HYX new/key HYX/key2 noway 24 126 flip.vox",
+      "sha256": "1babec7d55c33c734f8333205a72fb916f30bbebe42f5e8f52de6a2ca0d74544",
+      "output": "assets/vox/level-5-files-vox-hyx-new-key-hyx-key2-noway-24-126-flip-936f2c9c.glb",
+      "voxelCount": 3740,
+      "vertices": 1672,
+      "triangles": 836,
+      "quads": 418,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -12,
+          0,
+          -63
+        ],
+        "max": [
+          12,
+          7,
+          63
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-key-hyx-key2-noway-24-126-a94e5cca",
+      "source": "Assets/Level-5-Files/vox HYX new/key HYX/key2 noway 24 126.vox",
+      "sha256": "befcadb168fe7c1f95a0bc500e57145033b94c393682d0f48250b1a8a27f821e",
+      "output": "assets/vox/level-5-files-vox-hyx-new-key-hyx-key2-noway-24-126-a94e5cca.glb",
+      "voxelCount": 3916,
+      "vertices": 1808,
+      "triangles": 904,
+      "quads": 452,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -12,
+          0,
+          -63
+        ],
+        "max": [
+          12,
+          7,
+          63
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-key-hyx-key2-noway-24-24-d9cd2044",
+      "source": "Assets/Level-5-Files/vox HYX new/key HYX/key2 noway 24 24.vox",
+      "sha256": "628e2ec288381f5b3e3358ae3cd788fe4aa1ba38136cd370da1eec9e33d41651",
+      "output": "assets/vox/level-5-files-vox-hyx-new-key-hyx-key2-noway-24-24-d9cd2044.glb",
+      "voxelCount": 828,
+      "vertices": 828,
+      "triangles": 414,
+      "quads": 207,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -12,
+          0,
+          -12
+        ],
+        "max": [
+          12,
+          5,
+          12
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-key-hyx-key2-noway-a06e0080",
+      "source": "Assets/Level-5-Files/vox HYX new/key HYX/key2 noway.vox",
+      "sha256": "ea836a29a0d40189644bcec1a4d4631520eb180305fd93f956b8bffaf41ef97b",
+      "output": "assets/vox/level-5-files-vox-hyx-new-key-hyx-key2-noway-a06e0080.glb",
+      "voxelCount": 414111,
+      "vertices": 59132,
+      "triangles": 29566,
+      "quads": 14783,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -63,
+          0,
+          -63
+        ],
+        "max": [
+          63,
+          98,
+          63
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-mount-hyx-mountain-dong-4cf95d92",
+      "source": "Assets/Level-5-Files/vox HYX new/mount hyx/mountain dong.vox",
+      "sha256": "ad6afa0c1dd7c03c0fc2ccf638b631711b2a9556195d314cf640ac6ad58d3493",
+      "output": "assets/vox/level-5-files-vox-hyx-new-mount-hyx-mountain-dong-4cf95d92.glb",
+      "voxelCount": 76650,
+      "vertices": 25308,
+      "triangles": 12654,
+      "quads": 6327,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          -15,
+          -50
+        ],
+        "max": [
+          25,
+          54,
+          50
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-river-hyx-river-100-3fe10cb7",
+      "source": "Assets/Level-5-Files/vox HYX new/river hyx/river 100.vox",
+      "sha256": "92a3d1ed3215142e51ab72bbe40945912ec037a142cec44aea7b341b105b0b32",
+      "output": "assets/vox/level-5-files-vox-hyx-new-river-hyx-river-100-3fe10cb7.glb",
+      "voxelCount": 41678,
+      "vertices": 3628,
+      "triangles": 1814,
+      "quads": 907,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -50,
+          -20,
+          -25
+        ],
+        "max": [
+          50,
+          10,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-river-hyx-river-50-4106b1d9",
+      "source": "Assets/Level-5-Files/vox HYX new/river hyx/river 50.vox",
+      "sha256": "755e2136127cddfdcb7e9d395048056892b0280ac949c0a6378b01de6579f2c7",
+      "output": "assets/vox/level-5-files-vox-hyx-new-river-hyx-river-50-4106b1d9.glb",
+      "voxelCount": 25443,
+      "vertices": 2852,
+      "triangles": 1426,
+      "quads": 713,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          -20,
+          -25
+        ],
+        "max": [
+          25,
+          6,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "level-5-files-vox-hyx-new-river-hyx-river-center-7f28f7f6",
+      "source": "Assets/Level-5-Files/vox HYX new/river hyx/river center.vox",
+      "sha256": "d2a8084cce19bf8861bf17b6f8f6af6c50af054fc6be05f1106f0a0a26eeda94",
+      "output": "assets/vox/level-5-files-vox-hyx-new-river-hyx-river-center-7f28f7f6.glb",
+      "voxelCount": 46008,
+      "vertices": 4476,
+      "triangles": 2238,
+      "quads": 1119,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          -20,
+          -50
+        ],
+        "max": [
+          25,
+          6,
+          50
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": false
+    },
+    {
+      "id": "neon-city-vox-files-blue-path-8a87a8af",
+      "source": "Assets/neon city vox files/blue path.vox",
+      "sha256": "0b78cb70e79192fb5077062b1da3232ce91dbf08ea425b9723a9e4603f24f8ec",
+      "output": "assets/vox/neon-city-vox-files-blue-path-8a87a8af.glb",
+      "voxelCount": 784,
+      "vertices": 24,
+      "triangles": 12,
+      "quads": 6,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -14,
+          1,
+          -14
+        ],
+        "max": [
+          14,
+          2,
+          14
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-board1-04539232",
+      "source": "Assets/neon city vox files/board1.vox",
+      "sha256": "86be5fba0c9d3cd9e4ca0378dde1cd109463150ebf5db0c109e022c428f0efcc",
+      "output": "assets/vox/neon-city-vox-files-board1-04539232.glb",
+      "voxelCount": 23497,
+      "vertices": 5860,
+      "triangles": 2930,
+      "quads": 1465,
+      "materials": 2,
+      "bounds": {
+        "min": [
+          -50,
+          0,
+          -25
+        ],
+        "max": [
+          50,
+          71,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-board2-small-40576e20",
+      "source": "Assets/neon city vox files/board2-small.vox",
+      "sha256": "7c158a0ae985102ae4ba138a91394cf05b0e38b976973449d26df9b0bcfc36e0",
+      "output": "assets/vox/neon-city-vox-files-board2-small-40576e20.glb",
+      "voxelCount": 5925,
+      "vertices": 6960,
+      "triangles": 3480,
+      "quads": 1740,
+      "materials": 2,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          50,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-board3-c11dca71",
+      "source": "Assets/neon city vox files/board3.vox",
+      "sha256": "155deead60314b92416ce18a34dd653015aefa6e034536d3f2f8c4913ce71d94",
+      "output": "assets/vox/neon-city-vox-files-board3-c11dca71.glb",
+      "voxelCount": 39719,
+      "vertices": 5036,
+      "triangles": 2518,
+      "quads": 1259,
+      "materials": 2,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          80,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-bridge-039e9c69",
+      "source": "Assets/neon city vox files/bridge.vox",
+      "sha256": "600ef661f662a9c9d4817b3555c2cab24b1ac615327d257ad695940e7a2089a6",
+      "output": "assets/vox/neon-city-vox-files-bridge-039e9c69.glb",
+      "voxelCount": 3340,
+      "vertices": 2448,
+      "triangles": 1224,
+      "quads": 612,
+      "materials": 2,
+      "bounds": {
+        "min": [
+          -26,
+          1,
+          -25
+        ],
+        "max": [
+          26,
+          35,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-build-50x100-2d91165e",
+      "source": "Assets/neon city vox files/build-50x100.vox",
+      "sha256": "891b12400f253583f16386a0b37508f0d05bcad8df2b5aec6593a275a3939af7",
+      "output": "assets/vox/neon-city-vox-files-build-50x100-2d91165e.glb",
+      "voxelCount": 118246,
+      "vertices": 9328,
+      "triangles": 4664,
+      "quads": 2332,
+      "materials": 3,
+      "bounds": {
+        "min": [
+          -50,
+          0,
+          -25
+        ],
+        "max": [
+          50,
+          100,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-buildingx4-e15a9412",
+      "source": "Assets/neon city vox files/buildingx4.vox",
+      "sha256": "6f6c482b370d5e0911bbe15f0572e0a37339779a6c919fec924ddfdd8af93f15",
+      "output": "assets/vox/neon-city-vox-files-buildingx4-e15a9412.glb",
+      "voxelCount": 83161,
+      "vertices": 11092,
+      "triangles": 5546,
+      "quads": 2773,
+      "materials": 2,
+      "bounds": {
+        "min": [
+          -15,
+          0,
+          -60
+        ],
+        "max": [
+          15,
+          79,
+          60
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-channel-opst-nobar-dd61b2a3",
+      "source": "Assets/neon city vox files/channel-opst-nobar.vox",
+      "sha256": "7ed22990f8dc24f1ce31360128ae4a4bb790f0af113bb2e9a95cb9dd306bfa6a",
+      "output": "assets/vox/neon-city-vox-files-channel-opst-nobar-dd61b2a3.glb",
+      "voxelCount": 7000,
+      "vertices": 64,
+      "triangles": 32,
+      "quads": 16,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          16,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-channel-opst-daa8a942",
+      "source": "Assets/neon city vox files/channel-opst.vox",
+      "sha256": "b1f47034b1a3d7f7c7d975ede4a6cd0c8562bc299f6a0e58448571bb218209f0",
+      "output": "assets/vox/neon-city-vox-files-channel-opst-daa8a942.glb",
+      "voxelCount": 8860,
+      "vertices": 224,
+      "triangles": 112,
+      "quads": 56,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          26,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-channel-rect-2b976073",
+      "source": "Assets/neon city vox files/channel-rect.vox",
+      "sha256": "9c94dc544dab55639ef87224b561227f1dad8380ef30cb696a7e8b20a635386e",
+      "output": "assets/vox/neon-city-vox-files-channel-rect-2b976073.glb",
+      "voxelCount": 8635,
+      "vertices": 204,
+      "triangles": 102,
+      "quads": 51,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          26,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-channel-single-3ce52caf",
+      "source": "Assets/neon city vox files/channel-single.vox",
+      "sha256": "665c627102e145e87fa429e0dd00a7724e4df8fe262f99431449fd531133b52c",
+      "output": "assets/vox/neon-city-vox-files-channel-single-3ce52caf.glb",
+      "voxelCount": 5680,
+      "vertices": 124,
+      "triangles": 62,
+      "quads": 31,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          26,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-finish-blue-0f9660bd",
+      "source": "Assets/neon city vox files/finish-blue.vox",
+      "sha256": "651f46987907136931cd959082272f69d5060b2057718292cf84828fd51d691d",
+      "output": "assets/vox/neon-city-vox-files-finish-blue-0f9660bd.glb",
+      "voxelCount": 923,
+      "vertices": 844,
+      "triangles": 422,
+      "quads": 211,
+      "materials": 2,
+      "bounds": {
+        "min": [
+          -20,
+          1,
+          -20
+        ],
+        "max": [
+          20,
+          2,
+          20
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-finish-green-359f114a",
+      "source": "Assets/neon city vox files/finish-green.vox",
+      "sha256": "cc4bdb70ab69b8b0d901079b8239a58e7aacf25358728b22ff6350487249e62e",
+      "output": "assets/vox/neon-city-vox-files-finish-green-359f114a.glb",
+      "voxelCount": 923,
+      "vertices": 852,
+      "triangles": 426,
+      "quads": 213,
+      "materials": 2,
+      "bounds": {
+        "min": [
+          -20,
+          1,
+          -20
+        ],
+        "max": [
+          20,
+          2,
+          20
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-finish-orange-27b67a70",
+      "source": "Assets/neon city vox files/finish-orange.vox",
+      "sha256": "6ca4eba645eb0e3e0e25790ecd3e1f4e42782909114a1afd2f84f9a7a6285d0f",
+      "output": "assets/vox/neon-city-vox-files-finish-orange-27b67a70.glb",
+      "voxelCount": 923,
+      "vertices": 872,
+      "triangles": 436,
+      "quads": 218,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -20,
+          1,
+          -20
+        ],
+        "max": [
+          20,
+          2,
+          20
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-finish-purple-cb553e86",
+      "source": "Assets/neon city vox files/finish-purple.vox",
+      "sha256": "bc94949f2f471aefa4235b242893dac74f58a4d6c3d53c5292be65fead5ec4fa",
+      "output": "assets/vox/neon-city-vox-files-finish-purple-cb553e86.glb",
+      "voxelCount": 923,
+      "vertices": 872,
+      "triangles": 436,
+      "quads": 218,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -20,
+          1,
+          -20
+        ],
+        "max": [
+          20,
+          2,
+          20
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-finish-red-6532420d",
+      "source": "Assets/neon city vox files/finish-red.vox",
+      "sha256": "472e5a7fab676a5bef203b80c3e67ef4eaec8080fb000b04c2c1d2780ad7c27a",
+      "output": "assets/vox/neon-city-vox-files-finish-red-6532420d.glb",
+      "voxelCount": 923,
+      "vertices": 872,
+      "triangles": 436,
+      "quads": 218,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -20,
+          1,
+          -20
+        ],
+        "max": [
+          20,
+          2,
+          20
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-finish-yellow-ef5ed0d8",
+      "source": "Assets/neon city vox files/finish-yellow.vox",
+      "sha256": "78fdc6698a1fb731855637795fea754a7d5a1f93c22018cdc0264eced096f593",
+      "output": "assets/vox/neon-city-vox-files-finish-yellow-ef5ed0d8.glb",
+      "voxelCount": 923,
+      "vertices": 836,
+      "triangles": 418,
+      "quads": 209,
+      "materials": 2,
+      "bounds": {
+        "min": [
+          -20,
+          1,
+          -20
+        ],
+        "max": [
+          20,
+          2,
+          20
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-floor-clean-50e3698d",
+      "source": "Assets/neon city vox files/floor-clean.vox",
+      "sha256": "fc317aa96dc5848a2adb82c74c01bba25647ef040411cb450a5f3743fbe07a6f",
+      "output": "assets/vox/neon-city-vox-files-floor-clean-50e3698d.glb",
+      "voxelCount": 2500,
+      "vertices": 56,
+      "triangles": 28,
+      "quads": 14,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          1,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-green-path-d272771c",
+      "source": "Assets/neon city vox files/green path.vox",
+      "sha256": "4c755105050339f2fd55e4b431ddf60270830d7cb5e8fe3b3e226a5397ea6709",
+      "output": "assets/vox/neon-city-vox-files-green-path-d272771c.glb",
+      "voxelCount": 784,
+      "vertices": 24,
+      "triangles": 12,
+      "quads": 6,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -14,
+          1,
+          -14
+        ],
+        "max": [
+          14,
+          2,
+          14
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-neon1-e17b2f9e",
+      "source": "Assets/neon city vox files/neon1.vox",
+      "sha256": "ae19ca1b69b6f2e16679f367ab562e35e50ba4efcb837354936e5c909cfec042",
+      "output": "assets/vox/neon-city-vox-files-neon1-e17b2f9e.glb",
+      "voxelCount": 69859,
+      "vertices": 2080,
+      "triangles": 1040,
+      "quads": 520,
+      "materials": 3,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          89,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-neon100x100x100-f2b0edd4",
+      "source": "Assets/neon city vox files/neon100x100x100.vox",
+      "sha256": "2ecfeaff2cb6d2c2c3d695b77f9e6dde48328b54148fcf8f9dc09f948f1889ea",
+      "output": "assets/vox/neon-city-vox-files-neon100x100x100-f2b0edd4.glb",
+      "voxelCount": 270957,
+      "vertices": 22588,
+      "triangles": 11294,
+      "quads": 5647,
+      "materials": 3,
+      "bounds": {
+        "min": [
+          -50,
+          0,
+          -50
+        ],
+        "max": [
+          50,
+          100,
+          50
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-neon2-1f061e7e",
+      "source": "Assets/neon city vox files/neon2.vox",
+      "sha256": "15cfc9b0d983542db85f9c44736ed4b5363bdcad640799973b030132945ff4f0",
+      "output": "assets/vox/neon-city-vox-files-neon2-1f061e7e.glb",
+      "voxelCount": 48597,
+      "vertices": 972,
+      "triangles": 486,
+      "quads": 243,
+      "materials": 2,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          50,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-neon3-bf3c61ca",
+      "source": "Assets/neon city vox files/neon3.vox",
+      "sha256": "f35cd40ac6ab6ffd2b638bc1bccb8fd8a4521b2507b22271dd578694cadbec0e",
+      "output": "assets/vox/neon-city-vox-files-neon3-bf3c61ca.glb",
+      "voxelCount": 27163,
+      "vertices": 2480,
+      "triangles": 1240,
+      "quads": 620,
+      "materials": 3,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          50,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-neon4-75eabfbf",
+      "source": "Assets/neon city vox files/neon4.vox",
+      "sha256": "6c81a66b516f6712d95f951834497b4b13dbd6419aedbb1c01da53ca42138516",
+      "output": "assets/vox/neon-city-vox-files-neon4-75eabfbf.glb",
+      "voxelCount": 38331,
+      "vertices": 1680,
+      "triangles": 840,
+      "quads": 420,
+      "materials": 3,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          50,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-neon5-64439dbc",
+      "source": "Assets/neon city vox files/neon5.vox",
+      "sha256": "0985d1df251a2eae2ec2c930a4ba75a066c4bfd713c820f9b6bf93b9428e10a0",
+      "output": "assets/vox/neon-city-vox-files-neon5-64439dbc.glb",
+      "voxelCount": 23314,
+      "vertices": 772,
+      "triangles": 386,
+      "quads": 193,
+      "materials": 3,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -25
+        ],
+        "max": [
+          25,
+          37,
+          25
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-neon50x100x50-653da368",
+      "source": "Assets/neon city vox files/neon50x100x50.vox",
+      "sha256": "f97bbc038fb5fe0496811e409c6bc0602d4b5849441d8d9efd3e322ca1496cec",
+      "output": "assets/vox/neon-city-vox-files-neon50x100x50-653da368.glb",
+      "voxelCount": 105667,
+      "vertices": 5276,
+      "triangles": 2638,
+      "quads": 1319,
+      "materials": 3,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -50
+        ],
+        "max": [
+          25,
+          51,
+          50
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-neon50x100x50flip-27f937bb",
+      "source": "Assets/neon city vox files/neon50x100x50flip.vox",
+      "sha256": "66c32889332a532f1d6088082fb850f0ddf4049a9365384681f0b33f857628e8",
+      "output": "assets/vox/neon-city-vox-files-neon50x100x50flip-27f937bb.glb",
+      "voxelCount": 105667,
+      "vertices": 5296,
+      "triangles": 2648,
+      "quads": 1324,
+      "materials": 3,
+      "bounds": {
+        "min": [
+          -25,
+          0,
+          -50
+        ],
+        "max": [
+          25,
+          51,
+          50
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-red-path-2de12ed7",
+      "source": "Assets/neon city vox files/red path.vox",
+      "sha256": "389eb14d681c882549c83cef2fb907e2e9517dd5de713789fe50505a7ebccfc5",
+      "output": "assets/vox/neon-city-vox-files-red-path-2de12ed7.glb",
+      "voxelCount": 784,
+      "vertices": 24,
+      "triangles": 12,
+      "quads": 6,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -14,
+          1,
+          -14
+        ],
+        "max": [
+          14,
+          2,
+          14
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-river1-e571e74f",
+      "source": "Assets/neon city vox files/river1.vox",
+      "sha256": "c4413a118d964ed23c4c9fa86c946176b84d9ef66f471ccb411f3cdf89041f85",
+      "output": "assets/vox/neon-city-vox-files-river1-e571e74f.glb",
+      "voxelCount": 202,
+      "vertices": 80,
+      "triangles": 40,
+      "quads": 20,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -12,
+          0,
+          -8
+        ],
+        "max": [
+          12,
+          1,
+          16
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-start-blue-b678995e",
+      "source": "Assets/neon city vox files/start-blue.vox",
+      "sha256": "669f29bde96e92182850e908328178f0fda2ff0a5d100a13ae77ac5002452345",
+      "output": "assets/vox/neon-city-vox-files-start-blue-b678995e.glb",
+      "voxelCount": 644,
+      "vertices": 872,
+      "triangles": 436,
+      "quads": 218,
+      "materials": 2,
+      "bounds": {
+        "min": [
+          -15,
+          1,
+          -15
+        ],
+        "max": [
+          14,
+          2,
+          14
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-start-red-3a058c18",
+      "source": "Assets/neon city vox files/start-red.vox",
+      "sha256": "b190e6046832e5e8bca9967878786173735b42173ec139156f5f858ab28d12f1",
+      "output": "assets/vox/neon-city-vox-files-start-red-3a058c18.glb",
+      "voxelCount": 644,
+      "vertices": 872,
+      "triangles": 436,
+      "quads": 218,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -15,
+          1,
+          -15
+        ],
+        "max": [
+          14,
+          2,
+          14
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-start-yellow-76dc1c3a",
+      "source": "Assets/neon city vox files/start-yellow.vox",
+      "sha256": "98d00ac8ab6e2ed5d67352ce7d38fd5df6cea0692364d43a1e619265971c27e2",
+      "output": "assets/vox/neon-city-vox-files-start-yellow-76dc1c3a.glb",
+      "voxelCount": 644,
+      "vertices": 880,
+      "triangles": 440,
+      "quads": 220,
+      "materials": 2,
+      "bounds": {
+        "min": [
+          -15,
+          1,
+          -15
+        ],
+        "max": [
+          14,
+          2,
+          14
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "neon-city-vox-files-yellow-path-1c21ab97",
+      "source": "Assets/neon city vox files/yellow path.vox",
+      "sha256": "3ef7249512424c5585e1a9f0c65868ff3b6eaf2b4bcf032d9e1662232002321b",
+      "output": "assets/vox/neon-city-vox-files-yellow-path-1c21ab97.glb",
+      "voxelCount": 784,
+      "vertices": 24,
+      "triangles": 12,
+      "quads": 6,
+      "materials": 1,
+      "bounds": {
+        "min": [
+          -14,
+          1,
+          -14
+        ],
+        "max": [
+          14,
+          2,
+          14
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    },
+    {
+      "id": "newcharacter-character-v1-6ca80bd0",
+      "source": "Assets/NEWcharacter/character_v1.vox",
+      "sha256": "787da0a316710f5ffbadc64456185d064d0a97e377ac93d41bbf47cec5bf5a53",
+      "output": "assets/vox/newcharacter-character-v1-6ca80bd0.glb",
+      "voxelCount": 3218,
+      "vertices": 2196,
+      "triangles": 1098,
+      "quads": 549,
+      "materials": 2,
+      "bounds": {
+        "min": [
+          -13,
+          0,
+          -13
+        ],
+        "max": [
+          12,
+          30,
+          10
+        ]
+      },
+      "license": "project-authorship-review-required",
+      "includedV1": true
+    }
+  ]
+}
