@@ -18,24 +18,39 @@ jobs:
       - run: npm run build
       - name: 上传游戏页面
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
+          name: game-site
           path: dist
+          retention-days: 1
 
   publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: game
     runs-on: ubuntu-latest
     permissions:
+      contents: write
       pages: write
-      id-token: write
     concurrency:
       group: github-pages
       cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: 发布试玩地址
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - uses: actions/download-artifact@v4
+        with:
+          name: game-site
+          path: ${{ runner.temp }}/game-site
+      - name: 将验证过的游戏文件发布到 Pages 分支
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          touch "$RUNNER_TEMP/game-site/.nojekyll"
+          rsync -a --delete --exclude='/.git/' "$RUNNER_TEMP/game-site/" ./
+          git add --all
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish game from $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
