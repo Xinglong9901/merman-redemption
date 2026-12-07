@@ -312,7 +312,7 @@ export class CampaignController {
           <button id="ending-menu">返回选关</button>
           <button id="ending-restart">重新开始</button>
         </div>
-        <a href="https://github.com/Xinglong9901/merman-redemption" target="_blank" rel="noopener noreferrer">项目源码 · GitHub（团队访问）</a>
+        <a href="https://github.com/Xinglong9901/merman-redemption" target="_blank" rel="noopener noreferrer">项目源码 · GitHub</a>
       </div>
     </article>`;
     const card=this.overlay.querySelector<HTMLElement>('.conclusion-card')!;

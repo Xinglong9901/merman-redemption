@@ -8,7 +8,7 @@
 
 ## 运行
 
-安装 Node.js 24 LTS 和 Git。先用收到邀请的 GitHub 账号接受邀请并登录，再在终端执行以下命令。日常运行与开发只需要这个仓库。
+安装 Node.js 24 LTS 和 Git，在终端执行以下命令即可从公开仓库克隆项目并启动游戏。
 
 ```powershell
 git clone https://github.com/Xinglong9901/merman-redemption.git

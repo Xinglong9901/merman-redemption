@@ -41,7 +41,7 @@ npm run assets:validate
 
 ## 素材来源与共享范围
 
-这份私有交接包保留原资源及现有标记。[关卡素材清单](../public/assets/campaign/asset-manifest.json) 登记 55 个恢复项，[体素清单](../public/assets/vox/manifest.json) 登记 77 个原模型。哈希用于校验复制和转换结果。团队决定公开仓库、下载包或授予二次分发权时，可按下表补全署名与许可记录。
+公开仓库保留原资源的来源标记。[关卡素材清单](../public/assets/campaign/asset-manifest.json) 登记 55 个恢复项，[体素清单](../public/assets/vox/manifest.json) 登记 77 个原模型。哈希用于校验复制和转换结果。下表列出仍待补全的署名与许可记录，单独转载或在其他作品中使用素材时请逐项核对。
 
 | 素材 | 待确认的记录 |
 | --- | --- |
@@ -49,4 +49,4 @@ npm run assets:validate
 | 音乐和音效 | [媒体清单](../public/assets/campaign/media.json) 的许可字段为 `unknown`。逐项确认录音制作者、素材库或来源。Satie 的曲名只能识别作品，这里使用的具体演奏和录音仍需单独核实。结尾影片内的音轨也要计入。 |
 | 像素字体 | `interface/Zpix.ttf` 是随游戏提供的完整字库。交付完整字体文件前，核对项目用途及该版本的再分发条件，并保留权利人的说明。[Zpix 作者许可页](https://github.com/SolidZORO/zpix-pixel-font#license-and-pricing) |
 | 拾色、连线的粒子贴图 | `flow-effects/particles.png` 的来源为 Pixel Arsenal 的 Sparkle / Nova 效果。可从团队恢复档案的 `campaign/art/flow-effects/provenance.json` 追溯。原购买方应核实可访问源素材的成员及可公开分发的形式。 |
-| 结算合照 | 确认摄影者授权及合照成员同意的展示范围，分别记录游戏内展示、团队私有仓库与公开下载。照片作为独立文件维护，许可单独登记。 |
+| 结算合照 | 分别记录摄影者的授权，以及合照成员对游戏内展示、公开仓库下载和其他用途的同意范围。照片作为独立文件维护，许可单独登记。 |
