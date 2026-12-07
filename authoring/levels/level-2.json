@@ -1,0 +1,714 @@
+{
+  "id": "level-2",
+  "revision": 1,
+  "scene": "level12",
+  "completion": "flow",
+  "spawn": "7,1",
+  "nodes": [
+    {
+      "id": "0,1",
+      "position": [
+        -178.153503,
+        5.256943,
+        -126.864731
+      ],
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "0,2",
+      "position": [
+        -178.153511,
+        4.256927,
+        -76.864719
+      ],
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "0,3",
+      "position": [
+        -178.153511,
+        4.256927,
+        -26.864719
+      ],
+      "row": 0,
+      "col": 3
+    },
+    {
+      "id": "1,1",
+      "position": [
+        -128.153511,
+        5.256943,
+        -126.864731
+      ],
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "1,2",
+      "position": [
+        -128.153511,
+        4.256927,
+        -76.864719
+      ],
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "1,3",
+      "position": [
+        -128.153511,
+        5.256927,
+        -26.864719
+      ],
+      "row": 1,
+      "col": 3
+    },
+    {
+      "id": "1,4",
+      "position": [
+        -128.153511,
+        5.256912,
+        23.135296
+      ],
+      "row": 1,
+      "col": 4
+    },
+    {
+      "id": "1,5",
+      "position": [
+        -128.153511,
+        5.256912,
+        73.1353
+      ],
+      "row": 1,
+      "col": 5
+    },
+    {
+      "id": "1,6",
+      "position": [
+        -128.153511,
+        5.256912,
+        123.1353
+      ],
+      "row": 1,
+      "col": 6
+    },
+    {
+      "id": "1,7",
+      "position": [
+        -128.153511,
+        4.256912,
+        173.135292
+      ],
+      "row": 1,
+      "col": 7
+    },
+    {
+      "id": "2,1",
+      "position": [
+        -78.153511,
+        5.256943,
+        -126.864731
+      ],
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "2,2",
+      "position": [
+        -78.153511,
+        5.256927,
+        -76.864716
+      ],
+      "row": 2,
+      "col": 2
+    },
+    {
+      "id": "2,3",
+      "position": [
+        -78.153511,
+        5.256927,
+        -26.864719
+      ],
+      "row": 2,
+      "col": 3
+    },
+    {
+      "id": "2,6",
+      "position": [
+        -78.153511,
+        5.256912,
+        123.1353
+      ],
+      "row": 2,
+      "col": 6
+    },
+    {
+      "id": "2,7",
+      "position": [
+        -78.153511,
+        4.256912,
+        173.135292
+      ],
+      "row": 2,
+      "col": 7
+    },
+    {
+      "id": "5,1",
+      "position": [
+        71.846489,
+        4.256943,
+        -126.864738
+      ],
+      "row": 5,
+      "col": 1
+    },
+    {
+      "id": "5,2",
+      "position": [
+        71.846489,
+        4.256927,
+        -76.864719
+      ],
+      "row": 5,
+      "col": 2
+    },
+    {
+      "id": "6,1",
+      "position": [
+        121.846497,
+        5.256943,
+        -126.864731
+      ],
+      "row": 6,
+      "col": 1
+    },
+    {
+      "id": "6,2",
+      "position": [
+        121.846497,
+        5.256927,
+        -76.864716
+      ],
+      "row": 6,
+      "col": 2
+    },
+    {
+      "id": "6,3",
+      "position": [
+        121.846497,
+        5.256927,
+        -26.864719
+      ],
+      "row": 6,
+      "col": 3
+    },
+    {
+      "id": "6,4",
+      "position": [
+        121.846497,
+        5.256912,
+        23.135296
+      ],
+      "row": 6,
+      "col": 4
+    },
+    {
+      "id": "6,6",
+      "position": [
+        121.846497,
+        5.256912,
+        123.1353
+      ],
+      "row": 6,
+      "col": 6
+    },
+    {
+      "id": "7,1",
+      "position": [
+        171.846497,
+        5.256943,
+        -126.864731
+      ],
+      "row": 7,
+      "col": 1
+    },
+    {
+      "id": "7,2",
+      "position": [
+        171.846489,
+        4.256927,
+        -76.864719
+      ],
+      "row": 7,
+      "col": 2
+    },
+    {
+      "id": "7,3",
+      "position": [
+        171.846489,
+        4.256927,
+        -26.864719
+      ],
+      "row": 7,
+      "col": 3
+    },
+    {
+      "id": "7,4",
+      "position": [
+        171.846497,
+        5.256912,
+        23.135296
+      ],
+      "row": 7,
+      "col": 4
+    },
+    {
+      "id": "7,6",
+      "position": [
+        171.846489,
+        4.256912,
+        123.135292
+      ],
+      "row": 7,
+      "col": 6
+    }
+  ],
+  "edges": [
+    {
+      "id": "walk:0,1|1,1",
+      "from": "0,1",
+      "to": "1,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:0,1|0,2",
+      "from": "0,1",
+      "to": "0,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:0,2|1,2",
+      "from": "0,2",
+      "to": "1,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:0,2|0,3",
+      "from": "0,2",
+      "to": "0,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:0,3|1,3",
+      "from": "0,3",
+      "to": "1,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,1|2,1",
+      "from": "1,1",
+      "to": "2,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,1|1,2",
+      "from": "1,1",
+      "to": "1,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,2|2,2",
+      "from": "1,2",
+      "to": "2,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,2|1,3",
+      "from": "1,2",
+      "to": "1,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,3|2,3",
+      "from": "1,3",
+      "to": "2,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,3|1,4",
+      "from": "1,3",
+      "to": "1,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,4|1,5",
+      "from": "1,4",
+      "to": "1,5",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,5|1,6",
+      "from": "1,5",
+      "to": "1,6",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,6|2,6",
+      "from": "1,6",
+      "to": "2,6",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,6|1,7",
+      "from": "1,6",
+      "to": "1,7",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,7|2,7",
+      "from": "1,7",
+      "to": "2,7",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:2,1|2,2",
+      "from": "2,1",
+      "to": "2,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:2,2|2,3",
+      "from": "2,2",
+      "to": "2,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:2,6|2,7",
+      "from": "2,6",
+      "to": "2,7",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,1|6,1",
+      "from": "5,1",
+      "to": "6,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,1|5,2",
+      "from": "5,1",
+      "to": "5,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,2|6,2",
+      "from": "5,2",
+      "to": "6,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,1|7,1",
+      "from": "6,1",
+      "to": "7,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,1|6,2",
+      "from": "6,1",
+      "to": "6,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,2|7,2",
+      "from": "6,2",
+      "to": "7,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,2|6,3",
+      "from": "6,2",
+      "to": "6,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,3|7,3",
+      "from": "6,3",
+      "to": "7,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,3|6,4",
+      "from": "6,3",
+      "to": "6,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,4|7,4",
+      "from": "6,4",
+      "to": "7,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,6|7,6",
+      "from": "6,6",
+      "to": "7,6",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:7,1|7,2",
+      "from": "7,1",
+      "to": "7,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:7,2|7,3",
+      "from": "7,2",
+      "to": "7,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:7,3|7,4",
+      "from": "7,3",
+      "to": "7,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "bridge-climb",
+      "from": "6,6",
+      "to": "2,6",
+      "kind": "bridge",
+      "bidirectional": false,
+      "carrying": "required"
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-0,3",
+      "node": "0,3",
+      "color": 4
+    },
+    {
+      "id": "source-1,7",
+      "node": "1,7",
+      "color": 1
+    },
+    {
+      "id": "source-7,2",
+      "node": "7,2",
+      "color": 2
+    },
+    {
+      "id": "source-7,3",
+      "node": "7,3",
+      "color": 1
+    },
+    {
+      "id": "source-7,6",
+      "node": "7,6",
+      "color": 2
+    }
+  ],
+  "sinks": [
+    {
+      "id": "sink-0,2",
+      "node": "0,2",
+      "required": 5
+    },
+    {
+      "id": "sink-1,2",
+      "node": "1,2",
+      "required": 5
+    },
+    {
+      "id": "sink-2,7",
+      "node": "2,7",
+      "required": 2
+    },
+    {
+      "id": "sink-5,1",
+      "node": "5,1",
+      "required": 3
+    },
+    {
+      "id": "sink-5,2",
+      "node": "5,2",
+      "required": 3
+    }
+  ],
+  "requiredNodes": [
+    "0,1",
+    "0,2",
+    "0,3",
+    "1,1",
+    "1,2",
+    "1,3",
+    "1,4",
+    "1,5",
+    "1,6",
+    "1,7",
+    "2,1",
+    "2,2",
+    "2,3",
+    "2,6",
+    "2,7",
+    "5,1",
+    "5,2",
+    "6,1",
+    "6,2",
+    "6,3",
+    "6,4",
+    "6,6",
+    "7,2",
+    "7,3",
+    "7,4",
+    "7,6"
+  ],
+  "stages": [
+    {
+      "id": "lift-reveal",
+      "enterNode": "1,4",
+      "once": true,
+      "effect": "lift-animation",
+      "sourceTrigger": "LiftAnimator-1179",
+      "trigger": {
+        "passive": true,
+        "triggerSphere": {
+          "center": [
+            -125,
+            0,
+            25
+          ],
+          "radius": 25
+        }
+      }
+    },
+    {
+      "id": "boat-crossing",
+      "requiresSinks": [
+        "5,2",
+        "5,1"
+      ],
+      "covers": [],
+      "once": true,
+      "effect": "boat-crossing",
+      "seconds": 12,
+      "transportTo": "6,6",
+      "narrativeIndex": 0,
+      "narrativeDelay": 5,
+      "sourceTrigger": "BoatAnimator-1295"
+    },
+    {
+      "id": "restoration",
+      "requiresSinks": [
+        "5,2",
+        "5,1",
+        "0,2",
+        "2,7",
+        "1,2"
+      ],
+      "covers": [
+        "0,1",
+        "0,2",
+        "0,3",
+        "1,1",
+        "1,2",
+        "1,3",
+        "1,4",
+        "1,5",
+        "1,6",
+        "1,7",
+        "2,1",
+        "2,2",
+        "2,3",
+        "2,6",
+        "2,7",
+        "5,1",
+        "5,2",
+        "6,1",
+        "6,2",
+        "6,3",
+        "6,4",
+        "6,6",
+        "7,2",
+        "7,3",
+        "7,4",
+        "7,6"
+      ],
+      "effect": "world-restored",
+      "once": true,
+      "endsLevel": true,
+      "sourceTrigger": "ButterflyAnimator-1388",
+      "narrativeIndex": 1,
+      "endingDelay": 8
+    }
+  ]
+}

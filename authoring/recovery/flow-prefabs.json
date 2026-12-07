@@ -1,0 +1,62 @@
+[
+  {
+    "name": "NovaBlue",
+    "asset": "sharedassets2.assets",
+    "pathId": 71
+  },
+  {
+    "name": "NovaGreen",
+    "asset": "sharedassets10.assets",
+    "pathId": 188
+  },
+  {
+    "name": "NovaModular",
+    "asset": "sharedassets2.assets",
+    "pathId": 79
+  },
+  {
+    "name": "NovaPurple",
+    "asset": "sharedassets12.assets",
+    "pathId": 96
+  },
+  {
+    "name": "NovaRed",
+    "asset": "sharedassets4.assets",
+    "pathId": 21
+  },
+  {
+    "name": "NovaYellow",
+    "asset": "sharedassets3.assets",
+    "pathId": 17
+  },
+  {
+    "name": "SparkleBlue",
+    "asset": "sharedassets10.assets",
+    "pathId": 185
+  },
+  {
+    "name": "SparkleGreen",
+    "asset": "sharedassets10.assets",
+    "pathId": 180
+  },
+  {
+    "name": "SparkleModular",
+    "asset": "sharedassets2.assets",
+    "pathId": 73
+  },
+  {
+    "name": "SparklePurple",
+    "asset": "sharedassets12.assets",
+    "pathId": 97
+  },
+  {
+    "name": "SparkleRed",
+    "asset": "sharedassets10.assets",
+    "pathId": 183
+  },
+  {
+    "name": "SparkleYellow",
+    "asset": "sharedassets10.assets",
+    "pathId": 179
+  }
+]

@@ -1,0 +1,431 @@
+import { STORY_PAGES, TUTORIAL_PAGES, type StoryPage } from '../content/story';
+import teamPhoto from '../content/team-photo.jpg';
+import { derive, expandStraightPath } from '../core/engine';
+import { initialRuntime,normalizeGraph,reduceRuntime,type RuntimeAction,type RuntimeEvent } from './runtime';
+import { CAMPAIGN_SAVE_KEY,OLD_SAVE_KEY,freshCampaign,migrateFirstLevel,parseCampaign,restoreRuntime } from './storage';
+import { CHAPTERS,type CampaignSaveV2,type LevelDefinitionV2,type RuntimeLevel,type RuntimeState } from './types';
+import { CampaignScene,FLOW_SYMBOLS } from '../render/CampaignScene';
+import { CampaignAudio } from './audio';
+
+interface Bundle {definition:LevelDefinitionV2;story:{page:number;title:boolean;text:string}[];stageDetails:any[];overrides:any;}
+const BASE=`${import.meta.env.BASE_URL}assets/campaign/`;
+const readLocal=(key:string):string|null=>{try{return localStorage.getItem(key);}catch{return null;}};
+export class CampaignController {
+  private save:CampaignSaveV2=parseCampaign(readLocal(CAMPAIGN_SAVE_KEY));
+  private readonly scene:CampaignScene;
+  private readonly audio=new CampaignAudio();
+  private readonly events=new AbortController();
+  private bundle:Bundle|null=null;
+  private level:RuntimeLevel|null=null;
+  private state:RuntimeState|null=null;
+  private modal=true;
+  private busy=false;
+  private disposed=false;
+  private generation=0;
+  private loading:AbortController|null=null;
+  private preload:{chapter:number;model:Promise<ArrayBuffer|null>}|null=null;
+  private toastTimer=0;
+  private sequence=0;
+  private resolvePages:(()=>void)|null=null;
+  private pageKey:((event:KeyboardEvent)=>void)|null=null;
+  private stagePlaying=false;
+  private fade:Animation|null=null;
+  private readonly overlay:HTMLElement;
+  private readonly hud:HTMLElement;
+
+  constructor(private root:HTMLElement){
+    root.innerHTML=`<main class="game-shell campaign-shell">
+      <section id="campaign-viewport" class="viewport"></section>
+      <div id="campaign-hud" class="campaign-hud" hidden>
+        <button id="settings-toggle" class="original-control gear" aria-label="设置" aria-expanded="false" aria-controls="game-settings"></button>
+        <section id="game-settings" class="game-settings" aria-label="设置" hidden>
+        <div class="settings-actions"><button id="restart" class="original-control setting-replay" aria-label="重新开始本章"></button><button id="menu-button" class="original-control setting-select" aria-label="返回选关"></button></div>
+        </section>
+        <details id="extra-controls"><summary>辅助操作</summary>
+        <header class="campaign-header"><div><span id="chapter-number" class="eyebrow"></span><h1 id="chapter-name"></h1></div><div class="campaign-options"><button id="quality-button">画质</button><button id="help-button">帮助</button><button id="sound-button">♪ 声音</button></div></header>
+        <aside class="campaign-progress"><span id="flow-color">水流 —</span><span id="sink-count"></span><span id="road-count"></span></aside>
+        <div id="game-status" class="campaign-status" role="status" aria-live="polite"></div>
+        <div class="campaign-bottom"><details id="navigation" class="accessible-navigation"><summary>道路导航</summary><div id="neighbors"></div><output id="render-stats" class="render-stats"></output></details>
+        <nav class="campaign-toolbar" aria-label="引流操作"><button id="undo">撤销</button><button id="redo">重做</button><button id="cancel">取消路线</button><button id="context" class="primary-button">开始引流</button><button id="portal" hidden>穿过洞口 ◇</button></nav></div></details>
+        <button id="scene-action" class="scene-action" hidden></button>
+        <button id="original-next" class="demo-next" aria-label="查看第四章过场插画" hidden><span lang="en">next</span></button>
+      </div>
+      <section id="campaign-overlay" class="campaign-overlay" role="dialog" aria-modal="true" aria-label="游戏菜单"></section>
+      <div id="campaign-toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="campaign-context-lost" class="context-lost" role="alert"><strong>图形显示暂时中断</strong><span>正在恢复。进度已经保存在本机。</span><button id="graphics-reload">重新加载画面</button></div>
+    </main>`;
+    this.overlay=this.el('campaign-overlay');this.hud=this.el('campaign-hud');
+    this.scene=new CampaignScene(this.el('campaign-viewport'),{onCell:id=>void this.moveTo(id),actionAnchor:this.el('scene-action'),onStatus:text=>this.el('game-status').textContent=text,onStats:text=>this.el('render-stats').textContent=text,onContext:lost=>{this.el('campaign-context-lost').classList.toggle('is-visible',lost);this.scene.setEnabled(!lost&&!this.modal&&this.el('game-settings').hidden);}});
+    this.audio.setMuted(this.save.muted);this.bind();this.menu();
+  }
+  private el<T extends HTMLElement=HTMLElement>(id:string):T{return this.root.querySelector(`#${id}`) as T;}
+  private on(id:string,fn:()=>void):void{this.el(id).addEventListener('click',fn,{signal:this.events.signal});}
+  private bind():void{
+    this.on('graphics-reload',()=>{this.persist();location.reload();});
+    const gear=this.el('settings-toggle'),events={signal:this.events.signal};
+    let hold=0,held=false;
+    const cancelHold=()=>window.clearTimeout(hold);
+    gear.addEventListener('pointerdown',event=>{
+      cancelHold();held=false;
+      if(event.button===0)hold=window.setTimeout(()=>{held=true;this.toggleAuxiliary();},650);
+    },events);
+    for(const name of ['pointerup','pointercancel','pointerleave'])gear.addEventListener(name,cancelHold,events);
+    this.events.signal.addEventListener('abort',cancelHold,{once:true});
+    gear.addEventListener('contextmenu',event=>event.preventDefault(),events);
+    this.on('settings-toggle',()=>{if(!held)this.toggleSettings(this.el('game-settings').hidden);held=false;});
+    this.on('scene-action',()=>{if(this.el('scene-action').dataset.action==='portal')this.el('portal').click();else void this.contextAction();});
+    this.on('original-next',()=>{
+      if(this.level?.definition.completion!=='exhibit'||!this.state||this.busy||this.modal)return;
+      this.state={...this.state,seen:[...this.state.seen,'chapter-cut']};
+      this.save.unlocked=5;this.persist();void this.showChapterCut(4);
+    });
+    this.on('menu-button',()=>{if(!this.busy)this.menu();});this.on('help-button',()=>void this.help());
+    this.on('sound-button',()=>{this.save.muted=!this.save.muted;this.audio.setMuted(this.save.muted);this.el('sound-button').textContent=this.save.muted?'∅ 静音':'♪ 声音';this.persist();});
+    this.on('quality-button',()=>{this.scene.setQuality(this.scene.getQuality()==='high'?'standard':'high');this.toast(`已切换${this.scene.getQuality()==='high'?'高':'标准'}画质`);});
+    for(const [id,type]of [['undo','Undo'],['redo','Redo'],['cancel','CancelRoute']]as const)this.on(id,()=>void this.dispatch({type}));
+    this.on('restart',()=>{if(!this.busy)void this.confirmReset('重新开始这一关？其他章节的进度会保留。').then(yes=>{if(yes)void this.dispatch({type:'Restart'});});});
+    this.on('context',()=>void this.contextAction());
+    this.on('portal',()=>{const edge=this.level?.definition.edges.find(e=>e.kind==='portal'&&e.from===this.state?.flow.playerCell);if(edge)void this.moveTo(edge.to);});
+    window.addEventListener('keydown',this.key,{signal:this.events.signal});
+    // Every accepted action is already saved. An inactive tab must not overwrite a newer journey on close/HMR.
+    window.addEventListener('storage',event=>{if(event.key!==CAMPAIGN_SAVE_KEY)return;++this.generation;this.loading?.abort();this.resolvePages?.();this.stopVideo();this.save=parseCampaign(event.newValue);this.state=null;this.level=null;this.bundle=null;this.busy=false;this.stagePlaying=false;this.audio.setPaused(true);this.menu();this.toast('另一页面更新了进度，请从选关继续最新旅途。');},{signal:this.events.signal});
+    document.addEventListener('visibilitychange',()=>{
+      const ending=this.overlay.matches('.ending-surface,.conclusion-surface')&&!this.overlay.hidden;
+      this.audio.setPaused(document.hidden||ending);
+    },{signal:this.events.signal});
+  }
+  private toggleSettings(open:boolean):void{
+    this.el('game-settings').hidden=!open;
+    this.el('settings-toggle').setAttribute('aria-expanded',String(open));
+    this.scene.setEnabled(!open&&!this.modal&&!this.busy);
+    this.el<HTMLDetailsElement>('extra-controls').open=false;
+    if(open)this.el('restart').focus({preventScroll:true});
+  }
+  private toggleAuxiliary():void{
+    if(this.busy||this.modal||this.level?.definition.completion==='exhibit')return;
+    const controls=this.el<HTMLDetailsElement>('extra-controls'),open=!controls.open;
+    this.toggleSettings(false);controls.open=open;
+    if(open)controls.querySelector('summary')?.focus();else this.scene.canvas.focus();
+  }
+  private setModal(value:boolean,sceneVisible=!value):void{this.modal=value;this.overlay.hidden=!value;this.overlay.inert=!value;this.hud.inert=value;this.scene.setRendering(sceneVisible);this.toggleSettings(false);if(!value)this.scene.canvas.focus({preventScroll:true});}
+  private menu():void{
+    this.audio.stopEffects();
+    this.overlay.removeAttribute('aria-busy');
+    this.fade?.cancel();this.fade=null;
+    this.setModal(true);this.overlay.className='campaign-overlay menu-surface';
+    const resumable=!!Object.keys(this.save.levels).length;
+    this.overlay.innerHTML=`<article class="original-selection" aria-label="莫尔曼的救赎 · 选择章节">
+      <div class="selection-monitor">${CHAPTERS.map((c,i)=>`<button data-chapter="${i+1}" class="chapter-hotspot" aria-label="第${i+1}章 ${c.title}" title="${c.title}"></button>`).join('')}</div>
+      ${resumable||this.state?`<div class="journey-actions">${resumable?'<button id="journey-continue">继续旅途</button><button id="journey-new">重新开始</button>':''}${this.state?'<button id="journey-return">返回游戏</button>':''}</div>`:''}</article>`;
+    if(resumable)this.el('journey-new').onclick=()=>void this.newJourney();
+    if(resumable)this.el('journey-continue').onclick=()=>{
+      this.audio.unlock();
+      if(this.save.current===4&&this.save.levels['level-4']?.state?.seen?.includes('chapter-cut'))void this.showChapterCut(4);
+      else void this.enter(this.save.current,true);
+    };
+    if(this.state)this.el('journey-return').onclick=()=>this.setModal(false);
+    this.overlay.querySelectorAll<HTMLButtonElement>('[data-chapter]').forEach(b=>b.onclick=()=>{const chapter=Number(b.dataset.chapter);this.audio.unlock();if(chapter===1&&!this.save.prologueSeen)void this.prologue();else void this.enter(chapter,!this.save.completed.includes(chapter)&&!!this.save.levels[CHAPTERS[chapter-1].id]);});
+    this.overlay.querySelector<HTMLElement>('.chapter-hotspot')?.focus({preventScroll:true});
+  }
+  private async newJourney():Promise<void>{
+    const generation=this.generation;
+    if(Object.keys(this.save.levels).length&&!await this.confirmReset('开始新的旅途会重置本浏览器中的五关进度。原版第一关存档仍保留。'))return;
+    if(generation!==this.generation||this.disposed)return;
+    this.audio.unlock();const muted=this.save.muted;this.state=null;this.level=null;this.bundle=null;this.save={...freshCampaign(),muted};this.persist();
+    await this.prologue();
+  }
+  private async prologue():Promise<void>{
+    const generation=this.generation;
+    await this.showPages(STORY_PAGES,'跳过序章');if(generation!==this.generation||this.disposed)return;this.save.prologueSeen=true;this.persist();await this.enter(1,false);
+  }
+  private confirmReset(message:string):Promise<boolean>{
+    const wasModal=this.modal;this.setModal(true);this.overlay.className='campaign-overlay';this.overlay.innerHTML='<article class="conclusion-card"><h2>重新出发？</h2><p id="reset-description"></p><div class="menu-primary"><button id="reset-cancel">保留进度</button><button id="reset-confirm" class="primary-button">确认重新开始</button></div></article>';this.el('reset-description').textContent=message;
+    return new Promise(resolve=>{this.el('reset-cancel').onclick=()=>{if(wasModal)this.menu();else this.setModal(false);resolve(false);};this.el('reset-confirm').onclick=()=>{this.setModal(false);resolve(true);};this.el('reset-cancel').focus();});
+  }
+  private async enter(chapter:number,resume:boolean):Promise<void>{
+    if(!this.modal){this.overlay.className='campaign-overlay scene-transition';this.overlay.replaceChildren();}
+    const generation=++this.generation;this.loading?.abort();this.loading=new AbortController();this.busy=true;this.setModal(true);this.hud.hidden=true;
+    this.audio.stopEffects();
+    // Hold the selection, letter or comic until the next original chapter card is ready.
+    this.overlay.inert=true;
+    this.overlay.setAttribute('aria-busy','true');
+    try{
+      const response=await fetch(`${BASE}level${chapter}.json`,{signal:this.loading.signal});if(!response.ok)throw Error(`关卡读取失败：${response.status}`);const bundle=await response.json() as Bundle;
+      const level=normalizeGraph(bundle.definition);
+      const model=this.preload?.chapter===chapter?await this.preload.model:null;
+      if(generation!==this.generation||this.disposed)return;
+      this.preload=null;await this.scene.load(level,model);
+      if(generation!==this.generation||this.disposed)return;
+      this.bundle=bundle;this.level=level;
+      const saved=this.save.levels[level.definition.id];
+      this.state=resume&&saved?.revision===level.definition.revision?restoreRuntime(level,saved.state):null;
+      if(!this.state&&resume&&chapter===1)this.state=migrateFirstLevel(level,readLocal(OLD_SAVE_KEY));
+      this.state??=initialRuntime(level);const resumed=reduceRuntime(level,this.state,{type:'Resume'});if(resumed.ok)this.state=resumed.state;this.save.current=chapter;this.busy=false;this.hud.hidden=false;
+      this.scene.applyOverrides(bundle.overrides);
+      this.scene.finalizeStatics();
+      this.scene.restoreMechanisms(this.state);this.scene.setState(this.state);this.update();this.persist();void this.audio.chapter(chapter);
+      this.overlay.removeAttribute('aria-busy');
+      const title=bundle.story.find(s=>s.title);
+      if(!resume&&title)await this.textPages([title.text],'进入关卡');
+      if(generation!==this.generation||this.disposed||!this.state)return;
+      this.setModal(false);
+      if(!resume&&!matchMedia('(prefers-reduced-motion: reduce)').matches)this.scene.canvas.animate([{opacity:0},{opacity:1}],{duration:3000});
+      if(this.state.pending)await this.handle({type:'cue',id:this.state.pending});
+      else if(this.state.flow.phase==='victory')await this.finishChapter();
+    }catch(error){if(generation!==this.generation||this.disposed)return;this.busy=false;this.setModal(true);this.overlay.removeAttribute('aria-busy');this.overlay.className='campaign-overlay';this.overlay.innerHTML='<article class="loading-card"><h2>场景暂时没有加载成功</h2><p id="load-error"></p><button id="load-retry" class="primary-button">重试这一关</button><button id="load-menu">返回选关</button></article>';this.el('load-error').textContent=error instanceof Error?error.message:'请检查网络连接';this.el('load-retry').onclick=()=>void this.enter(chapter,resume);this.el('load-menu').onclick=()=>this.menu();}
+  }
+  private async moveTo(to:string):Promise<void>{
+    if(!this.level||!this.state||this.busy||this.modal||this.level.definition.completion==='exhibit')return;
+    if(to===this.state.flow.playerCell){await this.contextAction();return;}
+    const from=this.state.flow.playerCell,path=expandStraightPath(this.level.normalized,from,to);if(!path.ok){this.toast(path.error.message);return;}
+    let visible=this.state;const level=this.level;
+    await this.dispatch({type:'MoveStraight',to},async approach=>this.scene.animatePath(from,path.cells.slice(0,path.cells.indexOf(this.state!.flow.playerCell)+1),cell=>{
+      const step=reduceRuntime(level,visible,{type:'MoveOne',to:cell});if(step.ok){
+        visible=step.state;this.scene.setState(visible,false);
+        for(const event of step.events)if((event.type==='cue'||event.type==='cue-reverted')&&event.id==='blue-tree')approach(event.id,event.type);
+      }
+    },approach));
+  }
+  private async contextAction():Promise<void>{
+    if(!this.level||!this.state)return;const flow=this.state.flow,source=this.level.normalized.sourceByCell.get(flow.playerCell),sink=this.level.normalized.sinkByCell.get(flow.playerCell);
+    if(!flow.activeRoute&&source&&!flow.usedSourceIds.includes(source.id))await this.dispatch({type:'StartRoute',sourceId:source.id});
+    else if(flow.activeRoute&&sink)await this.dispatch({type:'CommitAtSink',sinkId:sink.id});
+  }
+  private async dispatch(action:RuntimeAction,animate?:(approach:(id:string,type?:'cue'|'cue-reverted')=>void)=>Promise<void>):Promise<void>{
+    if(!this.level||!this.state||this.busy||this.modal)return;const result=reduceRuntime(this.level,this.state,action);
+    if(!result.ok){this.toast(result.error.message);this.audio.effect('error');return;}
+    const generation=this.generation;this.state=result.state;this.busy=true;if(!animate)this.scene.setState(this.state);this.update();this.persist();
+    if(['Undo','Redo','Restart','CancelRoute'].includes(action.type)){this.scene.clearFlowPulses();this.audio.stopEffects();this.scene.restoreMechanisms(this.state);this.audio.effect('undo');}
+    const played = new Set<RuntimeEvent>();
+    const approach = (id:string,type:'cue'|'cue-reverted'='cue') => {
+      if (generation !== this.generation || this.disposed) return;
+      const event = result.events.find(e => !played.has(e) && e.type === type && 'id' in e && e.id === id);
+      if (event) { played.add(event); void this.handle(event); }
+    };
+    try{if(animate)await animate(approach);}finally{if(generation===this.generation){this.busy=false;this.scene.setState(this.state);this.update();}}
+    if(generation!==this.generation)return;
+    for(const event of result.events){if(generation!==this.generation||this.disposed)return;if(played.has(event))continue;await this.handle(event);}
+  }
+  private async handle(event:RuntimeEvent):Promise<void>{
+    if(event.type==='cue-reverted'){this.scene.resetPassive(event.id);return;}
+    if(event.type==='route-started')this.audio.effect('start');
+    if(event.type==='route-committed'){
+      this.scene.pulseSink(event.sinkId);
+      this.audio.effect('commit');
+    }
+    if(event.type==='cue'){
+      if(event.id==='truth'){const generation=this.generation;await this.dialogue(1);if(generation!==this.generation||!this.state||!this.level)return;const result=reduceRuntime(this.level,this.state,{type:'CompleteCue',id:'truth'});if(result.ok)this.state=result.state;this.setModal(false);this.update();this.persist();return;}
+      if(event.id==='blue-tree'||this.level?.definition.stages.find(s=>s.id===event.id)?.passive){this.scene.playPassive(event.id);this.audio.cue(event.id);return;}
+      await this.playStage(event.id);
+    }
+    if(event.type==='level-won')await this.finishChapter();
+  }
+  private async playStage(id:string):Promise<void>{
+    if(!this.state||!this.level||this.stagePlaying)return;this.stagePlaying=true;this.busy=true;this.scene.setEnabled(false);this.update();
+    const generation=this.generation,chapter=this.level.definition.chapter,stage=this.level.definition.stages.find(s=>s.id===id)!,detail=this.bundle?.stageDetails.find(s=>s.id===id);
+    try{
+      const duration=detail?.seconds??(id==='final-offering'?8:id==='restoration'?8:1.2);
+      const dialogues:Promise<void>[]=[];const requested=new Set<number>();
+      const narrate=(page:number)=>{if(generation!==this.generation||this.disposed||requested.has(page))return;requested.add(page);dialogues.push(this.dialogue(page,(id==='restoration'&&chapter===2)||(id==='green-tree')?4:page));};
+      this.audio.cue(id,id==='restoration'&&chapter===1?'river':id==='restoration'&&chapter===2?'butterfly':id);
+      const movie=this.scene.cue(id,duration,stage.transportTo,narrate);
+      if(id.startsWith('city-narrative-'))narrate((detail?.narrativeIndex??0)+1);
+      await movie;if(generation!==this.generation)return;
+      if(detail?.endsLevel){
+        if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+          this.fade=this.scene.canvas.animate([{opacity:1},{opacity:0}],{duration:3000,fill:'forwards'});
+          try{await this.fade.finished;}catch{}
+        }
+        if(generation!==this.generation||this.disposed)return;
+        this.resolvePages?.();
+      }
+      await Promise.all(dialogues);if(generation!==this.generation)return;
+      const result=reduceRuntime(this.level,this.state,{type:'CompleteCue',id});
+      if(!result.ok){this.toast(result.error.message);return;}this.state=result.state;this.scene.setState(this.state);this.persist();
+      this.stagePlaying=false;this.busy=false;this.setModal(false);this.update();for(const event of result.events){if(generation!==this.generation||this.disposed)return;await this.handle(event);}
+    }finally{if(generation===this.generation){this.stagePlaying=false;this.busy=false;this.update();}}
+  }
+  private async finishChapter():Promise<void>{
+    if(!this.level)return;const chapter=this.level.definition.chapter;
+    this.audio.stopEffects();
+    this.save.completed=[...new Set([...this.save.completed,chapter])];
+    this.save.unlocked=Math.min(5,Math.max(this.save.unlocked,chapter+1));this.persist();
+    this.fade?.cancel();this.fade=null;
+    if(chapter===5){await this.ending();return;}
+    await this.showChapterCut(chapter);
+  }
+  private async showChapterCut(chapter:number):Promise<void>{
+    this.setModal(true);this.overlay.className='campaign-overlay chapter-cut';
+    const image=chapter===1?'chapter1-5.png':`chapter${chapter}-2.png`;
+    this.overlay.innerHTML=`<article class="comic-page" data-chapter="${chapter}"><img src="${BASE}${image}" alt="第${chapter}章原版过场插画"><progress id="chapter-loading" aria-label="下一章模型加载进度" max="1" value="0"></progress><button id="next-chapter" class="original-control comic-next" aria-label="前往${CHAPTERS[chapter].title}" hidden></button></article>`;
+    const next=this.el<HTMLButtonElement>('next-chapter'),bar=this.el<HTMLProgressElement>('chapter-loading');
+    const chapterModel=this.preloadModel(chapter+1,bar,this.loading?.signal);
+    this.preload={chapter:chapter+1,model:chapterModel};
+    next.onclick=()=>void this.enter(chapter+1,false);void this.audio.cut(chapter);
+    await chapterModel;if(!next.isConnected||this.disposed)return;
+    next.hidden=false;next.focus({preventScroll:true});
+  }
+  private async preloadModel(chapter:number,bar:HTMLProgressElement,signal?:AbortSignal):Promise<ArrayBuffer|null>{
+    try{
+      const response=await fetch(`${BASE}level${chapter}.glb`,{signal});
+      if(!response.ok)return null;
+      const total=Number(response.headers.get('content-length'));
+      if(!total||!response.body){bar.removeAttribute('value');return await response.arrayBuffer();}
+      const reader=response.body.getReader(),chunks:Uint8Array<ArrayBuffer>[]=[];let loaded=0;
+      while(true){const {value,done}=await reader.read();if(done)break;chunks.push(value);loaded+=value.length;bar.value=Math.min(.99,loaded/total);}
+      return await new Blob(chunks).arrayBuffer();
+    }catch{return null;}finally{bar.value=1;}
+  }
+  private async ending():Promise<void>{
+    const generation=this.generation;
+    this.setModal(true);this.audio.setPaused(true);this.overlay.className='campaign-overlay ending-surface';
+    this.overlay.innerHTML=`<article><video id="ending-video" src="${BASE}ending.mp4" playsinline preload="metadata" aria-label="莫尔曼的救赎原版结局影片"></video><p id="ending-status" role="status"></p></article>`;
+    const video=this.el<HTMLVideoElement>('ending-video');video.muted=this.save.muted;
+    let finished=false;const done=(watched:boolean)=>{if(finished||generation!==this.generation||this.disposed)return;finished=true;video.pause();video.removeAttribute('src');video.load();if(watched){this.save.endingSeen=true;this.persist();}this.conclusion();};
+    video.onended=()=>done(true);
+    video.onerror=()=>{
+      if(generation!==this.generation||this.disposed||finished)return;
+      const status=this.el('ending-status'),retry=document.createElement('button'),returnButton=document.createElement('button');
+      status.textContent='影片加载失败。';retry.textContent='重试播放';returnButton.textContent='返回旅途完成';
+      retry.onclick=()=>{status.replaceChildren();video.load();void play();};
+      returnButton.onclick=()=>done(false);status.append(retry,returnButton);
+    };
+    const play=async()=>{
+      try{await video.play();}catch{
+        if(generation!==this.generation||this.disposed||finished||video.error)return;
+        const button=document.createElement('button');button.textContent='播放结局影片';
+        button.onclick=()=>{this.el('ending-status').replaceChildren();void play();};
+        this.el('ending-status').replaceChildren(button);
+      }
+    };
+    await play();
+  }
+  private async conclusion():Promise<void>{
+    this.overlay.className='campaign-overlay conclusion-surface';
+    this.overlay.innerHTML=`<article class="conclusion-card">
+      <h1 tabindex="-1">旅途完成</h1>
+      <p>河流的终点，即是我们的来处。</p>
+      <img class="team-photo" src="${teamPhoto}" width="3264" height="2448" alt="《莫尔曼的救赎》团队获奖合影">
+      <div class="conclusion-actions" inert>
+        <div class="menu-primary">
+          <button id="ending-replay">重看结局</button>
+          <button id="ending-menu">返回选关</button>
+          <button id="ending-restart">重新开始</button>
+        </div>
+        <a href="https://github.com/Xinglong9901/merman-redemption" target="_blank" rel="noopener noreferrer">项目源码 · GitHub（团队访问）</a>
+      </div>
+    </article>`;
+    const card=this.overlay.querySelector<HTMLElement>('.conclusion-card')!;
+    const photo=card.querySelector('img')!;
+    const photoReady=photo.decode().catch(()=>{photo.hidden=true;});
+    this.el('ending-replay').onclick=()=>void this.ending();
+    this.el('ending-menu').onclick=()=>{this.audio.setPaused(false);this.menu();};
+    this.el('ending-restart').onclick=()=>{this.audio.setPaused(false);void this.newJourney();};
+    const pause=(ms:number)=>new Promise<void>(resolve=>window.setTimeout(resolve,ms));
+    card.querySelector('h1')!.focus({preventScroll:true});
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const lines=Array.from(card.querySelectorAll('h1,p'),line=>{
+        const fullText=line.textContent??'',typed=document.createTextNode(''),rest=document.createElement('bdi');
+        line.setAttribute('aria-label',fullText);
+        rest.className='unwritten';rest.textContent=fullText;line.replaceChildren(typed,rest);
+        return {typed,rest,fullText};
+      });
+      for(const [index,{typed,rest,fullText}] of lines.entries()){
+        if(index>0)await pause(240);
+        for(const glyph of fullText){
+          if(typed.length)await pause(95);
+          if(!card.isConnected||this.disposed)return;
+          typed.appendData(glyph);rest.textContent=fullText.slice(typed.length);
+        }
+        rest.remove();
+      }
+    }
+    await Promise.all([pause(1000),photoReady]);
+    if(!card.isConnected||this.disposed)return;
+    photo.classList.add('revealed');
+    await Promise.allSettled(photo.getAnimations().map(animation=>animation.finished));
+    await pause(5000);
+    if(!card.isConnected||this.disposed)return;
+    card.querySelector<HTMLElement>('.conclusion-actions')!.inert=false;
+  }
+  private async dialogue(from:number,to=from):Promise<void>{const pages=this.bundle?.story.filter(p=>!p.title&&p.page>=from&&p.page<=to).map(p=>p.text)??[];if(pages.length)await this.textPages(pages,'继续旅途',true);}
+  private textPages(texts:string[],skip:string,subtitle=false):Promise<void>{return this.showPages(texts.map((body,i)=>({id:`chapter-text-${i}`,eyebrow:'',title:'',body,surface:'monologue'})),skip,subtitle);}
+  private help():Promise<void>{if(this.busy)return Promise.resolve();const generation=this.generation;return this.showPages(TUTORIAL_PAGES,'返回游戏').then(()=>{if(generation===this.generation&&!this.disposed)this.setModal(false);});}
+  private showPages(pages:readonly StoryPage[],skip:string,subtitle=false):Promise<void>{
+    if(!pages.length)return Promise.resolve();this.resolvePages?.();const sequence=++this.sequence;this.setModal(true,subtitle);let index=0,last=-Infinity,leaving=false;
+    return new Promise(resolve=>{
+      const finish=()=>{if(sequence!==this.sequence||!this.resolvePages)return;this.pageKey=null;this.resolvePages=null;if(subtitle&&!this.disposed)this.setModal(false);resolve();};this.resolvePages=finish;
+      const draw=()=>{const page=pages[index];const title=page.body.trimStart().startsWith('【');
+        this.overlay.className=`campaign-overlay story-screen ${subtitle?'subtitle-surface':page.surface==='letter'?'letter-surface':title?'chapter-title-surface':'monologue-surface'}`;
+        const cityLetter=subtitle&&page.body.includes('这是城市的遗书');
+        if(cityLetter)this.overlay.classList.add('city-letter');
+        if(subtitle&&this.level?.definition.chapter===5)this.overlay.classList.add('truth-subtitle');
+        this.overlay.innerHTML=`<article class="narrative-sheet"><button id="page-next" aria-label="继续"><span id="narrative-content"></span></button></article><details class="story-options"><summary class="gear" aria-label="旁白设置"></summary><button id="page-back" ${index===0?'disabled':''}>上一页</button><button id="page-skip">${skip}</button></details>`;
+        const content=this.el('narrative-content');if(page.image){const image=new Image();image.src=import.meta.env.BASE_URL+page.image.src.replace(/^\//,'');image.alt=page.body;image.draggable=false;image.onerror=()=>{content.textContent=page.body;};content.append(image);}else this.richText(content,page.body,true);
+        this.el('page-next').setAttribute('aria-label',page.body+'，点击继续');
+        const reveal=subtitle&&!cityLetter?this.typeLines(content):null;
+        const next=async()=>{const now=performance.now();if(leaving||now-last<170)return;last=now;if(reveal?.())return;
+          if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(title||subtitle||page.id.startsWith('prologue-'))){
+            leaving=true;try{await content.animate([{opacity:1},{opacity:0}],{duration:subtitle?500:1000,fill:'forwards'}).finished;}catch{}leaving=false;
+            if(sequence!==this.sequence||!this.resolvePages||this.disposed)return;
+          }
+          if(++index>=pages.length)finish();else draw();};
+        const prev=()=>{const now=performance.now();if(leaving||now-last<220||!index)return;last=now;--index;draw();};
+        this.el('page-back').onclick=prev;this.el('page-next').onclick=next;this.el('page-skip').onclick=finish;
+        this.pageKey=e=>{if(e.repeat)return;if(e.key==='ArrowLeft'){e.preventDefault();prev();}else if(e.key==='ArrowRight'){e.preventDefault();next();}};this.el('page-next').focus({preventScroll:true});
+      };draw();
+    });
+  }
+  private typeLines(content:HTMLElement):()=>boolean{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>false;
+    let column=0;
+    for(const run of Array.from(content.children)){
+      const chars=document.createDocumentFragment();
+      for(const char of run.textContent??''){
+        if(char==='\n'){chars.append(char);column=0;continue;}
+        const glyph=document.createElement('span');glyph.textContent=char;glyph.className='typing-glyph';glyph.style.animationDelay=`${column++*.05}s`;chars.append(glyph);
+      }
+      run.replaceChildren(chars);
+    }
+    return ()=>{const hidden=[...content.querySelectorAll<HTMLElement>('.typing-glyph')].some(g=>getComputedStyle(g).opacity==='0');if(hidden)content.classList.add('fully-revealed');return hidden;};
+  }
+  private richText(target:HTMLElement,text:string,compact:boolean):void{
+    let source=text.replace(/\r/g,'').trim();if(compact)source=source.replace(/[ \t]*\n[ \t]*\n+/g,'\n');let color='';
+    for(const token of source.split(/(\[(?:[0-9a-f]{6,8}|-|i|b|u|\/i|\/b|\/u)\])/gi)){if(/^\[[0-9a-f]{6,8}\]$/i.test(token)){color='#'+token.slice(1,7);continue;}if(token==='[-]'){color='';continue;}if(/^\[\/?[ibu]\]$/i.test(token))continue;const span=document.createElement('span');span.textContent=token;if(color)span.style.color=color;target.append(span);}
+  }
+  private update():void{
+    if(!this.state||!this.level)return;const flow=this.state.flow,level=this.level.normalized,derived=derive(level,flow),mask=flow.activeRoute?derived.preview.routes.get(flow.activeRoute.id)?.masks.at(-1)??0:0;
+    this.el('chapter-number').textContent=`第 ${this.level.definition.chapter} 章`;this.el('chapter-name').textContent=this.level.definition.title;
+    this.el('flow-color').textContent=`当前水流 ${FLOW_SYMBOLS[mask]}`;this.el('sink-count').textContent=`洞口 ${[...derived.preview.sinkStates.values()].filter(s=>s.satisfied).length} / ${level.sinks.length}`;
+    this.el('road-count').textContent=this.level.definition.completion==='offering'?'寻找最后的能量':`道路 ${[...level.requiredCells].filter(c=>derived.canonical.coveredCells.has(c)).length} / ${level.requiredCells.size}`;
+    const source=level.sourceByCell.get(flow.playerCell),sink=level.sinkByCell.get(flow.playerCell),context=this.el<HTMLButtonElement>('context');
+    const exhibit=this.level.definition.completion==='exhibit';
+    this.el('extra-controls').hidden=exhibit;
+    this.el('original-next').hidden=!exhibit||this.busy;
+    context.textContent=flow.activeRoute?(sink?'向洞口灌注':'引导水流前进'):(source&&!flow.usedSourceIds.includes(source.id)?'从泉眼引流':'走向一处泉眼');
+    context.disabled=this.busy||flow.phase==='victory'||!(flow.activeRoute?sink:source&&!flow.usedSourceIds.includes(source.id));
+    this.el<HTMLButtonElement>('undo').disabled=this.busy||(!flow.activeRoute&&!this.state.undo.length);this.el<HTMLButtonElement>('redo').disabled=this.busy||!!flow.activeRoute||!this.state.redo.length;this.el<HTMLButtonElement>('cancel').disabled=this.busy||!flow.activeRoute;
+    const portal=this.level.definition.edges.find(e=>e.kind==='portal'&&e.from===flow.playerCell);this.el<HTMLButtonElement>('portal').hidden=!portal;this.el<HTMLButtonElement>('portal').disabled=this.busy||!!portal?.requires?.some(id=>!this.state!.stages.includes(id));this.el('portal').textContent=`单向传送 ◇ → ${portal?.to??''}`;
+    const action=this.el<HTMLButtonElement>('scene-action'),usePortal=context.disabled&&portal&&!this.el<HTMLButtonElement>('portal').disabled;
+    action.hidden=this.busy||(context.disabled&&!usePortal);action.dataset.action=usePortal?'portal':'color';action.setAttribute('aria-label',usePortal?'穿过洞口':context.textContent!);action.title=action.getAttribute('aria-label')!;
+    action.textContent=usePortal?'◇':'';
+    const neighbors=this.el('neighbors');neighbors.replaceChildren();for(const id of level.adjacency.get(flow.playerCell)??[]){const button=document.createElement('button'),edge=this.level.edges.get(`${flow.playerCell}>${id}`);button.textContent=`${edge?.kind==='portal'?'单向传送':'前往'} ${id}`;button.dataset.node=id;button.disabled=this.busy||!!edge?.requires?.some(s=>!this.state!.stages.includes(s));button.onclick=()=>void this.moveTo(id);neighbors.append(button);}
+    this.el('game-status').textContent=this.busy?'河流正在复苏…':flow.activeRoute?'再次点击脚下洞口，或按“向洞口灌注”。':'选择连通道路移动；到达泉眼后开始引流。';
+    if(!this.busy&&portal)this.el('game-status').textContent=portal.requires?.some(id=>!this.state!.stages.includes(id))?'先唤醒橙色洞口并填满上层道路。此洞单向通往下层。':'此洞口为单向传送，可携水前往另一端。';
+  }
+  private readonly key=(event:KeyboardEvent):void=>{
+    if(this.modal){if(event.key==='Tab'){const list=[...this.overlay.querySelectorAll<HTMLElement>('button:not(:disabled),video,[tabindex="0"]')];if(list.length){const first=list[0],last=list.at(-1)!;if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}}this.pageKey?.(event);return;}
+    if(event.repeat||this.level?.definition.completion==='exhibit')return;
+    if(event.key==='F1'){
+      event.preventDefault();this.toggleAuxiliary();return;
+    }
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){event.preventDefault();void this.dispatch({type:event.shiftKey?'Redo':'Undo'});}else if(event.key==='Escape')void this.dispatch({type:'CancelRoute'});else if(event.key.toLowerCase()==='e'||(event.key===' '&&document.activeElement===this.scene.canvas)){event.preventDefault();void this.contextAction();}else if(event.key.toLowerCase()==='h')void this.help();
+  };
+  private persist():void{
+    if(this.state&&this.level)this.save.levels[this.level.definition.id]={revision:this.level.definition.revision,state:this.state};
+    try{localStorage.setItem(CAMPAIGN_SAVE_KEY,JSON.stringify(this.save));}catch{this.toast('浏览器未允许保存进度，本次仍可继续游玩。');}
+  }
+  private toast(text:string):void{const el=this.el('campaign-toast');el.textContent=text;el.classList.add('is-visible');clearTimeout(this.toastTimer);this.toastTimer=window.setTimeout(()=>el.classList.remove('is-visible'),3500);}
+  private stopVideo():void{const video=this.root.querySelector<HTMLVideoElement>('#ending-video');if(video){video.onended=null;video.onerror=null;video.pause();video.removeAttribute('src');video.load();}}
+  dispose():void{if(this.disposed)return;this.disposed=true;++this.generation;this.loading?.abort();this.events.abort();this.resolvePages?.();this.fade?.cancel();this.stopVideo();this.scene.dispose();this.audio.dispose();clearTimeout(this.toastTimer);}
+}

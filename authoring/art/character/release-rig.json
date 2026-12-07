@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "file": "merman.glb",
+  "bytes": 227584,
+  "sha256": "03a2d55342ffad3c858761e746456ea038b00baea1d208674328adac15a34d8b",
+  "coordinates": "Unity units; right-handed Z reflection; model root identity",
+  "sourceFiles": [
+    {
+      "path": "level10",
+      "sha256": "8dcca55f6f6ad0cfc0078155b038833a97a964bbcf694ca920132533c7b735d7"
+    },
+    {
+      "path": "sharedassets2.assets",
+      "sha256": "8721e025ce94196e73394f547fcf0459276e625a84803dd801c712a27a3cd632"
+    },
+    {
+      "path": "sharedassets2.assets.resS",
+      "sha256": "e2aa55269922e0f4d141e2147382c80b367851fa9f5abc35ceceb570a71ac71c"
+    }
+  ],
+  "mesh": {
+    "file": "sharedassets2.assets",
+    "pathId": 45
+  },
+  "vertexCount": 2772,
+  "boneCount": 17,
+  "clips": [
+    {
+      "name": "Character_Idle",
+      "source": {
+        "file": "sharedassets2.assets",
+        "pathId": 57
+      },
+      "channels": 5,
+      "unmapped": []
+    },
+    {
+      "name": "Character_Walk",
+      "source": {
+        "file": "sharedassets2.assets",
+        "pathId": 58
+      },
+      "channels": 9,
+      "unmapped": []
+    },
+    {
+      "name": "Character_Walk_Slow",
+      "source": {
+        "file": "sharedassets2.assets",
+        "pathId": 59
+      },
+      "channels": 9,
+      "unmapped": []
+    }
+  ],
+  "pathToNode": {
+    "": 0,
+    "Hips": 1,
+    "Hips/Spine": 2,
+    "Hips/Spine/Head": 3,
+    "Hips/Spine/Head/Point light": 4,
+    "Hips/Spine/Head/Hat": 5,
+    "Hips/Spine/Head/Hat/Hat-ball": 6,
+    "Hips/Spine/LeftUpperArm": 7,
+    "Hips/Spine/LeftUpperArm/LeftLowerArm": 8,
+    "Hips/Spine/LeftUpperArm/LeftLowerArm/LeftHand": 9,
+    "Hips/Spine/RightUpperArm": 10,
+    "Hips/Spine/RightUpperArm/RightLowerArm": 11,
+    "Hips/Spine/RightUpperArm/RightLowerArm/RightHand": 12,
+    "Hips/LeftUpperLeg": 13,
+    "Hips/LeftUpperLeg/LeftLowerLeg": 14,
+    "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot": 15,
+    "Hips/RightUpperLeg": 16,
+    "Hips/RightUpperLeg/RightLowerLeg": 17,
+    "Hips/RightUpperLeg/RightLowerLeg/RightFoot": 18
+  },
+  "license": "unknown"
+}

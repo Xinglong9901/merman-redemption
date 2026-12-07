@@ -1,0 +1,202 @@
+{
+  "id": "level-5",
+  "revision": 1,
+  "scene": "level18",
+  "completion": "offering",
+  "spawn": "2,0",
+  "nodes": [
+    {
+      "id": "1,1",
+      "position": [
+        -124.699997,
+        21.199993,
+        -125.599998
+      ],
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "1,2",
+      "position": [
+        -124.699997,
+        21.199986,
+        -75.599991
+      ],
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "1,3",
+      "position": [
+        -124.699997,
+        21.199986,
+        -25.599991
+      ],
+      "row": 1,
+      "col": 3
+    },
+    {
+      "id": "1,4",
+      "position": [
+        -124.699997,
+        21.19997,
+        24.400024
+      ],
+      "row": 1,
+      "col": 4
+    },
+    {
+      "id": "2,0",
+      "position": [
+        -74.699997,
+        21.200001,
+        -175.600006
+      ],
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "2,1",
+      "position": [
+        -74.699997,
+        21.199997,
+        -125.599998
+      ],
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "2,4",
+      "position": [
+        -74.699997,
+        21.19997,
+        24.400024
+      ],
+      "row": 2,
+      "col": 4
+    },
+    {
+      "id": "3,4",
+      "position": [
+        -24.699997,
+        21.19997,
+        24.400024
+      ],
+      "row": 3,
+      "col": 4
+    },
+    {
+      "id": "4,4",
+      "position": [
+        25.300003,
+        21.19997,
+        24.400024
+      ],
+      "row": 4,
+      "col": 4
+    }
+  ],
+  "edges": [
+    {
+      "id": "walk:1,1|2,1",
+      "from": "1,1",
+      "to": "2,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,1|1,2",
+      "from": "1,1",
+      "to": "1,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,2|1,3",
+      "from": "1,2",
+      "to": "1,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,3|1,4",
+      "from": "1,3",
+      "to": "1,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,4|2,4",
+      "from": "1,4",
+      "to": "2,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:2,0|2,1",
+      "from": "2,0",
+      "to": "2,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:2,4|3,4",
+      "from": "2,4",
+      "to": "3,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:3,4|4,4",
+      "from": "3,4",
+      "to": "4,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-2,1",
+      "node": "2,1",
+      "color": 1
+    }
+  ],
+  "sinks": [
+    {
+      "id": "sink-4,4",
+      "node": "4,4",
+      "required": 1
+    }
+  ],
+  "requiredNodes": [],
+  "stages": [
+    {
+      "id": "truth",
+      "enterNode": "1,4",
+      "requiresColor": true,
+      "narrativeIndex": 0,
+      "once": true
+    },
+    {
+      "id": "final-offering",
+      "requiresSinks": [
+        "4,4"
+      ],
+      "once": true,
+      "narrativeIndex": 1,
+      "jumpDelay": 4,
+      "endingDelay": 8,
+      "effect": "jump-and-rainbow-river",
+      "endsLevel": true,
+      "sourceTrigger": "JumpAnimator-901"
+    }
+  ]
+}

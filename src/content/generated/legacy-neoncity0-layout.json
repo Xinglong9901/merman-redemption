@@ -1,0 +1,4042 @@
+{
+  "schemaVersion": 2,
+  "coordinateSpace": "unity-world",
+  "source": "Assets/Demo/Scenes/neoncity0.unity",
+  "extractedAt": "2026-08-27T17:43:41.685Z",
+  "prefabInstances": 88,
+  "voxelPlacements": 71,
+  "activeVoxelPlacements": 66,
+  "unresolvedTransforms": 0,
+  "placements": [
+    {
+      "instanceId": "50347242",
+      "prefabGuid": "d2152be7f0d1b450fac53a969efb77be",
+      "prefabPath": "Assets/Prefabs/Neon5.prefab",
+      "voxelSource": "Assets/neon city vox files/neon5.vox",
+      "name": "Neon5 (2)",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        145.8,
+        43.2,
+        -98.9
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        74.99999700000001,
+        -0.0000019999999949504854,
+        -74.999998
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "254334749",
+      "prefabGuid": "9b379d0bf1eaf45cb8b4a9442baa7148",
+      "prefabPath": "Assets/Prefabs/FinishGreen.prefab",
+      "voxelSource": "Assets/neon city vox files/finish-green.vox",
+      "name": "FinishGreen (1)",
+      "parentTransformId": "1158511647",
+      "parentPath": [
+        "ColorStart&Finish"
+      ],
+      "localPosition": [
+        26.3125,
+        103.661224,
+        -115.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -25,
+        0,
+        -75.000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "255131786",
+      "prefabGuid": "98e5797ca61194218afc745d7ddf88c9",
+      "prefabPath": "Assets/Prefabs/ChannelRECT.prefab",
+      "voxelSource": "Assets/neon city vox files/channel-rect.vox",
+      "name": "ChannelRECT (2)",
+      "parentTransformId": "569545217",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Channel"
+      ],
+      "localPosition": [
+        76.3125,
+        88.661224,
+        -65.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        25,
+        -15.000001999999995,
+        -25
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "297047124",
+      "prefabGuid": "99869baee2f4744c4a0df0dc342b2622",
+      "prefabPath": "Assets/Prefabs/Plane.prefab",
+      "name": "Plane (4)",
+      "parentTransformId": "1149777865",
+      "parentPath": [
+        "Object",
+        "GradientBox"
+      ],
+      "localPosition": [
+        -148.5,
+        -97,
+        -40.848896
+      ],
+      "localRotation": [
+        0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "localScale": [
+        1,
+        1,
+        40
+      ],
+      "position": [
+        -199.8125,
+        -200.661226,
+        0.000014000000000180535
+      ],
+      "rotation": [
+        -0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "scale": [
+        1,
+        1,
+        40
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "306288113",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (26)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        76.3125,
+        103.661224,
+        -115.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        25,
+        -0.0000019999999949504854,
+        -75
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "310534351",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (9)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        126.3125,
+        103.661224,
+        84.15109
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        75,
+        -0.0000019999999949504854,
+        125
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "322622541",
+      "prefabGuid": "adc775123b07143ddbfeb6db26d69246",
+      "prefabPath": "Assets/Prefabs/Buildingx2x50.prefab",
+      "voxelSource": "Assets/neon city vox files/neon50x100x50.vox",
+      "name": "Buildingx2x50 (1)",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        70.8,
+        43.2,
+        -198.9
+      ],
+      "localRotation": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        -1,
+        1,
+        1
+      ],
+      "position": [
+        -0.000003000000006636583,
+        -0.0000019999999949504854,
+        -174.999998
+      ],
+      "rotation": [
+        0,
+        0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        -1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "343087502",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (18)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        -73.6875,
+        103.661224,
+        -115.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -125,
+        -0.0000019999999949504854,
+        -75
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "422137213",
+      "prefabGuid": "59df39009d8fe41ba832f30e4fe9a030",
+      "prefabPath": "Assets/Prefabs/StartYellow.prefab",
+      "voxelSource": "Assets/neon city vox files/start-yellow.vox",
+      "parentTransformId": "1158511647",
+      "parentPath": [
+        "ColorStart&Finish"
+      ],
+      "localPosition": [
+        176.3125,
+        103.661224,
+        84.15109
+      ],
+      "localRotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125,
+        0,
+        124.999997
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "active": true,
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "452608708",
+      "prefabGuid": "6464dee478a01468ebf3325edbdce073",
+      "prefabPath": "Assets/NEWcharacter/Merman.prefab",
+      "voxelSource": "Assets/NEWcharacter/character_v1.vox",
+      "parentTransformId": "0",
+      "parentPath": [],
+      "localPosition": [
+        -73,
+        0.5901432,
+        123
+      ],
+      "localRotation": [
+        0,
+        -0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -73,
+        0.5901432,
+        123
+      ],
+      "rotation": [
+        0,
+        -0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "active": false,
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "456085176",
+      "prefabGuid": "c1b261c63ea33114aaed14b2def7aad2",
+      "prefabPath": "Assets/Pixel Arsenal/Prefabs/Sparkle/SparkleGreen.prefab",
+      "name": "SparkleGreen (1)",
+      "parentTransformId": "827595359",
+      "parentPath": [
+        "FinishEffects"
+      ],
+      "localPosition": [
+        -7.41,
+        7.53,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1.0000005,
+        1.0000005
+      ],
+      "position": [
+        -23.19999999999999,
+        19.99999198620048,
+        -75.60000801379951
+      ],
+      "rotation": [
+        -0.7071067999999991,
+        0,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        20,
+        20.000011064250163,
+        20.000011064250163
+      ],
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "468666092",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (17)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        76.3125,
+        103.661224,
+        -165.8489
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        25,
+        -0.0000019999999949504854,
+        -124.99998999999998
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "487359134",
+      "prefabGuid": "3baad5261fede45bab17eec90ec0438b",
+      "prefabPath": "Assets/MarvelousTechniques/Prefab/OverlayCamera.prefab",
+      "parentTransformId": "0",
+      "parentPath": [],
+      "localPosition": [
+        261,
+        406,
+        -188
+      ],
+      "localRotation": [
+        0.42008516,
+        -0.38626748,
+        0.13069458,
+        0.8107063
+      ],
+      "localScale": [
+        1,
+        1,
+        1.7484329
+      ],
+      "position": [
+        261,
+        406,
+        -188
+      ],
+      "rotation": [
+        0.42008514309946987,
+        -0.3862674611621886,
+        0.1306945726950921,
+        0.8107063824745923
+      ],
+      "scale": [
+        0.9999999620403851,
+        0.9999999558153599,
+        1.7484327700116336
+      ],
+      "active": false,
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "499124868",
+      "prefabGuid": "d3094972cee714a209caf1957791bc08",
+      "prefabPath": "Assets/Prefabs/ChannelOPST.prefab",
+      "voxelSource": "Assets/neon city vox files/channel-opst.vox",
+      "name": "ChannelOPST (3)",
+      "parentTransformId": "569545217",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Channel"
+      ],
+      "localPosition": [
+        -23.6875,
+        88.661224,
+        -65.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -75,
+        -15.000001999999995,
+        -25
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "502268193",
+      "prefabGuid": "6104dc17b02376745a85e495858beb9a",
+      "prefabPath": "Assets/Pixel Arsenal/Prefabs/Sparkle/SparkleBlue.prefab",
+      "parentTransformId": "827595359",
+      "parentPath": [
+        "FinishEffects"
+      ],
+      "localPosition": [
+        -4.95,
+        7.6,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        26,
+        19.99999191170301,
+        -77.00000808829697
+      ],
+      "rotation": [
+        -0.7071067999999991,
+        0,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        20,
+        20.00000106424963,
+        20.00000106424963
+      ],
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "517170020",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (28)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        26.3125,
+        103.661224,
+        -115.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -25,
+        -0.0000019999999949504854,
+        -75
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "544522500",
+      "prefabGuid": "99869baee2f4744c4a0df0dc342b2622",
+      "prefabPath": "Assets/Prefabs/Plane.prefab",
+      "name": "Plane (1)",
+      "parentTransformId": "1149777865",
+      "parentPath": [
+        "Object",
+        "GradientBox"
+      ],
+      "localPosition": [
+        252.3125,
+        -96.338776,
+        -40.848907
+      ],
+      "localRotation": [
+        -0.5,
+        -0.5,
+        -0.5,
+        0.5
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        201,
+        -200.000002,
+        0.000003000000006636583
+      ],
+      "rotation": [
+        0.5,
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "551080105",
+      "prefabGuid": "adc775123b07143ddbfeb6db26d69246",
+      "prefabPath": "Assets/Prefabs/Buildingx2x50.prefab",
+      "voxelSource": "Assets/neon city vox files/neon50x100x50.vox",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        145.8,
+        43.2,
+        26.1
+      ],
+      "localRotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        74.99999700000001,
+        -0.0000019999999949504854,
+        50.00000200000001
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "560660308",
+      "prefabGuid": "9b379d0bf1eaf45cb8b4a9442baa7148",
+      "prefabPath": "Assets/Prefabs/FinishGreen.prefab",
+      "voxelSource": "Assets/neon city vox files/finish-green.vox",
+      "parentTransformId": "1158511647",
+      "parentPath": [
+        "ColorStart&Finish"
+      ],
+      "localPosition": [
+        -73.6875,
+        103.661224,
+        -165.8489
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -125,
+        0,
+        -124.99999299999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "600306643",
+      "prefabGuid": "d3094972cee714a209caf1957791bc08",
+      "prefabPath": "Assets/Prefabs/ChannelOPST.prefab",
+      "voxelSource": "Assets/neon city vox files/channel-opst.vox",
+      "parentTransformId": "569545217",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Channel"
+      ],
+      "localPosition": [
+        -123.6875,
+        88.661224,
+        -215.8489
+      ],
+      "localRotation": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -175,
+        -15.000001999999995,
+        -174.99998999999997
+      ],
+      "rotation": [
+        0,
+        0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "603572707",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (22)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        -123.6875,
+        103.661224,
+        -115.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -175,
+        -0.0000019999999949504854,
+        -75
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "618336554",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (10)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        -23.6875,
+        103.661224,
+        84.15109
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -75,
+        -0.0000019999999949504854,
+        125
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "696341300",
+      "prefabGuid": "df6e1eff333fd4dcda8f6f3604e1d71f",
+      "prefabPath": "Assets/Prefabs/Buildingx2.prefab",
+      "voxelSource": "Assets/neon city vox files/build-50x100.vox",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        -104.2,
+        43.2,
+        -23.9
+      ],
+      "localRotation": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -175.000003,
+        -0.0000019999999949504854,
+        0.0000020000000056086265
+      ],
+      "rotation": [
+        0,
+        0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "709819422",
+      "prefabGuid": "16f97b089fd677449823bea50cafc1f5",
+      "prefabPath": "Assets/Pixel Arsenal/Prefabs/Sparkle/SparkleRed.prefab",
+      "parentTransformId": "827595359",
+      "parentPath": [
+        "FinishEffects"
+      ],
+      "localPosition": [
+        0,
+        0,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125,
+        20,
+        75
+      ],
+      "rotation": [
+        -0.7071067999999991,
+        0,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        20,
+        20.00000106424963,
+        20.00000106424963
+      ],
+      "active": true,
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "723479903",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (8)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        126.3125,
+        103.661224,
+        84.15109
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        75,
+        -0.0000019999999949504854,
+        125
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "750151394",
+      "prefabGuid": "a8feb2a50d1374b469db93c69dd9c0f8",
+      "prefabPath": "Assets/Prefabs/Waterbox-NEW.prefab",
+      "name": "Waterbox",
+      "parentTransformId": "488061355",
+      "parentPath": [
+        "EndAnimator"
+      ],
+      "localPosition": [
+        -147.08731,
+        -135.44374,
+        29.249527
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -61.00001,
+        -24.39998999999999,
+        -76.00000299999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "active": false,
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "755510144",
+      "prefabGuid": "3cec58934a80dd440953a42a1d17492d",
+      "prefabPath": "Assets/Pixel Arsenal/Prefabs/Nova/NovaRed.prefab",
+      "parentTransformId": "1176889381",
+      "parentPath": [
+        "StartEffects"
+      ],
+      "localPosition": [
+        113,
+        2.92,
+        -181
+      ],
+      "localRotation": [
+        -0.7071068,
+        0,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        5,
+        5,
+        0
+      ],
+      "position": [
+        125,
+        1.9999999,
+        -175
+      ],
+      "rotation": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "scale": [
+        5,
+        5.000000266062408,
+        0
+      ],
+      "active": true,
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "756032624",
+      "prefabGuid": "80501adb2033f46d68f9f11841c70fa4",
+      "prefabPath": "Assets/Prefabs/FinishYellow.prefab",
+      "voxelSource": "Assets/neon city vox files/finish-yellow.vox",
+      "parentTransformId": "1158511647",
+      "parentPath": [
+        "ColorStart&Finish"
+      ],
+      "localPosition": [
+        -123.6875,
+        103.661224,
+        34.151093
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -175,
+        0,
+        75
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "781554930",
+      "prefabGuid": "ae5ef7b545e944a7799246a8f06065b5",
+      "prefabPath": "Assets/Prefabs/Board2-small.prefab",
+      "voxelSource": "Assets/neon city vox files/board2-small.vox",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        245.8,
+        43.2,
+        1.1000004
+      ],
+      "localRotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        174.999997,
+        -0.0000019999999949504854,
+        25.000002400000003
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "794806838",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (3)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        176.3125,
+        103.661224,
+        -65.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125,
+        -0.0000019999999949504854,
+        -25
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "799304361",
+      "prefabGuid": "adac04cca7eb24565af3acf4af406949",
+      "prefabPath": "Assets/Prefabs/PathBlue.prefab",
+      "voxelSource": "Assets/neon city vox files/blue path.vox",
+      "parentTransformId": "1951843494",
+      "parentPath": [
+        "Path"
+      ],
+      "localPosition": [
+        -210.375,
+        -110.6875,
+        211.5
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -125,
+        0,
+        75
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "811402320",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (27)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        -73.6875,
+        103.661224,
+        -165.8489
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -125,
+        -0.0000019999999949504854,
+        -124.99998999999998
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "824955320",
+      "prefabGuid": "2f0923dcb83d840d8b07258b9f2c308a",
+      "prefabPath": "Assets/Prefabs/Neon4.prefab",
+      "voxelSource": "Assets/neon city vox files/neon4.vox",
+      "name": "Neon4 (1)",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        145.8,
+        43.2,
+        -148.9
+      ],
+      "localRotation": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        74.99999700000001,
+        -0.0000019999999949504854,
+        -124.999998
+      ],
+      "rotation": [
+        0,
+        0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "915320056",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (7)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        -23.6875,
+        103.661224,
+        134.1511
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -75,
+        -0.0000019999999949504854,
+        175.00001000000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "923786793",
+      "prefabGuid": "9876ed5813e9c40ceb9757f9350575c5",
+      "prefabPath": "Assets/Prefabs/StartBlue.prefab",
+      "voxelSource": "Assets/neon city vox files/start-blue.vox",
+      "name": "StartBlue (1)",
+      "parentTransformId": "1158511647",
+      "parentPath": [
+        "ColorStart&Finish"
+      ],
+      "localPosition": [
+        26.3125,
+        103.661224,
+        -165.8489
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -25,
+        0,
+        -124.99999299999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "active": true,
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "948221961",
+      "prefabGuid": "5c8c66d2a4d0c4e569d04bffbff26415",
+      "prefabPath": "Assets/Prefabs/Board1.prefab",
+      "voxelSource": "Assets/neon city vox files/board1.vox",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        245.8,
+        43.2,
+        76.1
+      ],
+      "localRotation": [
+        0,
+        -0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        174.999997,
+        -0.0000019999999949504854,
+        100.000002
+      ],
+      "rotation": [
+        0,
+        -0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "955967973",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (4)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        176.3125,
+        103.661224,
+        -15.848907
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125,
+        -0.0000019999999949504854,
+        25.000003000000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "963038898",
+      "prefabGuid": "59df39009d8fe41ba832f30e4fe9a030",
+      "prefabPath": "Assets/Prefabs/StartYellow.prefab",
+      "voxelSource": "Assets/neon city vox files/start-yellow.vox",
+      "name": "StartYellow (1)",
+      "parentTransformId": "1158511647",
+      "parentPath": [
+        "ColorStart&Finish"
+      ],
+      "localPosition": [
+        -123.6875,
+        103.661224,
+        -115.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -175,
+        0,
+        -75.000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "active": true,
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "970666246",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        226.3125,
+        103.661224,
+        -215.8489
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        175,
+        -0.0000019999999949504854,
+        -174.99998999999997
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "970982962",
+      "prefabGuid": "d3094972cee714a209caf1957791bc08",
+      "prefabPath": "Assets/Prefabs/ChannelOPST.prefab",
+      "voxelSource": "Assets/neon city vox files/channel-opst.vox",
+      "name": "ChannelOPST (2)",
+      "parentTransformId": "569545217",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Channel"
+      ],
+      "localPosition": [
+        -23.6875,
+        88.661224,
+        -165.8489
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -75,
+        -15.000001999999995,
+        -124.99998999999998
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "971948205",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (21)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        176.3125,
+        103.661224,
+        84.15109
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125,
+        -0.0000019999999949504854,
+        125
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1000894675",
+      "prefabGuid": "040b048f1580b441a8d0bcefe5286e23",
+      "prefabPath": "Assets/Prefabs/StartRed.prefab",
+      "voxelSource": "Assets/neon city vox files/start-red.vox",
+      "parentTransformId": "1158511647",
+      "parentPath": [
+        "ColorStart&Finish"
+      ],
+      "localPosition": [
+        176.3125,
+        103.661224,
+        -215.8489
+      ],
+      "localRotation": [
+        0,
+        -0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125,
+        0,
+        -174.999993
+      ],
+      "rotation": [
+        0,
+        -0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "active": true,
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1002839415",
+      "prefabGuid": "1bbd618a9a11c4218a582dd64debc799",
+      "prefabPath": "Assets/Prefabs/ChannelOPSTnobar.prefab",
+      "voxelSource": "Assets/neon city vox files/channel-opst-nobar.vox",
+      "parentTransformId": "569545217",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Channel"
+      ],
+      "localPosition": [
+        -23.6875,
+        88.661224,
+        -115.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -75,
+        -15.000001999999995,
+        -75
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1058670741",
+      "prefabGuid": "a61ab5e63d80b4d2eb4969d82ea641f0",
+      "prefabPath": "Assets/Prefabs/FinishBlue.prefab",
+      "voxelSource": "Assets/neon city vox files/finish-blue.vox",
+      "parentTransformId": "1158511647",
+      "parentPath": [
+        "ColorStart&Finish"
+      ],
+      "localPosition": [
+        76.3125,
+        103.661224,
+        -115.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        25,
+        0,
+        -75.000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1086208417",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (5)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        176.3125,
+        103.661224,
+        -215.8489
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125,
+        -0.0000019999999949504854,
+        -174.99998999999997
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1093197019",
+      "prefabGuid": "9b91bc277b170744aada3cd8c0766ac5",
+      "prefabPath": "Assets/Pixel Arsenal/Prefabs/Nova/NovaYellow.prefab",
+      "parentTransformId": "1176889381",
+      "parentPath": [
+        "StartEffects"
+      ],
+      "localPosition": [
+        113,
+        2.92,
+        -181
+      ],
+      "localRotation": [
+        -0.7071068,
+        0,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        5,
+        5,
+        0
+      ],
+      "position": [
+        125,
+        1.9999999,
+        -175
+      ],
+      "rotation": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "scale": [
+        5,
+        5.000000266062408,
+        0
+      ],
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1100788501",
+      "prefabGuid": "98e5797ca61194218afc745d7ddf88c9",
+      "prefabPath": "Assets/Prefabs/ChannelRECT.prefab",
+      "voxelSource": "Assets/neon city vox files/channel-rect.vox",
+      "name": "ChannelRECT (4)",
+      "parentTransformId": "569545217",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Channel"
+      ],
+      "localPosition": [
+        76.3125,
+        88.661224,
+        -15.848907
+      ],
+      "localRotation": [
+        0,
+        -0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        25,
+        -15.000001999999995,
+        25.000003000000003
+      ],
+      "rotation": [
+        0,
+        -0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1129821506",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (19)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        -73.6875,
+        103.661224,
+        -65.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -125,
+        -0.0000019999999949504854,
+        -25
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1144227472",
+      "prefabGuid": "9876ed5813e9c40ceb9757f9350575c5",
+      "prefabPath": "Assets/Prefabs/StartBlue.prefab",
+      "voxelSource": "Assets/neon city vox files/start-blue.vox",
+      "parentTransformId": "1158511647",
+      "parentPath": [
+        "ColorStart&Finish"
+      ],
+      "localPosition": [
+        -73.6875,
+        103.661224,
+        -15.848907
+      ],
+      "localRotation": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -125,
+        0,
+        24.999999999999996
+      ],
+      "rotation": [
+        0,
+        0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "active": true,
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1153618445",
+      "prefabGuid": "2f0923dcb83d840d8b07258b9f2c308a",
+      "prefabPath": "Assets/Prefabs/Neon4.prefab",
+      "voxelSource": "Assets/neon city vox files/neon4.vox",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        145.8,
+        43.2,
+        -48.9
+      ],
+      "localRotation": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        74.99999700000001,
+        -0.0000019999999949504854,
+        -24.999997999999994
+      ],
+      "rotation": [
+        0,
+        0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1172518965",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (1)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        176.3125,
+        103.661224,
+        -165.8489
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125,
+        -0.0000019999999949504854,
+        -124.99998999999998
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1190325285",
+      "prefabGuid": "d2152be7f0d1b450fac53a969efb77be",
+      "prefabPath": "Assets/Prefabs/Neon5.prefab",
+      "voxelSource": "Assets/neon city vox files/neon5.vox",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        245.8,
+        43.2,
+        -48.9
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        174.999997,
+        -0.0000019999999949504854,
+        -24.999997999999994
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1201495182",
+      "prefabGuid": "44d97dca85ac4425db61c3e5672126ac",
+      "prefabPath": "Assets/Prefabs/PathYellow.prefab",
+      "voxelSource": "Assets/neon city vox files/yellow path.vox",
+      "parentTransformId": "1951843494",
+      "parentPath": [
+        "Path"
+      ],
+      "localPosition": [
+        14.625,
+        -110.6875,
+        261.5
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        100,
+        0,
+        125
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1203999717",
+      "prefabGuid": "13cfc8bc5e48942698a78eb03859608a",
+      "prefabPath": "Assets/Prefabs/Neon2.prefab",
+      "voxelSource": "Assets/neon city vox files/neon2.vox",
+      "name": "Neon2 (3)",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        245.8,
+        43.2,
+        -148.9
+      ],
+      "localRotation": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        174.999997,
+        -0.0000019999999949504854,
+        -124.999998
+      ],
+      "rotation": [
+        0,
+        0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "active": true,
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1210996934",
+      "prefabGuid": "a6df9ebbd2bea40c3a67a6ddfedba179",
+      "prefabPath": "Assets/Prefabs/Board3.prefab",
+      "voxelSource": "Assets/neon city vox files/board3.vox",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        -104.2,
+        43.2,
+        -148.9
+      ],
+      "localRotation": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -175.000003,
+        -0.0000019999999949504854,
+        -124.999998
+      ],
+      "rotation": [
+        0,
+        0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1233171831",
+      "prefabGuid": "d3094972cee714a209caf1957791bc08",
+      "prefabPath": "Assets/Prefabs/ChannelOPST.prefab",
+      "voxelSource": "Assets/neon city vox files/channel-opst.vox",
+      "name": "ChannelOPST (1)",
+      "parentTransformId": "569545217",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Channel"
+      ],
+      "localPosition": [
+        -73.6875,
+        88.661224,
+        -215.8489
+      ],
+      "localRotation": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -125,
+        -15.000001999999995,
+        -174.99998999999997
+      ],
+      "rotation": [
+        0,
+        0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1243658562",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (6)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        26.3125,
+        103.661224,
+        134.1511
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -25,
+        -0.0000019999999949504854,
+        175.00001000000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1250433029",
+      "prefabGuid": "99869baee2f4744c4a0df0dc342b2622",
+      "prefabPath": "Assets/Prefabs/Plane.prefab",
+      "parentTransformId": "1149777865",
+      "parentPath": [
+        "Object",
+        "GradientBox"
+      ],
+      "localPosition": [
+        51.3125,
+        -96.338776,
+        -241
+      ],
+      "localRotation": [
+        -0.7071068,
+        0,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        41,
+        1,
+        40.000015
+      ],
+      "position": [
+        0,
+        -200.000002,
+        -200.15109
+      ],
+      "rotation": [
+        -0.707106799999999,
+        0,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        41,
+        1.0000000532124818,
+        40.00001712850006
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1375945555",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (2)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        176.3125,
+        103.661224,
+        -115.84891
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125,
+        -0.0000019999999949504854,
+        -75
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1403924506",
+      "prefabGuid": "3e021758e76614698be35d7f10c65bee",
+      "prefabPath": "Assets/Prefabs/PathGreen.prefab",
+      "voxelSource": "Assets/neon city vox files/green path.vox",
+      "parentTransformId": "1951843494",
+      "parentPath": [
+        "Path"
+      ],
+      "localPosition": [
+        -210.375,
+        -110.6875,
+        61.5
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -125,
+        0,
+        -75
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1469373814",
+      "prefabGuid": "4261d0e51b7b84384b9673ad5c25bddb",
+      "prefabPath": "Assets/Prefabs/Buildingx4.prefab",
+      "voxelSource": "Assets/neon city vox files/buildingx4.vox",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        171.70001,
+        42.7,
+        151.1
+      ],
+      "localRotation": [
+        0,
+        -0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        100.90000699999999,
+        -0.500001999999995,
+        175.000002
+      ],
+      "rotation": [
+        0,
+        -0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1512557957",
+      "prefabGuid": "3fbd3c16052c24d0bb0a77adafac8dbb",
+      "prefabPath": "Assets/Prefabs/PathRed.prefab",
+      "voxelSource": "Assets/neon city vox files/red path.vox",
+      "parentTransformId": "1951843494",
+      "parentPath": [
+        "Path"
+      ],
+      "localPosition": [
+        39.625,
+        -110.6875,
+        -13.5
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125,
+        0,
+        -150
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1524263853",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (23)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        -123.6875,
+        103.661224,
+        34.151093
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -175,
+        -0.0000019999999949504854,
+        75.000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1556621452",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (11)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        26.3125,
+        103.661224,
+        84.15109
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -25,
+        -0.0000019999999949504854,
+        125
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1563200082",
+      "prefabGuid": "7ca13ebe3f61d4283a5d476fabda991c",
+      "prefabPath": "Assets/Pics/PickUpButton.prefab",
+      "parentTransformId": "0",
+      "parentPath": [],
+      "localPosition": [
+        125.7,
+        85.2,
+        -177.3
+      ],
+      "localRotation": [
+        -0.27059805,
+        -0.6532815,
+        0.6532815,
+        -0.27059805
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125.7,
+        85.2,
+        -177.3
+      ],
+      "rotation": [
+        0.2705980419862174,
+        0.653281489418783,
+        -0.6532814806530168,
+        0.27059803322045156
+      ],
+      "scale": [
+        1.000000078206156,
+        1.0000000458121059,
+        1.0000000458121057
+      ],
+      "active": false,
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1564278462",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (15)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        -73.6875,
+        103.661224,
+        34.151093
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -125,
+        -0.0000019999999949504854,
+        75.000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1601974434",
+      "prefabGuid": "c1b261c63ea33114aaed14b2def7aad2",
+      "prefabPath": "Assets/Pixel Arsenal/Prefabs/Sparkle/SparkleGreen.prefab",
+      "parentTransformId": "827595359",
+      "parentPath": [
+        "FinishEffects"
+      ],
+      "localPosition": [
+        -12.51,
+        9.98,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -125.19999999999999,
+        19.999989378788953,
+        -124.60001062121103
+      ],
+      "rotation": [
+        -0.7071067999999991,
+        0,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        20,
+        20.00000106424963,
+        20.00000106424963
+      ],
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1604031291",
+      "prefabGuid": "66b77db59c45f4b458727d360f7d94a1",
+      "prefabPath": "Assets/Prefabs/Neon3.prefab",
+      "voxelSource": "Assets/neon city vox files/neon3.vox",
+      "name": "Neon3 (3)",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        145.8,
+        43.2,
+        -198.9
+      ],
+      "localRotation": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        74.99999700000001,
+        -0.0000019999999949504854,
+        -174.999998
+      ],
+      "rotation": [
+        0,
+        0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1623321937",
+      "prefabGuid": "197074e57d1fb47c6a73428348d1cf4b",
+      "prefabPath": "Assets/Prefabs/ChannelSINGLE.prefab",
+      "voxelSource": "Assets/neon city vox files/channel-single.vox",
+      "parentTransformId": "569545217",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Channel"
+      ],
+      "localPosition": [
+        26.3125,
+        88.661224,
+        -15.848907
+      ],
+      "localRotation": [
+        0,
+        -0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -25,
+        -15.000001999999995,
+        25.000003000000003
+      ],
+      "rotation": [
+        0,
+        -0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1711493397",
+      "prefabGuid": "b87716c6b332d4c9cb33e37bcfb55119",
+      "prefabPath": "Assets/Prefabs/BornPoint.prefab",
+      "parentTransformId": "1173380264",
+      "parentPath": [
+        "Object"
+      ],
+      "localPosition": [
+        137.24005,
+        -22.380684,
+        -146.12097
+      ],
+      "localRotation": [
+        0,
+        0.38268343,
+        0,
+        0.92387956
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        175,
+        1,
+        -174.999996
+      ],
+      "rotation": [
+        0,
+        0.3826834366272651,
+        0,
+        0.9238795307458361
+      ],
+      "scale": [
+        1.0000000143466004,
+        1,
+        1.0000000143466004
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1712874755",
+      "prefabGuid": "9c5caf1877823be429261815b3e546db",
+      "prefabPath": "Assets/Pixel Arsenal/Prefabs/Nova/NovaBlue.prefab",
+      "parentTransformId": "1176889381",
+      "parentPath": [
+        "StartEffects"
+      ],
+      "localPosition": [
+        113,
+        2.92,
+        -181
+      ],
+      "localRotation": [
+        -0.7071068,
+        0,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        5,
+        5,
+        0
+      ],
+      "position": [
+        125,
+        1.9999999,
+        -175
+      ],
+      "rotation": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "scale": [
+        5,
+        5.000000266062408,
+        0
+      ],
+      "active": true,
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1715201019",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (12)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        76.3125,
+        103.661224,
+        84.15109
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        25,
+        -0.0000019999999949504854,
+        125
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1767868729",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (16)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        76.3125,
+        103.661224,
+        34.151093
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        25,
+        -0.0000019999999949504854,
+        75.000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1774643448",
+      "prefabGuid": "af7dff769e2514eb6aa0230227e04244",
+      "prefabPath": "Assets/Prefabs/Bridge-s.prefab",
+      "voxelSource": "Assets/neon city vox files/bridge.vox",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        -4.199997,
+        33.8,
+        -99.5
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -75,
+        -9.400002,
+        -75.599998
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1819356593",
+      "prefabGuid": "eac5db7c038c84c5dadd70fc03abff18",
+      "prefabPath": "Assets/Prefabs/Plane (2).prefab",
+      "parentTransformId": "1149777865",
+      "parentPath": [
+        "Object",
+        "GradientBox"
+      ],
+      "localPosition": [
+        -149.6875,
+        98.36122,
+        -15.848907
+      ],
+      "localRotation": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -201,
+        -5.300005999999996,
+        25.000003000000003
+      ],
+      "rotation": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "active": false,
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1839522341",
+      "prefabGuid": "98e5797ca61194218afc745d7ddf88c9",
+      "prefabPath": "Assets/Prefabs/ChannelRECT.prefab",
+      "voxelSource": "Assets/neon city vox files/channel-rect.vox",
+      "name": "ChannelRECT (3)",
+      "parentTransformId": "569545217",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Channel"
+      ],
+      "localPosition": [
+        26.3125,
+        88.661224,
+        -65.84891
+      ],
+      "localRotation": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -25,
+        -15.000001999999995,
+        -25
+      ],
+      "rotation": [
+        0,
+        0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1917945679",
+      "prefabGuid": "ca29ee214850a4f928a4fe583c7b9276",
+      "prefabPath": "Assets/Prefabs/Buildingx4L.prefab",
+      "voxelSource": "Assets/neon city vox files/neon100x100x100.vox",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        -79.2,
+        43.2,
+        126.1
+      ],
+      "localRotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -150.000003,
+        -0.0000019999999949504854,
+        150.000002
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1921302192",
+      "prefabGuid": "99869baee2f4744c4a0df0dc342b2622",
+      "prefabPath": "Assets/Prefabs/Plane.prefab",
+      "name": "Plane (5)",
+      "parentTransformId": "1149777865",
+      "parentPath": [
+        "Object",
+        "GradientBox"
+      ],
+      "localPosition": [
+        51.3125,
+        -96.338776,
+        159.1511
+      ],
+      "localRotation": [
+        0,
+        -0.7071068,
+        -0.7071068,
+        0
+      ],
+      "localScale": [
+        40.500046,
+        1,
+        40.000015
+      ],
+      "position": [
+        0,
+        -200.000002,
+        200.00001000000003
+      ],
+      "rotation": [
+        0,
+        0.7071067811865475,
+        0.7071067811865465,
+        0
+      ],
+      "scale": [
+        40.50005031021579,
+        1.0000000532124818,
+        40.00001712850006
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1933097700",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (13)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        26.3125,
+        103.661224,
+        34.151093
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -25,
+        -0.0000019999999949504854,
+        75.000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "1939828449",
+      "prefabGuid": "98e5797ca61194218afc745d7ddf88c9",
+      "prefabPath": "Assets/Prefabs/ChannelRECT.prefab",
+      "voxelSource": "Assets/neon city vox files/channel-rect.vox",
+      "name": "ChannelRECT (1)",
+      "parentTransformId": "569545217",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Channel"
+      ],
+      "localPosition": [
+        -23.6875,
+        88.661224,
+        -215.8489
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -75,
+        -15.000001999999995,
+        -174.99998999999997
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "2003034794",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (20)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        176.3125,
+        103.661224,
+        34.151093
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125,
+        -0.0000019999999949504854,
+        75.000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "2024474683",
+      "prefabGuid": "e516c165e1c3440bf965dbd34a494aa9",
+      "prefabPath": "Assets/Prefabs/FinishRed.prefab",
+      "voxelSource": "Assets/neon city vox files/finish-red.vox",
+      "parentTransformId": "1158511647",
+      "parentPath": [
+        "ColorStart&Finish"
+      ],
+      "localPosition": [
+        176.3125,
+        103.661224,
+        34.151093
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        125,
+        0,
+        75
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "active": true,
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "2035092393",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (24)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        -73.6875,
+        103.661224,
+        -15.848907
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -125,
+        -0.0000019999999949504854,
+        25.000003000000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "2065721702",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (14)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        -23.6875,
+        103.661224,
+        34.151093
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -75,
+        -0.0000019999999949504854,
+        75.000003
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "2078572552",
+      "prefabGuid": "a2e79eb8f4540c8438677ffde9018db4",
+      "prefabPath": "Assets/Pixel Arsenal/Prefabs/Sparkle/SparkleYellow.prefab",
+      "parentTransformId": "827595359",
+      "parentPath": [
+        "FinishEffects"
+      ],
+      "localPosition": [
+        -14.95,
+        0.15,
+        0
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -174,
+        19.99999984036256,
+        71.99999984036256
+      ],
+      "rotation": [
+        -0.7071067999999991,
+        0,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        20,
+        20.00000106424963,
+        20.00000106424963
+      ],
+      "activeInHierarchy": false,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "2080415502",
+      "prefabGuid": "8c69e107a8d7447c6ab29357c1b62876",
+      "prefabPath": "Assets/Prefabs/FloorClean.prefab",
+      "voxelSource": "Assets/neon city vox files/floor-clean.vox",
+      "name": "FloorClean (25)",
+      "parentTransformId": "254928813",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Floor"
+      ],
+      "localPosition": [
+        26.3125,
+        103.661224,
+        -165.8489
+      ],
+      "localRotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -25,
+        -0.0000019999999949504854,
+        -124.99998999999998
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "2082497295",
+      "prefabGuid": "b73622e2ae1ef459a95dd96dbe4c457b",
+      "prefabPath": "Assets/Prefabs/Neon1.prefab",
+      "voxelSource": "Assets/neon city vox files/neon1.vox",
+      "name": "Neon1 (1)",
+      "parentTransformId": "654838533",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Buildings"
+      ],
+      "localPosition": [
+        245.8,
+        43.2,
+        -98.9
+      ],
+      "localRotation": [
+        0,
+        0.7071068,
+        0,
+        0.7071068
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        174.999997,
+        -0.0000019999999949504854,
+        -74.999998
+      ],
+      "rotation": [
+        0,
+        0.707106799999999,
+        0,
+        0.7071067623730954
+      ],
+      "scale": [
+        1.0000000532124818,
+        1,
+        1.0000000532124818
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    },
+    {
+      "instanceId": "2107131312",
+      "prefabGuid": "98e5797ca61194218afc745d7ddf88c9",
+      "prefabPath": "Assets/Prefabs/ChannelRECT.prefab",
+      "voxelSource": "Assets/neon city vox files/channel-rect.vox",
+      "parentTransformId": "569545217",
+      "parentPath": [
+        "Object",
+        "Level-1",
+        "Channel"
+      ],
+      "localPosition": [
+        -23.6875,
+        88.661224,
+        -15.848907
+      ],
+      "localRotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "localScale": [
+        1,
+        1,
+        1
+      ],
+      "position": [
+        -75,
+        -15.000001999999995,
+        25.000003000000003
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "activeInHierarchy": true,
+      "unresolvedTransform": false
+    }
+  ]
+}

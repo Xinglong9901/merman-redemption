@@ -1,0 +1,24 @@
+{
+  "id": "level-4",
+  "revision": 2,
+  "scene": "level16",
+  "completion": "exhibit",
+  "spawn": "5,4",
+  "nodes": [
+    {
+      "id": "5,4",
+      "position": [
+        75,
+        81.999999,
+        25.00003
+      ],
+      "row": 5,
+      "col": 4
+    }
+  ],
+  "edges": [],
+  "sources": [],
+  "sinks": [],
+  "requiredNodes": [],
+  "stages": []
+}

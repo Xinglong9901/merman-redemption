@@ -1,0 +1,1001 @@
+{
+  "id": "level-3",
+  "revision": 1,
+  "scene": "level14",
+  "completion": "stages",
+  "spawn": "1,6",
+  "nodes": [
+    {
+      "id": "0,1",
+      "position": [
+        -175.000001,
+        2,
+        -124.999998
+      ],
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "0,2",
+      "position": [
+        -175.000001,
+        1.999985,
+        -74.999983
+      ],
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "0,3",
+      "position": [
+        -175.000001,
+        1.999985,
+        -24.999985
+      ],
+      "row": 0,
+      "col": 3
+    },
+    {
+      "id": "1,0",
+      "position": [
+        -125.000001,
+        2,
+        -175.000006
+      ],
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "1,1",
+      "position": [
+        -125.000001,
+        2,
+        -124.999998
+      ],
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "1,2",
+      "position": [
+        -125,
+        1.999985,
+        -74.999985
+      ],
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "1,3",
+      "position": [
+        -125,
+        1.999985,
+        -24.999985
+      ],
+      "row": 1,
+      "col": 3
+    },
+    {
+      "id": "1,6",
+      "position": [
+        -125.000008,
+        22.493431,
+        125.000031
+      ],
+      "row": 1,
+      "col": 6
+    },
+    {
+      "id": "2,0",
+      "position": [
+        -75.000001,
+        2,
+        -175.000006
+      ],
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "2,1",
+      "position": [
+        -75.000001,
+        2,
+        -124.999998
+      ],
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "2,5",
+      "position": [
+        -75,
+        22.493431,
+        75.000031
+      ],
+      "row": 2,
+      "col": 5
+    },
+    {
+      "id": "2,6",
+      "position": [
+        -75,
+        22.493431,
+        125.000031
+      ],
+      "row": 2,
+      "col": 6
+    },
+    {
+      "id": "2,7",
+      "position": [
+        -75,
+        23.699986,
+        175.000031
+      ],
+      "row": 2,
+      "col": 7
+    },
+    {
+      "id": "3,0",
+      "position": [
+        -25,
+        2,
+        -174.999985
+      ],
+      "row": 3,
+      "col": 0
+    },
+    {
+      "id": "3,1",
+      "position": [
+        -25.000001,
+        2,
+        -124.999998
+      ],
+      "row": 3,
+      "col": 1
+    },
+    {
+      "id": "3,3",
+      "position": [
+        -25,
+        23.700001,
+        -24.999985
+      ],
+      "row": 3,
+      "col": 3
+    },
+    {
+      "id": "3,4",
+      "position": [
+        -25,
+        22.493431,
+        25.000031
+      ],
+      "row": 3,
+      "col": 4
+    },
+    {
+      "id": "3,5",
+      "position": [
+        -25,
+        22.493431,
+        75.000031
+      ],
+      "row": 3,
+      "col": 5
+    },
+    {
+      "id": "3,6",
+      "position": [
+        -25,
+        22.493431,
+        125.000031
+      ],
+      "row": 3,
+      "col": 6
+    },
+    {
+      "id": "4,1",
+      "position": [
+        25,
+        1.999992,
+        -124.999985
+      ],
+      "row": 4,
+      "col": 1
+    },
+    {
+      "id": "4,3",
+      "position": [
+        24.999999,
+        1.999985,
+        -24.999985
+      ],
+      "row": 4,
+      "col": 3
+    },
+    {
+      "id": "4,4",
+      "position": [
+        24.999999,
+        1.999969,
+        25.000032
+      ],
+      "row": 4,
+      "col": 4
+    },
+    {
+      "id": "4,5",
+      "position": [
+        25,
+        22.493431,
+        75.000031
+      ],
+      "row": 4,
+      "col": 5
+    },
+    {
+      "id": "4,6",
+      "position": [
+        25,
+        23.699986,
+        125.000031
+      ],
+      "row": 4,
+      "col": 6
+    },
+    {
+      "id": "5,0",
+      "position": [
+        75,
+        2,
+        -174.999985
+      ],
+      "row": 5,
+      "col": 0
+    },
+    {
+      "id": "5,1",
+      "position": [
+        75,
+        2,
+        -125
+      ],
+      "row": 5,
+      "col": 1
+    },
+    {
+      "id": "5,2",
+      "position": [
+        74.999999,
+        1.999985,
+        -74.999983
+      ],
+      "row": 5,
+      "col": 2
+    },
+    {
+      "id": "5,3",
+      "position": [
+        74.999999,
+        1.999985,
+        -24.999985
+      ],
+      "row": 5,
+      "col": 3
+    },
+    {
+      "id": "5,4",
+      "position": [
+        74.999999,
+        1.999969,
+        25.000032
+      ],
+      "row": 5,
+      "col": 4
+    },
+    {
+      "id": "5,5",
+      "position": [
+        75,
+        23.699986,
+        75.000031
+      ],
+      "row": 5,
+      "col": 5
+    },
+    {
+      "id": "6,0",
+      "position": [
+        124.999999,
+        2,
+        -175.000006
+      ],
+      "row": 6,
+      "col": 0
+    },
+    {
+      "id": "6,1",
+      "position": [
+        124.999999,
+        2,
+        -124.999998
+      ],
+      "row": 6,
+      "col": 1
+    },
+    {
+      "id": "6,2",
+      "position": [
+        124.999999,
+        1.999985,
+        -74.999983
+      ],
+      "row": 6,
+      "col": 2
+    },
+    {
+      "id": "6,3",
+      "position": [
+        124.999999,
+        1.999985,
+        -24.999985
+      ],
+      "row": 6,
+      "col": 3
+    },
+    {
+      "id": "6,4",
+      "position": [
+        124.999999,
+        1.999969,
+        25.000032
+      ],
+      "row": 6,
+      "col": 4
+    },
+    {
+      "id": "6,5",
+      "position": [
+        124.999999,
+        1.999969,
+        75.000032
+      ],
+      "row": 6,
+      "col": 5
+    },
+    {
+      "id": "7,4",
+      "position": [
+        174.999985,
+        1.999969,
+        25.000031
+      ],
+      "row": 7,
+      "col": 4
+    },
+    {
+      "id": "7,5",
+      "position": [
+        174.999985,
+        1.999969,
+        75.000031
+      ],
+      "row": 7,
+      "col": 5
+    }
+  ],
+  "edges": [
+    {
+      "id": "walk:0,1|1,1",
+      "from": "0,1",
+      "to": "1,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:0,1|0,2",
+      "from": "0,1",
+      "to": "0,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:0,2|1,2",
+      "from": "0,2",
+      "to": "1,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:0,2|0,3",
+      "from": "0,2",
+      "to": "0,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:0,3|1,3",
+      "from": "0,3",
+      "to": "1,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,0|2,0",
+      "from": "1,0",
+      "to": "2,0",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,0|1,1",
+      "from": "1,0",
+      "to": "1,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,1|2,1",
+      "from": "1,1",
+      "to": "2,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,1|1,2",
+      "from": "1,1",
+      "to": "1,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,2|1,3",
+      "from": "1,2",
+      "to": "1,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:1,6|2,6",
+      "from": "1,6",
+      "to": "2,6",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:2,0|3,0",
+      "from": "2,0",
+      "to": "3,0",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:2,0|2,1",
+      "from": "2,0",
+      "to": "2,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:2,1|3,1",
+      "from": "2,1",
+      "to": "3,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:2,5|3,5",
+      "from": "2,5",
+      "to": "3,5",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:2,5|2,6",
+      "from": "2,5",
+      "to": "2,6",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:2,6|3,6",
+      "from": "2,6",
+      "to": "3,6",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:2,6|2,7",
+      "from": "2,6",
+      "to": "2,7",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:3,0|3,1",
+      "from": "3,0",
+      "to": "3,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:3,1|4,1",
+      "from": "3,1",
+      "to": "4,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:3,3|4,3",
+      "from": "3,3",
+      "to": "4,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:3,3|3,4",
+      "from": "3,3",
+      "to": "3,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:3,4|4,4",
+      "from": "3,4",
+      "to": "4,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:3,4|3,5",
+      "from": "3,4",
+      "to": "3,5",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:3,5|4,5",
+      "from": "3,5",
+      "to": "4,5",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:3,5|3,6",
+      "from": "3,5",
+      "to": "3,6",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:3,6|4,6",
+      "from": "3,6",
+      "to": "4,6",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:4,1|5,1",
+      "from": "4,1",
+      "to": "5,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:4,3|5,3",
+      "from": "4,3",
+      "to": "5,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:4,3|4,4",
+      "from": "4,3",
+      "to": "4,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:4,4|5,4",
+      "from": "4,4",
+      "to": "5,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:4,4|4,5",
+      "from": "4,4",
+      "to": "4,5",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:4,5|5,5",
+      "from": "4,5",
+      "to": "5,5",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:4,5|4,6",
+      "from": "4,5",
+      "to": "4,6",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,0|6,0",
+      "from": "5,0",
+      "to": "6,0",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,0|5,1",
+      "from": "5,0",
+      "to": "5,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,1|6,1",
+      "from": "5,1",
+      "to": "6,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,1|5,2",
+      "from": "5,1",
+      "to": "5,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,2|6,2",
+      "from": "5,2",
+      "to": "6,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,2|5,3",
+      "from": "5,2",
+      "to": "5,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,3|6,3",
+      "from": "5,3",
+      "to": "6,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,3|5,4",
+      "from": "5,3",
+      "to": "5,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,4|6,4",
+      "from": "5,4",
+      "to": "6,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,4|5,5",
+      "from": "5,4",
+      "to": "5,5",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:5,5|6,5",
+      "from": "5,5",
+      "to": "6,5",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,0|6,1",
+      "from": "6,0",
+      "to": "6,1",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,1|6,2",
+      "from": "6,1",
+      "to": "6,2",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,2|6,3",
+      "from": "6,2",
+      "to": "6,3",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,3|6,4",
+      "from": "6,3",
+      "to": "6,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,4|7,4",
+      "from": "6,4",
+      "to": "7,4",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,4|6,5",
+      "from": "6,4",
+      "to": "6,5",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:6,5|7,5",
+      "from": "6,5",
+      "to": "7,5",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    },
+    {
+      "id": "walk:7,4|7,5",
+      "from": "7,4",
+      "to": "7,5",
+      "kind": "walk",
+      "bidirectional": true,
+      "carrying": "either"
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-1,2",
+      "node": "1,2",
+      "color": 4
+    },
+    {
+      "id": "source-1,3",
+      "node": "1,3",
+      "color": 2
+    },
+    {
+      "id": "source-2,7",
+      "node": "2,7",
+      "color": 2
+    },
+    {
+      "id": "source-4,6",
+      "node": "4,6",
+      "color": 1
+    },
+    {
+      "id": "source-5,1",
+      "node": "5,1",
+      "color": 2
+    },
+    {
+      "id": "source-7,5",
+      "node": "7,5",
+      "color": 4
+    }
+  ],
+  "sinks": [
+    {
+      "id": "sink-3,0",
+      "node": "3,0",
+      "required": 6
+    },
+    {
+      "id": "sink-3,3",
+      "node": "3,3",
+      "required": 3
+    },
+    {
+      "id": "sink-4,1",
+      "node": "4,1",
+      "required": 6
+    },
+    {
+      "id": "sink-5,0",
+      "node": "5,0",
+      "required": 6
+    },
+    {
+      "id": "sink-5,5",
+      "node": "5,5",
+      "required": 3
+    },
+    {
+      "id": "sink-7,4",
+      "node": "7,4",
+      "required": 6
+    }
+  ],
+  "requiredNodes": [
+    "0,1",
+    "0,2",
+    "0,3",
+    "1,0",
+    "1,1",
+    "1,2",
+    "1,3",
+    "2,0",
+    "2,1",
+    "2,5",
+    "2,6",
+    "2,7",
+    "3,0",
+    "3,1",
+    "3,3",
+    "3,4",
+    "3,5",
+    "3,6",
+    "4,1",
+    "4,3",
+    "4,4",
+    "4,5",
+    "4,6",
+    "5,0",
+    "5,1",
+    "5,2",
+    "5,3",
+    "5,4",
+    "5,5",
+    "6,0",
+    "6,1",
+    "6,2",
+    "6,3",
+    "6,4",
+    "6,5",
+    "7,4",
+    "7,5"
+  ],
+  "stages": [
+    {
+      "id": "box-crossing",
+      "requiresSinks": [
+        "3,3",
+        "5,5"
+      ],
+      "covers": [
+        "3,4",
+        "2,5",
+        "3,5",
+        "4,5",
+        "2,6",
+        "3,6",
+        "2,7",
+        "4,6",
+        "3,3",
+        "5,5"
+      ],
+      "once": true,
+      "effect": "BoxAnimator",
+      "sourceTrigger": "BoxAnimator-1415",
+      "enterNode": "1,6",
+      "transportTo": "1,2",
+      "seconds": 7.5,
+      "narrativeIndex": 0
+    },
+    {
+      "id": "blue-tree",
+      "requiresSinks": [
+        "7,4"
+      ],
+      "covers": [
+        "7,4",
+        "5,1",
+        "5,2",
+        "5,3",
+        "4,3",
+        "4,4",
+        "5,4",
+        "6,4"
+      ],
+      "once": true,
+      "effect": "TreeBlueAnimator",
+      "sourceTrigger": "TreeBlueAnimator-1495"
+    },
+    {
+      "id": "green-tree",
+      "requiresSinks": [
+        "3,0",
+        "5,0",
+        "4,1"
+      ],
+      "covers": [
+        "1,3",
+        "1,2",
+        "7,5",
+        "0,3",
+        "0,2",
+        "0,1",
+        "1,0",
+        "1,1",
+        "2,0",
+        "2,1",
+        "3,1",
+        "6,0",
+        "6,1",
+        "6,2",
+        "6,3",
+        "6,4",
+        "6,5",
+        "3,0",
+        "5,0",
+        "4,1"
+      ],
+      "once": true,
+      "effect": "TreeGreenAnimator",
+      "sourceTrigger": "TreeGreenAnimator-1508",
+      "seconds": 10,
+      "narrativeIndex": 1,
+      "endsLevel": true
+    }
+  ]
+}

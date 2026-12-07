@@ -1,0 +1,4 @@
+# Unity serializes empty YAML fields with a trailing space.
+*.unity whitespace=-trailing-space
+*.anim whitespace=-trailing-space
+*.meta whitespace=-trailing-space

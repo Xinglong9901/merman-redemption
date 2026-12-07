@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "levelId": "level-5",
+  "verification": "passed",
+  "method": "Every movement and route prefix replayed against recovered graph, two-route capacities and fixed-point RYB mixing; no debug movement",
+  "routes": [
+    {
+      "sourceId": "source-2,1",
+      "nodes": [
+        "2,1",
+        "1,1",
+        "1,2",
+        "1,3",
+        "1,4",
+        "2,4",
+        "3,4",
+        "4,4"
+      ],
+      "sinkId": "sink-4,4"
+    }
+  ],
+  "actions": [
+    {
+      "type": "move",
+      "to": "2,1",
+      "edgeId": "walk:2,0|2,1",
+      "carrying": false
+    },
+    {
+      "type": "start",
+      "sourceId": "source-2,1"
+    },
+    {
+      "type": "move",
+      "to": "1,1",
+      "edgeId": "walk:1,1|2,1",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "1,2",
+      "edgeId": "walk:1,1|1,2",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "1,3",
+      "edgeId": "walk:1,2|1,3",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "1,4",
+      "edgeId": "walk:1,3|1,4",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "2,4",
+      "edgeId": "walk:1,4|2,4",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "3,4",
+      "edgeId": "walk:2,4|3,4",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "4,4",
+      "edgeId": "walk:3,4|4,4",
+      "carrying": true
+    },
+    {
+      "type": "commit",
+      "sinkId": "sink-4,4"
+    },
+    {
+      "type": "complete-stage",
+      "stageId": "final-offering",
+      "waitSeconds": 0
+    }
+  ],
+  "events": [
+    {
+      "type": "stage-completed",
+      "stageId": "truth",
+      "afterAction": 6
+    },
+    {
+      "type": "stage-completed",
+      "stageId": "final-offering",
+      "afterAction": 10
+    }
+  ],
+  "expected": {
+    "coveredNodes": [
+      "1,1",
+      "1,2",
+      "1,3",
+      "1,4",
+      "2,1",
+      "2,4",
+      "3,4",
+      "4,4"
+    ],
+    "coveredCount": 8,
+    "satisfiedSinks": [
+      "sink-4,4"
+    ],
+    "arrivingMasks": {
+      "sink-4,4": 1
+    },
+    "completedStages": [
+      "final-offering",
+      "truth"
+    ],
+    "playerNode": "4,4",
+    "routeMasks": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "nodeCapacityMax": 1,
+    "edgeCapacityMax": 1,
+    "threePrimaryMixture": false
+  }
+}

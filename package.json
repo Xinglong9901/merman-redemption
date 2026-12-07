@@ -1,0 +1,38 @@
+{
+  "name": "merman-web-remake",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -p tsconfig.json && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "assets:convert": "tsx tools/convert-vox.ts",
+    "assets:validate": "tsx tools/validate-assets.ts",
+    "layout:extract": "tsx tools/extract-unity-layout.ts",
+    "campaign:prepare": "tsx tools/prepare-campaign.ts"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.2.1",
+    "@gltf-transform/extensions": "^4.2.1",
+    "@gltf-transform/functions": "^4.2.1",
+    "@openai/sites-vite-plugin": "^0.2.0",
+    "@types/node": "^22.19.19",
+    "@types/three": "^0.180.0",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "meshoptimizer": "^0.24.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vite": "8.4.1",
+    "vitest": "^4.1.12",
+    "yaml": "^2.8.1"
+  }
+}

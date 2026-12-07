@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "levelId": "level-2",
+  "verification": "passed",
+  "method": "Every movement and route prefix replayed against recovered graph, two-route capacities and fixed-point RYB mixing; no debug movement",
+  "routes": [
+    {
+      "sourceId": "source-7,3",
+      "nodes": [
+        "7,3",
+        "7,4",
+        "6,4",
+        "6,3",
+        "6,2",
+        "6,1",
+        "5,1"
+      ],
+      "sinkId": "sink-5,1"
+    },
+    {
+      "sourceId": "source-7,2",
+      "nodes": [
+        "7,2",
+        "6,2",
+        "5,2"
+      ],
+      "sinkId": "sink-5,2"
+    },
+    {
+      "sourceId": "source-7,6",
+      "nodes": [
+        "7,6",
+        "6,6",
+        "2,6",
+        "2,7"
+      ],
+      "sinkId": "sink-2,7"
+    },
+    {
+      "sourceId": "source-1,7",
+      "nodes": [
+        "1,7",
+        "1,6",
+        "1,5",
+        "1,4",
+        "1,3",
+        "2,3",
+        "2,2",
+        "2,1",
+        "1,1",
+        "0,1",
+        "0,2"
+      ],
+      "sinkId": "sink-0,2"
+    },
+    {
+      "sourceId": "source-0,3",
+      "nodes": [
+        "0,3",
+        "1,3",
+        "1,2"
+      ],
+      "sinkId": "sink-1,2"
+    }
+  ],
+  "actions": [
+    {
+      "type": "move",
+      "to": "7,2",
+      "edgeId": "walk:7,1|7,2",
+      "carrying": false
+    },
+    {
+      "type": "move",
+      "to": "7,3",
+      "edgeId": "walk:7,2|7,3",
+      "carrying": false
+    },
+    {
+      "type": "start",
+      "sourceId": "source-7,3"
+    },
+    {
+      "type": "move",
+      "to": "7,4",
+      "edgeId": "walk:7,3|7,4",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "6,4",
+      "edgeId": "walk:6,4|7,4",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "6,3",
+      "edgeId": "walk:6,3|6,4",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "6,2",
+      "edgeId": "walk:6,2|6,3",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "6,1",
+      "edgeId": "walk:6,1|6,2",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "5,1",
+      "edgeId": "walk:5,1|6,1",
+      "carrying": true
+    },
+    {
+      "type": "commit",
+      "sinkId": "sink-5,1"
+    },
+    {
+      "type": "move",
+      "to": "6,1",
+      "edgeId": "walk:5,1|6,1",
+      "carrying": false
+    },
+    {
+      "type": "move",
+      "to": "7,1",
+      "edgeId": "walk:6,1|7,1",
+      "carrying": false
+    },
+    {
+      "type": "move",
+      "to": "7,2",
+      "edgeId": "walk:7,1|7,2",
+      "carrying": false
+    },
+    {
+      "type": "start",
+      "sourceId": "source-7,2"
+    },
+    {
+      "type": "move",
+      "to": "6,2",
+      "edgeId": "walk:6,2|7,2",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "5,2",
+      "edgeId": "walk:5,2|6,2",
+      "carrying": true
+    },
+    {
+      "type": "commit",
+      "sinkId": "sink-5,2"
+    },
+    {
+      "type": "complete-stage",
+      "stageId": "boat-crossing",
+      "waitSeconds": 12
+    },
+    {
+      "type": "move",
+      "to": "7,6",
+      "edgeId": "walk:6,6|7,6",
+      "carrying": false
+    },
+    {
+      "type": "start",
+      "sourceId": "source-7,6"
+    },
+    {
+      "type": "move",
+      "to": "6,6",
+      "edgeId": "walk:6,6|7,6",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "2,6",
+      "edgeId": "bridge-climb",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "2,7",
+      "edgeId": "walk:2,6|2,7",
+      "carrying": true
+    },
+    {
+      "type": "commit",
+      "sinkId": "sink-2,7"
+    },
+    {
+      "type": "move",
+      "to": "1,7",
+      "edgeId": "walk:1,7|2,7",
+      "carrying": false
+    },
+    {
+      "type": "start",
+      "sourceId": "source-1,7"
+    },
+    {
+      "type": "move",
+      "to": "1,6",
+      "edgeId": "walk:1,6|1,7",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "1,5",
+      "edgeId": "walk:1,5|1,6",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "1,4",
+      "edgeId": "walk:1,4|1,5",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "1,3",
+      "edgeId": "walk:1,3|1,4",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "2,3",
+      "edgeId": "walk:1,3|2,3",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "2,2",
+      "edgeId": "walk:2,2|2,3",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "2,1",
+      "edgeId": "walk:2,1|2,2",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "1,1",
+      "edgeId": "walk:1,1|2,1",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "0,1",
+      "edgeId": "walk:0,1|1,1",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "0,2",
+      "edgeId": "walk:0,1|0,2",
+      "carrying": true
+    },
+    {
+      "type": "commit",
+      "sinkId": "sink-0,2"
+    },
+    {
+      "type": "move",
+      "to": "0,3",
+      "edgeId": "walk:0,2|0,3",
+      "carrying": false
+    },
+    {
+      "type": "start",
+      "sourceId": "source-0,3"
+    },
+    {
+      "type": "move",
+      "to": "1,3",
+      "edgeId": "walk:0,3|1,3",
+      "carrying": true
+    },
+    {
+      "type": "move",
+      "to": "1,2",
+      "edgeId": "walk:1,2|1,3",
+      "carrying": true
+    },
+    {
+      "type": "commit",
+      "sinkId": "sink-1,2"
+    },
+    {
+      "type": "complete-stage",
+      "stageId": "restoration",
+      "waitSeconds": 0
+    }
+  ],
+  "events": [
+    {
+      "type": "stage-completed",
+      "stageId": "boat-crossing",
+      "afterAction": 17,
+      "fromNode": "5,2",
+      "toNode": "6,6"
+    },
+    {
+      "type": "stage-completed",
+      "stageId": "lift-reveal",
+      "afterAction": 29
+    },
+    {
+      "type": "stage-completed",
+      "stageId": "restoration",
+      "afterAction": 42
+    }
+  ],
+  "expected": {
+    "coveredNodes": [
+      "0,1",
+      "0,2",
+      "0,3",
+      "1,1",
+      "1,2",
+      "1,3",
+      "1,4",
+      "1,5",
+      "1,6",
+      "1,7",
+      "2,1",
+      "2,2",
+      "2,3",
+      "2,6",
+      "2,7",
+      "5,1",
+      "5,2",
+      "6,1",
+      "6,2",
+      "6,3",
+      "6,4",
+      "6,6",
+      "7,2",
+      "7,3",
+      "7,4",
+      "7,6"
+    ],
+    "coveredCount": 26,
+    "satisfiedSinks": [
+      "sink-0,2",
+      "sink-1,2",
+      "sink-2,7",
+      "sink-5,1",
+      "sink-5,2"
+    ],
+    "arrivingMasks": {
+      "sink-0,2": 5,
+      "sink-1,2": 5,
+      "sink-2,7": 2,
+      "sink-5,1": 3,
+      "sink-5,2": 3
+    },
+    "completedStages": [
+      "boat-crossing",
+      "lift-reveal",
+      "restoration"
+    ],
+    "playerNode": "1,2",
+    "routeMasks": [
+      [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3
+      ],
+      [
+        2,
+        3,
+        3
+      ],
+      [
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        4,
+        5,
+        5
+      ]
+    ],
+    "nodeCapacityMax": 2,
+    "edgeCapacityMax": 1,
+    "threePrimaryMixture": false
+  }
+}

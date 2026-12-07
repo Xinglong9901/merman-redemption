@@ -1,0 +1,277 @@
+[
+  {
+    "file": "level1.glb",
+    "source": "level1.meshopt.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "level2.glb",
+    "source": "level2.meshopt.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "level3.glb",
+    "source": "level3.meshopt.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "level4.glb",
+    "source": "level4.meshopt.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "level5.glb",
+    "source": "level5.meshopt.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "level2-skin-1056.glb",
+    "source": "level2-skin-1056.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "level2-skin-1057.glb",
+    "source": "level2-skin-1057.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "level2-skin-1059.glb",
+    "source": "level2-skin-1059.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "level2-skin-1060.glb",
+    "source": "level2-skin-1060.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "level2-skin-1061.glb",
+    "source": "level2-skin-1061.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "level2-skin-1063.glb",
+    "source": "level2-skin-1063.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "level2-skin-1064.glb",
+    "source": "level2-skin-1064.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "merman.glb",
+    "source": "merman.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "markers.glb",
+    "source": "markers.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "night_gradient.png",
+    "source": "night_gradient.png",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "chapter1-5.png",
+    "source": "chapter1-5.png",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "chapter2-2.png",
+    "source": "chapter2-2.png",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "chapter3-2.png",
+    "source": "chapter3-2.png",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "chapter4-2.png",
+    "source": "chapter4-2.png",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "interface/signupzhengchang.png",
+    "source": "signupzhengchang.png",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "interface/replay.png",
+    "source": "replay.png",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "interface/select.png",
+    "source": "select.png",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "interface/set.png",
+    "source": "set.png",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "interface/next.png",
+    "source": "next.png",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "dialog-energy.glb",
+    "source": "dialog-energy.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "dialog-pickup.glb",
+    "source": "dialog-pickup.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "dialog-portal.glb",
+    "source": "dialog-portal.glb",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "interface/Zpix.ttf",
+    "source": "Zpix.ttf",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "environment/px.hdr",
+    "source": "three-px.hdr",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "environment/nx.hdr",
+    "source": "three-nx.hdr",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "environment/py.hdr",
+    "source": "three-py.hdr",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "environment/ny.hdr",
+    "source": "three-ny.hdr",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "environment/pz.hdr",
+    "source": "three-pz.hdr",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "environment/nz.hdr",
+    "source": "three-nz.hdr",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "ending.mp4",
+    "source": "ending.mp4",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s2-60-放色-新通用.m4a",
+    "source": "s2-60-放色-新通用.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s2-61-BGM_Level-2.m4a",
+    "source": "s2-61-BGM_Level-2.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s2-62-拾色-通用.m4a",
+    "source": "s2-62-拾色-通用.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s10-175-Erik-Satie---Trois-Gymnope-dies--Gymnope-die-No.-1-Lent-et-Douloureux.m4a",
+    "source": "s10-175-Erik-Satie---Trois-Gymnope-dies--Gymnope-die-No.-1-Lent-et-Douloureux.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s10-176-泉水.m4a",
+    "source": "s10-176-泉水.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s11-6-第一关过场.m4a",
+    "source": "s11-6-第一关过场.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s12-86-坐船.m4a",
+    "source": "s12-86-坐船.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s12-87-吊臂.m4a",
+    "source": "s12-87-吊臂.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s12-88-蝴蝶.m4a",
+    "source": "s12-88-蝴蝶.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s13-3-第二关.m4a",
+    "source": "s13-3-第二关.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s14-55-箱子落下.m4a",
+    "source": "s14-55-箱子落下.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s14-56-chapter-3.m4a",
+    "source": "s14-56-chapter-3.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s14-57-树长出来.m4a",
+    "source": "s14-57-树长出来.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s15-3-第三关过场.m4a",
+    "source": "s15-3-第三关过场.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s16-133-chapter-4.m4a",
+    "source": "s16-133-chapter-4.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s17-3-第四关过场动画音乐.m4a",
+    "source": "s17-3-第四关过场动画音乐.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s18-44-跳水.m4a",
+    "source": "s18-44-跳水.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "audio/s18-45-chapter-5.m4a",
+    "source": "s18-45-chapter-5.m4a",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "flow-effects/particles.png",
+    "source": "Windows release · Pixel Arsenal Sparkle / Nova prefabs (6 colors)",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "flow-effects/emitters.json",
+    "source": "Windows release · Pixel Arsenal Sparkle / Nova prefabs (6 colors)",
+    "license": "original-project-public-use-unverified"
+  }
+]

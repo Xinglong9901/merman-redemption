@@ -1,0 +1,141 @@
+{
+  "Building250": {
+    "emissionMaterialSlots": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "slotEvidence": {
+      "sha256": "38a1e12e375679e0314024efda516096dd9d52493984b7c1e1f695e75d722f68",
+      "source": "Assets\\Scripts BuildingLight\\Building250.cs"
+    }
+  },
+  "BuildingLight_1": {
+    "emissionMaterialSlots": [
+      1,
+      3,
+      4
+    ],
+    "slotEvidence": {
+      "sha256": "8f0498536d03151c09a1af4031be06b716c5fa142bd9f464f9c419f9553fc9f2",
+      "source": "Assets\\Scripts BuildingLight\\BuildingLight_1.cs"
+    }
+  },
+  "BuildingLight_2": {
+    "emissionMaterialSlots": [
+      1,
+      2
+    ],
+    "slotEvidence": {
+      "sha256": "22479da225ba6676ce3f8780f585a901e2ee237ebb36afee8fd572fb42e76730",
+      "source": "Assets\\Scripts BuildingLight\\BuildingLight_2.cs"
+    }
+  },
+  "BuildingLight_3": {
+    "emissionMaterialSlots": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "slotEvidence": {
+      "sha256": "4ffbd8dd9d74fd4febeb8027f54af1edf2723d4a184f7855557ad4b86393d728",
+      "source": "Assets\\Scripts BuildingLight\\BuildingLight_3.cs"
+    }
+  },
+  "BuildingLight_4": {
+    "emissionMaterialSlots": [
+      1,
+      3,
+      4
+    ],
+    "slotEvidence": {
+      "sha256": "a41f113526a58d78f3f13a2bad4b8637d2908b474c55ccdb2e6dd5a45d056926",
+      "source": "Assets\\Scripts BuildingLight\\BuildingLight_4.cs"
+    }
+  },
+  "BuildingLight_5": {
+    "emissionMaterialSlots": [
+      1,
+      2,
+      3
+    ],
+    "slotEvidence": {
+      "sha256": "cb73253906778d97390002fba1c96133b35ae472bbdc1ba56b8cd6fcc949df28",
+      "source": "Assets\\Scripts BuildingLight\\BuildingLight_5.cs"
+    }
+  },
+  "board1": {
+    "emissionMaterialSlots": [
+      1,
+      2,
+      3
+    ],
+    "slotEvidence": {
+      "sha256": "f488b81455c5fc799110befd3535d9f4dd1ea8835ee187af17fa2e4bcd03dc53",
+      "source": "Assets\\Scripts BuildingLight\\board1.cs"
+    }
+  },
+  "board2": {
+    "emissionMaterialSlots": [
+      1,
+      2
+    ],
+    "slotEvidence": {
+      "sha256": "c901a63f4bd6484790444dadb9b2ee4a2ee409ff9cc8543aacec031d7814cb31",
+      "source": "Assets\\Scripts BuildingLight\\board2.cs"
+    }
+  },
+  "board3": {
+    "emissionMaterialSlots": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "slotEvidence": {
+      "sha256": "e520761ee3706851dec56d7c0db7bcac4065cabf852f594b97b256d2014a9c79",
+      "source": "Assets\\Scripts BuildingLight\\board3.cs"
+    }
+  },
+  "building2": {
+    "emissionMaterialSlots": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "slotEvidence": {
+      "sha256": "e9f15d1277e4cc3072a65e0e23747286c7b9aa759a5e1cdf8d877c2337b38a14",
+      "source": "Assets\\Scripts BuildingLight\\building2.cs"
+    }
+  },
+  "building4": {
+    "emissionMaterialSlots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "slotEvidence": {
+      "sha256": "00d3158249b4587654632bf635fff774c600ee6523328246c25e968bc31fb1f9",
+      "source": "Assets\\Scripts BuildingLight\\building4.cs"
+    }
+  },
+  "building4L": {
+    "emissionMaterialSlots": [
+      1,
+      2,
+      4
+    ],
+    "slotEvidence": {
+      "sha256": "f03b233f5b02b785bdb4d3f25b2c5dbd6667328834572fa9d59b1ec2bbc6b573",
+      "source": "Assets\\Scripts BuildingLight\\building4L.cs"
+    }
+  }
+}
