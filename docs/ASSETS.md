@@ -8,7 +8,25 @@
 | 体素模型、调色板、早期城市样片 | [77 个原始 VOX](../authoring/vox/Assets/) 可用 MagicaVoxel 编辑。[模型清单](../public/assets/vox/manifest.json) 含每个模型的原项目路径、SHA-256、稳定 ID 和对应 GLB。 |
 | 主角和动作 | [character_v1.vox](../authoring/vox/Assets/NEWcharacter/character_v1.vox) 可改体素外观。[角色动画源件](../authoring/art/character/) 包含原 Unity 项目的待机、走路、慢走三个 `.anim` 及 GUID 元数据。[角色 GLB](../public/assets/campaign/merman.glb) 包含游戏使用的蒙皮和三个同名动作，可在支持 glTF 的编辑器打开。 |
 | 序章、章间插画、结算合照 | [序章三封信与图集来源](../authoring/images/narrative/)、[原尺寸章间插图及界面图](../authoring/images/campaign/)、[原比例团队合照](../src/content/team-photo.jpg)。编辑 PNG 后运行 `python tools/prepare-images.py`，再运行 `npm run campaign:prepare`。更换信纸原图时也要更新原图清单、剧情数据尺寸和文字替代说明。 |
-| 音乐、音效和结尾影片 | [media.json](../public/assets/campaign/media.json) 用文件名对应 18 段录音和结尾 MP4。[cues.json](../public/assets/campaign/cues.json) 记录场景触发信息。 |
+| 音乐、音效和结尾影片 | [media.json](../public/assets/campaign/media.json) 用文件名对应 18 段录音和结尾影片的两个清晰度版本。[cues.json](../public/assets/campaign/cues.json) 记录场景触发信息。[片尾网页原片](../authoring/media/ending-web-original.mp4) 用于重做播放文件。 |
+
+## 重新生成片尾影片
+
+从仓库根目录运行以下命令。FFmpeg 需要包含 libx264。第一条生成 720p 版，第二条生成慢网用的 480p 版。两者都保留原帧率，直接复制 AAC 音轨，并将 MP4 索引放在文件开头，以便浏览器边下载边播放。
+
+```sh
+ffmpeg -y -threads 1 -i authoring/media/ending-web-original.mp4 -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -threads 1 -crf 26 -maxrate 1000k -bufsize 1500k -g 60 -pix_fmt yuv420p -c:a copy -movflags +faststart public/assets/campaign/ending.mp4
+ffmpeg -y -threads 1 -i authoring/media/ending-web-original.mp4 -map 0:v:0 -map 0:a:0 -vf "scale=854:480:flags=lanczos,setsar=1" -filter_threads 1 -c:v libx264 -preset slow -threads 1 -crf 23 -maxrate 390k -bufsize 220k -g 60 -pix_fmt yuv420p -c:a copy -movflags +faststart public/assets/campaign/ending-lite.mp4
+npm run campaign:prepare
+```
+
+两档均为 30 帧/秒、878 帧，AAC 音频负载与原片的 SHA-256 一致。峰值按任意连续一秒内的音视频包合计计算。SSIM 是与归档原片全部帧比对的结果，480p 参照画面经相同的 Lanczos 滤镜缩放。
+
+| 版本 | 体积 | 平均码率 | 一秒峰值 | SSIM |
+| --- | ---: | ---: | ---: | ---: |
+| 归档原片 1280 × 720 | 6.68 MB | 1.827 Mb/s | 4.292 Mb/s | 1 |
+| 网页版 1280 × 720 | 3.45 MB | 0.944 Mb/s | 2.131 Mb/s | 0.9784 |
+| 慢网版 854 × 480 | 1.69 MB | 0.463 Mb/s | 0.701 Mb/s | 0.9507 |
 
 ## 修改一个 VOX
 

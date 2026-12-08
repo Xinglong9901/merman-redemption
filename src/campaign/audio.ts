@@ -29,5 +29,10 @@ export class CampaignAudio {
     audio.pause();audio.removeAttribute('src');audio.load();
   }
   stopEffects():void{for(const audio of this.effects)this.releaseEffect(audio);}
+  stopChapterMusic():void{
+    ++this.generation;
+    this.background.pause();
+    this.background.removeAttribute('src');this.background.load();
+  }
   dispose():void{++this.generation;this.stopEffects();this.background.pause();this.background.removeAttribute('src');this.background.load();}
 }

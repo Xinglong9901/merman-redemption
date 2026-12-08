@@ -47,7 +47,7 @@ node "$tools\validate_hdr_environment.mjs" "$stage\art\level1-environment"
 | 发光材质、反射和交互提示 | [材质槽记录](emission-slots.json) 保存首章建筑 C# 脚本核对过的发光材质编号、原相对路径及文件哈希。HDR 恢复自 `level10` 的 Cubemap；网页用 `three-*.hdr` 六面。提示模型为 `dialog-energy.glb`、`dialog-pickup.glb`、`dialog-portal.glb`。 |
 | 章末插画和盘面标记 | 场景导出同时生成四张 1600×900 的章末插画、七个标记原型的 `markers.glb` 和 `night_gradient.png`。 |
 
-如需重转结尾影片和原发行版音频，请先将有 libx264、AAC 编码器的 FFmpeg 加到 PATH，再运行 `& $python "$tools\export_animation_assets.py" --source $data --out $stage --only media`。影片来自 `sharedassets19.resource`，音频取自 AudioClip。输出位于 `$stage\media`，`manifest.json` 列出资源名、来源和解码异常。转码器版本会影响文件大小和哈希。影片、音频和网页媒体清单可单独比对更新。
+如需重转结尾影片和原发行版音频，请先将有 libx264、AAC 编码器的 FFmpeg 加到 PATH，再运行 `& $python "$tools\export_animation_assets.py" --source $data --out $stage --only media`。影片来自 `sharedassets19.resource`，音频取自 AudioClip。输出位于 `$stage\media`，`manifest.json` 列出资源名、来源和解码异常。转码器版本会影响文件大小和哈希。将导出的 `ending.mp4` 与[片尾网页原片](../media/ending-web-original.mp4) 比对后，按[片尾编码命令](../../docs/ASSETS.md#重新生成片尾影片) 生成网页播放文件。
 
 ## 用到网页里
 

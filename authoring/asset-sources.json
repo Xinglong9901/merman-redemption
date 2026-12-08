@@ -171,7 +171,12 @@
   },
   {
     "file": "ending.mp4",
-    "source": "ending.mp4",
+    "source": "authoring/media/ending-web-original.mp4",
+    "license": "original-project-public-use-unverified"
+  },
+  {
+    "file": "ending-lite.mp4",
+    "source": "authoring/media/ending-web-original.mp4",
     "license": "original-project-public-use-unverified"
   },
   {

@@ -74,7 +74,7 @@ export class FountainEffects {
         if(!response.ok)throw Error('无法加载泉眼粒子配置');
         return response.json() as Promise<Record<string,Emitter[]>>;
       }),
-      new THREE.TextureLoader().loadAsync(catalogURL+'particles.png'),
+      this.loadAtlas(signal),
     ]);
     if(atlas.status==='rejected')throw atlas.reason;
     const texture=atlas.value;
@@ -84,6 +84,26 @@ export class FountainEffects {
       texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=THREE.LinearFilter;texture.generateMipmaps=false;
       return new FountainEffects(texture,catalog.value,chapter,maxSites);
     }catch(error){texture.dispose();throw error;}
+  }
+
+  private static async loadAtlas(signal?:AbortSignal):Promise<THREE.Texture>{
+    const response=await fetch(catalogURL+'particles.png',{signal});
+    if(!response.ok)throw Error('无法加载泉眼粒子贴图');
+    const blob=await response.blob();
+    signal?.throwIfAborted();
+    const url=URL.createObjectURL(blob),image=new Image();
+    try{
+      await new Promise<void>((resolve,reject)=>{
+        const cancel=()=>{image.removeAttribute('src');reject(signal!.reason);};
+        signal?.addEventListener('abort',cancel,{once:true});
+        image.onload=()=>{signal?.removeEventListener('abort',cancel);resolve();};
+        image.onerror=()=>{signal?.removeEventListener('abort',cancel);reject(Error('泉眼粒子贴图解码失败'));};
+        image.src=url;
+      });
+      signal?.throwIfAborted();
+      const texture=new THREE.Texture(image);texture.needsUpdate=true;
+      return texture;
+    }finally{image.onload=null;image.onerror=null;URL.revokeObjectURL(url);}
   }
 
   sync(sites:FountainSite[],now:number):void {

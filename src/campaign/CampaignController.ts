@@ -6,6 +6,7 @@ import { CAMPAIGN_SAVE_KEY,OLD_SAVE_KEY,freshCampaign,migrateFirstLevel,parseCam
 import { CHAPTERS,type CampaignSaveV2,type LevelDefinitionV2,type RuntimeLevel,type RuntimeState } from './types';
 import { CampaignScene,FLOW_SYMBOLS } from '../render/CampaignScene';
 import { CampaignAudio } from './audio';
+import { readChapterAsset } from './chapterAsset';
 
 interface Bundle {definition:LevelDefinitionV2;story:{page:number;title:boolean;text:string}[];stageDetails:any[];overrides:any;}
 interface ChapterLoad {
@@ -14,6 +15,8 @@ interface ChapterLoad {
   bundle:Promise<Bundle>;
   model:Promise<ArrayBuffer>;
   scene?:Promise<RuntimeLevel>;
+  received:number;
+  lastProgress:number;
 }
 const BASE=`${import.meta.env.BASE_URL}assets/campaign/`;
 const readLocal=(key:string):string|null=>{try{return localStorage.getItem(key);}catch{return null;}};
@@ -30,6 +33,8 @@ export class CampaignController {
   private disposed=false;
   private generation=0;
   private loading:ChapterLoad|null=null;
+  private warmTimer=0;
+  private endingVideo:HTMLVideoElement|null=null;
   private comic:HTMLImageElement|null=null;
   private toastTimer=0;
   private sequence=0;
@@ -117,6 +122,7 @@ export class CampaignController {
   private setModal(value:boolean,sceneVisible=!value):void{this.modal=value;this.overlay.hidden=!value;this.overlay.inert=!value;this.hud.inert=value;this.scene.setRendering(sceneVisible);this.toggleSettings(false);if(!value)this.scene.canvas.focus({preventScroll:true});}
   private menu():void{
     this.cancelLoading();
+    this.stopVideo();
     this.audio.stopEffects();
     this.overlay.removeAttribute('aria-busy');
     this.fade?.cancel();this.fade=null;
@@ -131,9 +137,25 @@ export class CampaignController {
       if(this.save.current===4&&this.save.levels['level-4']?.state?.seen?.includes('chapter-cut'))void this.showChapterCut(4);
       else void this.enter(this.save.current,true);
     };
-    if(this.state)this.el('journey-return').onclick=()=>this.setModal(false);
-    this.overlay.querySelectorAll<HTMLButtonElement>('[data-chapter]').forEach(b=>b.onclick=()=>{const chapter=Number(b.dataset.chapter);this.audio.unlock();if(chapter===1&&!this.save.prologueSeen)void this.prologue();else void this.enter(chapter,!this.save.completed.includes(chapter)&&!!this.save.levels[CHAPTERS[chapter-1].id]);});
+    if(this.state)this.el('journey-return').onclick=()=>{this.cancelLoading();this.setModal(false);if(this.level?.definition.chapter===5)this.prepareEnding();};
+    const prepare=(button:HTMLElement,chapter:number)=>{
+      clearTimeout(this.warmTimer);
+      this.warmTimer=window.setTimeout(()=>{
+        if(button.isConnected&&this.overlay.classList.contains('menu-surface'))this.chapterLoad(chapter);
+      },160);
+    };
+    const selections=this.overlay.querySelectorAll<HTMLButtonElement>('[data-chapter]');
+    selections.forEach(b=>{
+      b.onclick=()=>{clearTimeout(this.warmTimer);const chapter=Number(b.dataset.chapter);this.audio.unlock();if(chapter===1&&!this.save.prologueSeen)void this.prologue();else void this.enter(chapter,!this.save.completed.includes(chapter)&&!!this.save.levels[CHAPTERS[chapter-1].id]);};
+    });
     this.overlay.querySelector<HTMLElement>('.chapter-hotspot')?.focus({preventScroll:true});
+    for(const b of this.overlay.querySelectorAll<HTMLButtonElement>('[data-chapter],#journey-continue')){
+      const chapter=b.dataset.chapter?Number(b.dataset.chapter):this.save.current;
+      b.onfocus=()=>prepare(b,chapter);
+      b.onpointerenter=e=>{if(e.pointerType==='mouse')prepare(b,chapter);};
+      const cancelWarm=()=>clearTimeout(this.warmTimer);
+      b.onpointerleave=cancelWarm;b.onblur=cancelWarm;
+    }
   }
   private async newJourney():Promise<void>{
     const generation=this.generation;
@@ -153,6 +175,7 @@ export class CampaignController {
     return new Promise(resolve=>{this.el('reset-cancel').onclick=()=>{if(wasModal)this.menu();else this.setModal(false);resolve(false);};this.el('reset-confirm').onclick=()=>{this.setModal(false);resolve(true);};this.el('reset-cancel').focus();});
   }
   private cancelLoading():void{
+    clearTimeout(this.warmTimer);
     this.loading?.controller.abort();
     this.loading=null;
     this.comic=null;
@@ -161,16 +184,21 @@ export class CampaignController {
     if(this.loading?.chapter===chapter)return this.loading;
     this.loading?.controller.abort();
     const controller=new AbortController(), {signal}=controller;
-    const read=async(extension:string)=>{
-      const response=await fetch(`${BASE}level${chapter}.${extension}`,{signal});
-      if(!response.ok)throw Error(`第${chapter}章资源读取失败（${response.status}）`);
-      return response;
+    const onProgress=(received:number)=>{
+      const current=this.loading;
+      if(current?.controller!==controller)return;
+      const now=performance.now(),previous=current.received;
+      current.received=received;
+      if(now-current.lastProgress<160&&received>0&&previous!==0)return;
+      current.lastProgress=now;
+      const progress=this.el('chapter-download');
+      if(progress)progress.textContent=this.downloadStatus(received);
     };
-    const bundle=read('json').then(response=>response.json() as Promise<Bundle>);
-    const model=read('glb').then(response=>response.arrayBuffer());
+    const bundle=readChapterAsset<Bundle>(`${BASE}level${chapter}.json`,'json',{signal});
+    const model=readChapterAsset(`${BASE}level${chapter}.glb`,'arrayBuffer',{signal,onProgress});
     // These requests can settle during the preceding story, before enter() observes them.
     void bundle.catch(()=>{});void model.catch(()=>{});
-    return this.loading={chapter,controller,bundle,model};
+    return this.loading={chapter,controller,bundle,model,received:0,lastProgress:0};
   }
   private prepareScene(load:ChapterLoad):Promise<RuntimeLevel>{
     if(!load.scene){
@@ -188,30 +216,36 @@ export class CampaignController {
     }
     return load.scene;
   }
-  private showChapterWait(chapter:number):void{
+  private downloadStatus(bytes:number):string{
+    return bytes>0?`已读取场景数据 ${(bytes/1048576).toFixed(2)} MB`:'正在读取场景数据…';
+  }
+  private showChapterWait(chapter:number,resume:boolean):void{
     this.overlay.className='campaign-overlay chapter-wait';
-    this.overlay.setAttribute('aria-busy','true');
-    this.overlay.innerHTML=`<p role="status">正在进入第 ${chapter} 章…</p>`;
+    this.overlay.innerHTML=`<article class="loading-card"><p>正在进入第 ${chapter} 章「${CHAPTERS[chapter-1].title}」</p><p id="chapter-download"></p><div class="menu-primary"><button id="load-retry">重新加载</button><button id="load-menu">返回选关</button></div></article>`;
+    const bytes=this.loading?.chapter===chapter?this.loading.received:0;
+    this.el('chapter-download').textContent=this.downloadStatus(bytes);
+    this.el('load-retry').onclick=()=>{this.cancelLoading();void this.enter(chapter,resume);};
+    this.el('load-menu').onclick=()=>{++this.generation;this.busy=false;this.menu();};
   }
   private async enter(chapter:number,resume:boolean):Promise<void>{
     const generation=++this.generation;
+    clearTimeout(this.warmTimer);
     this.busy=true;this.setModal(true);this.hud.hidden=true;this.audio.stopEffects();
     this.bundle=null;this.level=null;this.state=null;this.comic=null;
-    this.showChapterWait(chapter);
+    this.showChapterWait(chapter,resume);
     const load=this.chapterLoad(chapter);
     try{
       const scene=this.prepareScene(load);
-      const bundle=await load.bundle;
-      if(generation!==this.generation||this.disposed)return;
-      const title=bundle.story.find(page=>page.title);
-      let titleDismissed:Promise<void>|undefined;
-      if(!resume&&title){
-        this.overlay.removeAttribute('aria-busy');
-        titleDismissed=this.textPages([title.text],'进入关卡').then(()=>{
-          if(this.loading===load&&generation===this.generation)this.showChapterWait(chapter);
-        });
-      }
-      const [level]=await Promise.all([scene,titleDismissed]);
+      const story=load.bundle.then(async bundle=>{
+        if(generation!==this.generation||this.disposed||this.loading!==load)return bundle;
+        const title=bundle.story.find(page=>page.title);
+        if(!resume&&title){
+          await this.textPages([title.text],'进入关卡');
+          if(this.loading===load&&generation===this.generation)this.showChapterWait(chapter,resume);
+        }
+        return bundle;
+      });
+      const [level,bundle]=await Promise.all([scene,story]);
       if(generation!==this.generation||this.disposed)return;
       this.loading=null;
       this.bundle=bundle;this.level=level;
@@ -222,6 +256,7 @@ export class CampaignController {
       this.scene.restoreMechanisms(this.state);this.scene.setState(this.state);this.update();this.persist();void this.audio.chapter(chapter);
       this.overlay.removeAttribute('aria-busy');
       this.setModal(false);
+      if(chapter===5)this.prepareEnding();
       if(!resume&&!matchMedia('(prefers-reduced-motion: reduce)').matches)this.scene.canvas.animate([{opacity:0},{opacity:1}],{duration:350});
       if(chapter===4)this.comicImage(4);
       if(this.state.pending)await this.handle({type:'cue',id:this.state.pending});
@@ -334,20 +369,41 @@ export class CampaignController {
     const ready=()=>{bar.value=1;};
     void this.prepareScene(this.chapterLoad(chapter+1)).then(ready,()=>{bar.hidden=true;});
   }
+  private prepareEnding():HTMLVideoElement{
+    if(this.endingVideo)return this.endingVideo;
+    const video=document.createElement('video');
+    video.id='ending-video';video.playsInline=true;video.preload='auto';
+    video.setAttribute('aria-label','莫尔曼的救赎原版结局影片');
+    const connection=(navigator as Navigator & {connection?:{saveData?:boolean;downlink?:number}}).connection;
+    const samples=performance.getEntriesByName(new URL(BASE+'level5.glb',document.baseURI).href) as PerformanceResourceTiming[];
+    const model=samples.filter(entry=>entry.transferSize>300&&entry.encodedBodySize>0&&entry.duration>0).at(-1);
+    const measuredMbps=model?model.encodedBodySize*8/(model.duration*1000):Infinity;
+    // Leave room on the connection for the chapter music and short throughput dips.
+    const lite=connection?.saveData||Math.min(measuredMbps,connection?.downlink??Infinity)<2;
+    video.src=BASE+(lite?'ending-lite.mp4':'ending.mp4?v=914db0dd');
+    video.load();
+    return this.endingVideo=video;
+  }
   private async ending():Promise<void>{
     const generation=this.generation;
-    this.setModal(true);this.audio.setPaused(true);this.overlay.className='campaign-overlay ending-surface';
-    this.overlay.innerHTML=`<article><video id="ending-video" src="${BASE}ending.mp4" playsinline preload="metadata" aria-label="莫尔曼的救赎原版结局影片"></video><p id="ending-status" role="status"></p></article>`;
-    const video=this.el<HTMLVideoElement>('ending-video');video.muted=this.save.muted;
-    let finished=false;const done=(watched:boolean)=>{if(finished||generation!==this.generation||this.disposed)return;finished=true;video.pause();video.removeAttribute('src');video.load();if(watched){this.save.endingSeen=true;this.persist();}this.conclusion();};
+    this.setModal(true);this.audio.stopChapterMusic();this.audio.setPaused(true);this.overlay.className='campaign-overlay ending-surface';
+    this.overlay.innerHTML='<article><p id="ending-status" role="status"></p></article>';
+    const status=this.el('ending-status'),video=this.prepareEnding();
+    status.before(video);video.muted=this.save.muted;
+    let finished=false;const done=(watched:boolean)=>{if(finished||generation!==this.generation||this.disposed)return;finished=true;this.stopVideo();if(watched){this.save.endingSeen=true;this.persist();}void this.conclusion();};
+    const buffering=()=>{if(!video.error&&!status.querySelector('button'))status.textContent='影片缓冲中…';};
+    video.onwaiting=buffering;
+    video.onplaying=()=>status.replaceChildren();
+    if(video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA)buffering();
     video.onended=()=>done(true);
-    video.onerror=()=>{
+    const failed=()=>{
       if(generation!==this.generation||this.disposed||finished)return;
-      const status=this.el('ending-status'),retry=document.createElement('button'),returnButton=document.createElement('button');
+      const retry=document.createElement('button'),returnButton=document.createElement('button');
       status.textContent='影片加载失败。';retry.textContent='重试播放';returnButton.textContent='返回旅途完成';
       retry.onclick=()=>{status.replaceChildren();video.load();void play();};
       returnButton.onclick=()=>done(false);status.append(retry,returnButton);
     };
+    video.onerror=failed;
     const play=async()=>{
       try{await video.play();}catch{
         if(generation!==this.generation||this.disposed||finished||video.error)return;
@@ -356,7 +412,7 @@ export class CampaignController {
         this.el('ending-status').replaceChildren(button);
       }
     };
-    await play();
+    if(video.error)failed();else await play();
   }
   private async conclusion():Promise<void>{
     this.overlay.className='campaign-overlay conclusion-surface';
@@ -500,6 +556,12 @@ export class CampaignController {
     try{localStorage.setItem(CAMPAIGN_SAVE_KEY,JSON.stringify(this.save));}catch{this.toast('浏览器未允许保存进度，本次仍可继续游玩。');}
   }
   private toast(text:string):void{const el=this.el('campaign-toast');el.textContent=text;el.classList.add('is-visible');clearTimeout(this.toastTimer);this.toastTimer=window.setTimeout(()=>el.classList.remove('is-visible'),3500);}
-  private stopVideo():void{const video=this.root.querySelector<HTMLVideoElement>('#ending-video');if(video){video.onended=null;video.onerror=null;video.pause();video.removeAttribute('src');video.load();}}
+  private stopVideo():void{
+    const video=this.endingVideo;
+    this.endingVideo=null;
+    if(!video)return;
+    video.onended=null;video.onerror=null;video.onwaiting=null;video.onplaying=null;
+    video.pause();video.removeAttribute('src');video.load();
+  }
   dispose():void{if(this.disposed)return;this.disposed=true;++this.generation;this.cancelLoading();this.events.abort();this.resolvePages?.();this.fade?.cancel();this.stopVideo();this.scene.dispose();this.audio.dispose();clearTimeout(this.toastTimer);}
 }

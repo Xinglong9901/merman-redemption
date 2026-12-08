@@ -6,6 +6,7 @@ import { HDRCubeTextureLoader } from 'three/addons/loaders/HDRCubeTextureLoader.
 import { derive } from '../core/engine';
 import { BOX_HOME, boxAlong, moveBox, type BoxPosition } from '../campaign/forestBox';
 import { directedKey } from '../campaign/runtime';
+import { readChapterAsset } from '../campaign/chapterAsset';
 import type { RuntimeLevel, RuntimeState, Vec3 } from '../campaign/types';
 import { LegacyEffects, chapterLighting, legacyColor, waterMaterial, gradientMaterial, restoreStandardMaterial } from './LegacyEffects';
 import { batchStaticArt } from './StaticBatches';
@@ -60,6 +61,7 @@ export class CampaignScene {
   private activeRegion=0;
   private shadowFrame=0;
   private fountains:FountainEffects|null=null;
+  private pendingPulse:{site:FountainSite;since:number}|null=null;
   private overrideIds:number[]=[];
   private environment:THREE.WebGLRenderTarget|null=null;
   private batched:THREE.Mesh[]=[];
@@ -139,8 +141,8 @@ export class CampaignScene {
     this.segments.receiveShadow = this.joints.receiveShadow = cityRoad;
     const base=`${import.meta.env.BASE_URL}assets/campaign/`;
     const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    const cancel=()=>abort.abort();
-    signal?.addEventListener('abort',cancel,{once:true});
+    // A scene can be ready while its fountain and prompt models are still loading.
+    signal?.addEventListener('abort',()=>abort.abort(),{once:true,signal:abort.signal});
     const pendingResources=new Map<object,()=>void>();
     const hold=<T extends object>(resource:T,dispose:(resource:T)=>void):T=>{
       if(abort.signal.aborted){dispose(resource);abort.signal.throwIfAborted();}
@@ -148,37 +150,32 @@ export class CampaignScene {
       return resource;
     };
     try{
-      const fetchJSON=async(url:string)=>{const r=await fetch(url,{signal:abort.signal});if(!r.ok)throw Error(`资源读取失败 ${r.status}: ${url}`);return r.json();};
       const parseGLB=async(bytes:ArrayBuffer)=>{
         abort.signal.throwIfAborted();
-        return hold(await loader.parseAsync(bytes,base),gltf=>this.releaseObject(gltf.scene));
+        const gltf=await loader.parseAsync(bytes,base);
+        if(abort.signal.aborted){this.releaseObject(gltf.scene);abort.signal.throwIfAborted();}
+        return gltf;
       };
-      const fetchGLB=async(url:string)=>{const r=await fetch(url,{signal:abort.signal});if(!r.ok)throw Error(`模型读取失败 ${r.status}: ${url}`);return parseGLB(await r.arrayBuffer());};
+      const fetchGLB=(url:string)=>readChapterAsset(url,'arrayBuffer',abort).then(parseGLB);
+      const keepModel=(model:Promise<GLTF>)=>model.then(gltf=>hold(gltf,g=>this.releaseObject(g.scene)));
       this.callbacks.onStatus(`正在恢复第${n}章原场景…`);
-      const metadata:Promise<Presentation>=fetchJSON(`${base}level${n}.presentation.json`);
-      const [art,character,presentation,timeline,cueData,energy,pickup,props,cube,fountains]=await Promise.all([
-        model?model.then(parseGLB):fetchGLB(`${base}level${n}.glb`),
-        fetchGLB(`${base}merman.glb`),
+      const metadata=readChapterAsset<Presentation>(`${base}level${n}.presentation.json`,'json',abort);
+      const [art,character,presentation,timeline,cueData,props,cube]=await Promise.all([
+        keepModel(model?model.then(parseGLB):fetchGLB(`${base}level${n}.glb`)),
+        keepModel(fetchGLB(`${base}merman.glb`)),
         metadata,
-        fetchJSON(`${base}level${n}.timelines.json`) as Promise<Timelines>,
-        fetchJSON(`${base}cues.json`) as Promise<{cues:OriginalCue[]}>,
-        n===4?null:fetchGLB(`${base}dialog-energy.glb`),
-        n===5?fetchGLB(`${base}dialog-pickup.glb`):null,
+        readChapterAsset<Timelines>(`${base}level${n}.timelines.json`,'json',abort),
+        readChapterAsset<{cues:OriginalCue[]}>(`${base}cues.json`,'json',abort),
         metadata.then(p=>Promise.all(p.skinnedPlacements.filter(s=>s.assetFile&&!s.assetFile.endsWith('/merman.glb'))
-          .map(async placement=>({placement,gltf:await fetchGLB(base+placement.assetFile.split('/').at(-1))})))),
+          .map(async placement=>({placement,gltf:await keepModel(fetchGLB(base+placement.assetFile.split('/').at(-1)))})))),
         n===1?new HDRCubeTextureLoader().loadAsync(['px','nx','py','ny','pz','nz'].map(face=>`${base}environment/${face}.hdr`))
           .then(texture=>hold(texture,t=>t.dispose())):null,
-        level.definition.completion==='exhibit'?null:FountainEffects.load(n,level.normalized.sources.length+level.normalized.sinks.length,abort.signal)
-          .then(effect=>hold(effect,f=>f.dispose())),
+        level.definition.completion==='exhibit'?null:this.loadFlowEffects(level,fetchGLB,base,abort.signal),
       ]);
       abort.signal.throwIfAborted();
       this.cues=cueData.cues.filter(c=>c.levelId===level.definition.id);
       this.presentation=presentation;this.timeline=timeline;this.world.add(art.scene);
       pendingResources.delete(art);
-      const dialog=energy?.scene;
-      if(energy&&dialog){this.dialog=dialog;pendingResources.delete(energy);dialog.scale.setScalar(SCALE);this.overlay.add(dialog);dialog.visible=false;}
-      const alternate=pickup?.scene;
-      if(pickup&&alternate){this.mirrorDialog=alternate;pendingResources.delete(pickup);alternate.scale.setScalar(SCALE);alternate.visible=false;this.overlay.add(alternate);}
       art.scene.traverse(o=>{
         if(o.userData.unityTransformPathId){this.transforms.set(o.userData.unityTransformPathId,o);o.visible=o.userData.activeSelf!==false;}
         if(o.userData.unityTransformPathId&&o.userData.unityGameObjectPathId)this.gameObjects.set(o.userData.unityGameObjectPathId,o);
@@ -215,10 +212,7 @@ export class CampaignScene {
           this.scene.environmentIntensity=presentation.renderSettings.m_ReflectionIntensity??1;
         }finally{cube.dispose();pmrem.dispose();}
       }
-      if(fountains){
-        this.buildProxies();
-        this.fountains=fountains;pendingResources.delete(fountains);this.scene.add(fountains.group);
-      }
+      if(level.definition.completion!=='exhibit')this.buildProxies();
       this.startAmbientClips();
       this.callbacks.onStatus('原版场景已就绪');this.resize();
     }catch(error){
@@ -229,8 +223,29 @@ export class CampaignScene {
     }finally{
       for(const release of pendingResources.values())release();
       pendingResources.clear();
-      signal?.removeEventListener('abort',cancel);
     }
+  }
+
+  private loadFlowEffects(level:RuntimeLevel,fetchGLB:(url:string)=>Promise<GLTF>,base:string,signal:AbortSignal):Promise<void>{
+    const chapter=level.definition.chapter;
+    const prompt=async(file:string,mirror:boolean)=>{
+      const {scene}=await fetchGLB(base+file);
+      if(signal.aborted){this.releaseObject(scene);return;}
+      scene.scale.setScalar(SCALE);scene.visible=false;this.overlay.add(scene);
+      if(mirror)this.mirrorDialog=scene;else this.dialog=scene;
+    };
+    const fountains=FountainEffects.load(chapter,level.normalized.sources.length+level.normalized.sinks.length,signal).then(effect=>{
+      if(signal.aborted){effect.dispose();return;}
+      this.fountains=effect;this.scene.add(effect.group);
+      if(this.state)this.syncFountains(this.state,derive(level.normalized,this.state.flow));
+      if(this.pendingPulse){effect.pulse(this.pendingPulse.site,this.pendingPulse.since);this.pendingPulse=null;}
+    });
+    const visuals=[prompt('dialog-energy.glb',false),fountains];
+    if(chapter!==5)return Promise.all(visuals).then(()=>{});
+    visuals.push(prompt('dialog-pickup.glb',true));
+    // At the final chapter's spawn, neither actor is at a fountain yet.
+    for(const visual of visuals)void visual.catch(error=>{if(!signal.aborted)console.warn('引流特效加载失败',error);});
+    return Promise.resolve();
   }
 
   private configureCamera(level:RuntimeLevel,p:Presentation):void{
@@ -313,9 +328,21 @@ export class CampaignScene {
   }
   pulseSink(sinkId:string):void {
     const sink=this.level?.normalized.sinkById.get(sinkId);
-    if(sink)this.fountains?.pulse({id:sink.id,point:this.point(sink.cell),mask:sink.required,source:false},this.time.value);
+    if(!sink)return;
+    const site={id:sink.id,point:this.point(sink.cell),mask:sink.required,source:false};
+    if(this.fountains)this.fountains.pulse(site,this.time.value);
+    else this.pendingPulse={site,since:this.time.value};
   }
-  clearFlowPulses():void{this.fountains?.clearBursts();}
+  clearFlowPulses():void{this.pendingPulse=null;this.fountains?.clearBursts();}
+  private syncFountains(state:RuntimeState,d:ReturnType<typeof derive>):void{
+    if(!this.fountains||!this.level)return;
+    const sourceIds=new Set(state.flow.usedSourceIds);
+    if(state.flow.activeRoute)sourceIds.add(state.flow.activeRoute.sourceId);
+    const active:FountainSite[]=[];
+    for(const s of this.level.normalized.sources)if(sourceIds.has(s.id))active.push({id:s.id,point:this.point(s.cell),mask:s.color,source:true});
+    for(const s of this.level.normalized.sinks)if(d.canonical.sinkStates.get(s.id)?.arriving)active.push({id:s.id,point:this.point(s.cell),mask:s.required,source:false});
+    this.fountains.sync(active,this.time.value);
+  }
   setState(state:RuntimeState,syncPlayer=true):void{
     this.state=state;if(!this.level)return;
     if(this.level.definition.chapter===3)this.forestBox(state.stages.includes('box-crossing')?null:state.box===undefined?BOX_HOME:state.box);
@@ -325,12 +352,7 @@ export class CampaignScene {
     const mask=state.flow.activeRoute?d.preview.routes.get(state.flow.activeRoute.id)?.masks.at(-1)??0:0;(this.cursor.material as THREE.MeshBasicMaterial).color.setHex(FLOW_COLORS[mask]);
     this.updateRoutes();
     for(const [cell,portal]of this.portals){let water=0;for(const route of [...state.flow.committedRoutes,...(state.flow.activeRoute?[state.flow.activeRoute]:[])]){const index=route.cells.indexOf(cell);if(index>=0)water|=d.preview.routes.get(route.id)?.masks[index]??0;}const locked=portal.required.some(id=>!state.stages.includes(id));portal.label.textContent=`◇ ${portal.symbols.join(' ')}${locked?' · 锁定':''}${water?` · ${FLOW_SYMBOLS[water]}`:''}`;portal.label.style.setProperty('--marker-color',`#${FLOW_COLORS[water].toString(16)}`);(portal.mesh.material as THREE.MeshBasicMaterial).color.setHex(FLOW_COLORS[water]);}
-    const sourceIds=new Set(state.flow.usedSourceIds);
-    if(state.flow.activeRoute)sourceIds.add(state.flow.activeRoute.sourceId);
-    const active:FountainSite[]=[];
-    for(const s of this.level.normalized.sources)if(sourceIds.has(s.id))active.push({id:s.id,point:this.point(s.cell),mask:s.color,source:true});
-    for(const s of this.level.normalized.sinks)if(d.canonical.sinkStates.get(s.id)?.arriving)active.push({id:s.id,point:this.point(s.cell),mask:s.required,source:false});
-    this.fountains?.sync(active,this.time.value);
+    this.syncFountains(state,d);
     for(const binding of this.presentation?.dynamicBindings??[]){if(!binding.triggerTarget)continue;const m=binding.triggerTarget.worldMatrix,point=new THREE.Vector3(m[12]*SCALE,m[13]*SCALE,m[14]*SCALE);
       const sink=this.level.normalized.sinks.reduce((best,s)=>this.point(s.cell).distanceToSquared(point)<this.point(best.cell).distanceToSquared(point)?s:best,this.level.normalized.sinks[0]);
       const active=sink&&d.preview.sinkStates.get(sink.id)?.satisfied;
@@ -515,12 +537,16 @@ export class CampaignScene {
     this.shadowFrame++;for(const light of this.lights.children)if(light instanceof THREE.DirectionalLight){light.position.copy(this.target).add(light.userData.offset);light.target.position.copy(this.target);if(this.shadowFrame%(this.quality==='high'?2:4)===0)light.shadow.needsUpdate=true;}
     this.camera.updateMatrixWorld();
     for(const marker of this.portals.values()){const v=marker.point.clone().project(this.camera);const distant=marker.point.distanceTo(this.target)>28;marker.label.hidden=distant||v.z>1;marker.label.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px) translate(-50%,-100%)`;}
-    if(this.dialog){
-      const anchor=this.callbacks.actionAnchor,visible=!anchor.hidden&&this.player.visible&&!this.busy;
-      this.dialog.visible=visible;
-      if(visible){this.dialog.position.copy(this.player.position);this.dialog.position.y+=80*SCALE;this.dialog.rotation.y=this.time.value*Math.PI;const v=this.dialog.position.clone().project(this.camera);anchor.style.left=`${(v.x*.5+.5)*w}px`;anchor.style.top=`${(-v.y*.5+.5)*h}px`;}
-      if(this.mirrorDialog){this.mirrorDialog.visible=visible&&this.mirrorPrompt&&this.mirror.visible;this.mirrorDialog.position.copy(this.mirror.position);this.mirrorDialog.position.y+=80*SCALE;}
+    const anchor=this.callbacks.actionAnchor,visible=!anchor.hidden&&this.player.visible&&!this.busy;
+    if(this.dialog)this.dialog.visible=visible;
+    if(visible){
+      const v=this.player.position.clone();v.y+=80*SCALE;
+      if(this.dialog){this.dialog.position.copy(v);this.dialog.rotation.y=this.time.value*Math.PI;}
+      v.project(this.camera);anchor.style.left=`${(v.x*.5+.5)*w}px`;anchor.style.top=`${(-v.y*.5+.5)*h}px`;
+      if(!this.dialog&&anchor.textContent!=='◇')anchor.textContent='◇';
+      else if(this.dialog&&anchor.dataset.action==='color'&&anchor.textContent)anchor.textContent='';
     }
+    if(this.mirrorDialog){this.mirrorDialog.visible=visible&&this.mirrorPrompt&&this.mirror.visible;this.mirrorDialog.position.copy(this.mirror.position);this.mirrorDialog.position.y+=80*SCALE;}
     this.renderer.info.reset();this.effects.render(dt);if(dt>.045)this.slowFrames++;else this.slowFrames=Math.max(0,this.slowFrames-1);if(this.slowFrames>120&&this.quality==='high'){this.setQuality('standard');this.callbacks.onStatus('已自动切换标准画质，完整玩法不受影响');}
     if(dt>0)this.fps=this.fps*.95+(1/dt)*.05;if(this.time.value-this.statTime>1){this.statTime=this.time.value;const stats=this.getStats();this.callbacks.onStats?.(`${Math.round(this.fps)} FPS · ${stats.drawCalls} 次绘制 · ${(stats.triangles/1000).toFixed(0)}k 三角形 · ${stats.textures} 纹理`);}
   };
@@ -537,7 +563,7 @@ export class CampaignScene {
   private unload():void{
     this.bridge=null;
     this.batched=[];
-    this.fountains?.dispose();this.fountains=null;
+    this.fountains?.dispose();this.fountains=null;this.pendingPulse=null;
     this.scene.environment=null;this.environment?.dispose();this.environment=null;
     this.scheduled=[];this.following=null;this.cues=[];this.rig.clear();this.rigRest.clear();this.overrideIds=[];this.state=null;this.playbacks.length=0;for(const m of this.mixerList){m.stopAllAction();m.uncacheRoot(m.getRoot());}this.mixerList.length=0;this.idle=[];this.walk=[];
     this.releaseObject(this.world);this.releaseObject(this.player);this.releaseObject(this.mirror);
