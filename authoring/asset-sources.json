@@ -75,48 +75,48 @@
     "license": "original-project-public-use-unverified"
   },
   {
-    "file": "chapter1-5.png",
-    "source": "chapter1-5.png",
+    "file": "chapter1-5.webp",
+    "source": "authoring/images/campaign/chapter1-5.png",
     "license": "original-project-public-use-unverified"
   },
   {
-    "file": "chapter2-2.png",
-    "source": "chapter2-2.png",
+    "file": "chapter2-2.webp",
+    "source": "authoring/images/campaign/chapter2-2.png",
     "license": "original-project-public-use-unverified"
   },
   {
-    "file": "chapter3-2.png",
-    "source": "chapter3-2.png",
+    "file": "chapter3-2.webp",
+    "source": "authoring/images/campaign/chapter3-2.png",
     "license": "original-project-public-use-unverified"
   },
   {
-    "file": "chapter4-2.png",
-    "source": "chapter4-2.png",
+    "file": "chapter4-2.webp",
+    "source": "authoring/images/campaign/chapter4-2.png",
     "license": "original-project-public-use-unverified"
   },
   {
-    "file": "interface/signupzhengchang.png",
-    "source": "signupzhengchang.png",
+    "file": "interface/signupzhengchang.webp",
+    "source": "authoring/images/campaign/interface/signupzhengchang.png",
     "license": "original-project-public-use-unverified"
   },
   {
-    "file": "interface/replay.png",
-    "source": "replay.png",
+    "file": "interface/replay.webp",
+    "source": "authoring/images/campaign/interface/replay.png",
     "license": "original-project-public-use-unverified"
   },
   {
-    "file": "interface/select.png",
-    "source": "select.png",
+    "file": "interface/select.webp",
+    "source": "authoring/images/campaign/interface/select.png",
     "license": "original-project-public-use-unverified"
   },
   {
-    "file": "interface/set.png",
-    "source": "set.png",
+    "file": "interface/set.webp",
+    "source": "authoring/images/campaign/interface/set.png",
     "license": "original-project-public-use-unverified"
   },
   {
-    "file": "interface/next.png",
-    "source": "next.png",
+    "file": "interface/next.webp",
+    "source": "authoring/images/campaign/interface/next.png",
     "license": "original-project-public-use-unverified"
   },
   {
@@ -135,8 +135,8 @@
     "license": "original-project-public-use-unverified"
   },
   {
-    "file": "interface/Zpix.ttf",
-    "source": "Zpix.ttf",
+    "file": "interface/Zpix.woff2",
+    "source": "SolidZORO/zpix-pixel-font v1.2.1 · docs/zpix.woff2",
     "license": "original-project-public-use-unverified"
   },
   {

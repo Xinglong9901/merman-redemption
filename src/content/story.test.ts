@@ -64,19 +64,26 @@ describe('original prologue', () => {
     );
   });
 
-  it('ships only the three formally referenced letter images, byte for byte', () => {
+  it('uses compact WebP letters and preserves the original PNG artwork', () => {
     const imagePages = STORY_PAGES.filter((page) => page.image);
     expect(imagePages).toHaveLength(ORIGINAL_LETTERS.length);
     for (const expected of ORIGINAL_LETTERS) {
       const page = imagePages.find((candidate) => candidate.id === expected.id);
+      const webPath = expected.src.replace(/\.png$/, '.webp');
       expect(page?.image).toEqual({
-        src: expected.src,
+        src: webPath,
         width: expected.width,
         height: expected.height,
       });
-      const bytes = readFileSync(publicFile(expected.src));
+      const bytes = readFileSync(resolve('authoring/images', expected.src.slice('/assets/'.length)));
       expect(pngDimensions(bytes)).toEqual([expected.width, expected.height]);
       expect(createHash('sha256').update(bytes).digest('hex')).toBe(expected.sha256);
+      const web = readFileSync(publicFile(webPath));
+      expect(web.toString('ascii', 8, 16)).toBe('WEBPVP8 ');
+      expect([web.readUInt16LE(26) & 0x3fff, web.readUInt16LE(28) & 0x3fff]).toEqual([
+        expected.width, expected.height,
+      ]);
+      expect(web.length).toBeLessThan(bytes.length);
     }
     expect(STORY_PAGES.some((page) => /(?:^|\/)letter(?:4)?\.png$/.test(page.image?.src ?? ''))).toBe(false);
   });

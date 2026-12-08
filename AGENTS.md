@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 道路、泉眼、洞口与机关 | [关卡源文件](authoring/levels/) 和 [关卡编辑指南](authoring/README.md)。`src/core/engine.ts` 管颜色与路径，`src/campaign/runtime.ts` 管三维移动和关卡事件 | 改关卡源后执行 `npm run campaign:prepare`，再跑 `src/campaign/golden.test.ts` 的完整解回放 |
 | 桥、吊臂、木箱、发芽与特效 | 规则和机关条件见 `src/campaign/runtime.ts`。推箱碰撞在 `forestBox.ts`，表现和时间线绑定在 `src/render/CampaignScene.ts`，泉眼和洞口特效在 `FountainEffects.ts` | 玩到对应格子，检查首次经过、继续移动、撤销及恢复存档时的表现 |
-| 序章、关内文字和插图 | `src/content/story.ts` 控制序章。三封信的可见原文绘在 `public/assets/narrative/` 的 PNG。关内文字的源文件是 `authoring/story.json` | 从对应入口逐页点击。改动信纸原图时，同时更新文字替代说明和对应的图片回归测试 |
+| 序章、关内文字和插图 | `src/content/story.ts` 控制序章。三封信的可见原文绘在 `authoring/images/narrative/` 的 PNG。关内文字的源文件是 `authoring/story.json` | 编辑插图后执行 `python tools/prepare-images.py`。改动信纸原图时，同时更新文字替代说明和对应的图片回归测试，从入口逐页核对 |
 | 结局影片、合影、按钮和源码链接 | `src/campaign/CampaignController.ts` 的 `ending()`、`conclusion()`，以及 `src/campaign.css`。照片在 `src/content/team-photo.jpg` | 完成第五章，再通过结算页的「重看结局」复测。检查影片自然结束、逐字显示、停 1 秒、合影淡入、完整显示 5 秒后出现操作 |
 | 加载与存档 | `src/campaign/storage.ts` 负责读写和迁移，`runtime.ts` 重建状态。各关模型、贴图和音画按需加载 | 检查空存档、旧存档、刷新继续和章节重开 |
 

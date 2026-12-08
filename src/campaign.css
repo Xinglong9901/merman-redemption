@@ -1,4 +1,4 @@
-@font-face{font-family:Zpix;src:url('/assets/campaign/interface/Zpix.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Zpix;src:url('/assets/campaign/interface/Zpix.woff2') format('woff2');font-display:swap}
 .campaign-shell{min-height:0;background:#000;color:white}
 .campaign-shell::after{display:none}
 .campaign-shell [hidden]{display:none!important}
@@ -11,22 +11,22 @@
 }
 .campaign-shell .original-control:hover,.gear:hover{filter:brightness(1.35)}
 .campaign-overlay{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#000;overflow:auto}
-.scene-transition{background:transparent}
+.chapter-wait p{font-size:clamp(16px,2.4dvh,22px);color:#d6d6d6}
 .campaign-hud{position:absolute;inset:0;pointer-events:none;z-index:5}
 .campaign-hud button,.campaign-hud details,.game-settings{pointer-events:auto}
 .original-selection,.comic-page{width:min(100%,177.7778dvh);aspect-ratio:16 / 9;position:relative;margin:0}
-.selection-monitor{position:absolute;inset:0;background:url('/assets/campaign/interface/signupzhengchang.png') center/100% 100% no-repeat}
+.selection-monitor{position:absolute;inset:0;background:url('/assets/campaign/interface/signupzhengchang.webp') center/100% 100% no-repeat}
 .campaign-shell .chapter-hotspot{position:absolute;width:22.19%;height:22.22%;min-height:0;transform:translate(-50%,-50%);border-radius:0}
 .chapter-hotspot:nth-child(1){left:21.67%;top:33.43%}.chapter-hotspot:nth-child(2){left:50%;top:32.87%}.chapter-hotspot:nth-child(3){left:80.63%;top:33.43%}.chapter-hotspot:nth-child(4){left:21.30%;top:58.33%}.chapter-hotspot:nth-child(5){left:50.21%;top:58.33%}
 .chapter-hotspot:hover:enabled{box-shadow:0 0 0 2px #fff9,inset 0 0 12px #fff3}
 .journey-actions{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:.4rem}
 .journey-actions button,.story-options button{font-size:.85rem;background:#10141ae6}
 .gear,.setting-select,.setting-replay{position:absolute;transform:translate(-50%,-50%);width:max(44px,6.25vw);height:max(44px,7.4dvh)}
-.campaign-shell .gear{left:93%;top:max(26px,8.15%);background:transparent url('/assets/campaign/interface/set.png') center/100% 100% no-repeat;z-index:3}
+.campaign-shell .gear{left:93%;top:max(26px,8.15%);background:transparent url('/assets/campaign/interface/set.webp') center/100% 100% no-repeat;z-index:3}
 #settings-toggle{touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
 .gear::-webkit-details-marker{display:none}
-.campaign-shell .setting-replay{left:93%;top:max(78px,16.2%);background-image:url('/assets/campaign/interface/replay.png')}
-.campaign-shell .setting-select{left:91.7%;top:max(129px,24.1%);background-image:url('/assets/campaign/interface/select.png')}
+.campaign-shell .setting-replay{left:93%;top:max(78px,16.2%);background-image:url('/assets/campaign/interface/replay.webp')}
+.campaign-shell .setting-select{left:91.7%;top:max(129px,24.1%);background-image:url('/assets/campaign/interface/select.webp')}
 .game-settings{position:absolute;inset:0}
 #extra-controls{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));max-height:65%;max-width:min(400px,94%);overflow:auto;color:#fff;text-shadow:0 1px 4px #000}
 #extra-controls:not([open]):not(:focus-within){clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -46,7 +46,7 @@
 .story-screen #page-next{display:grid;place-items:center;width:100%;height:100%;background:none;border:0;padding:0;outline-offset:-3px}
 .story-screen #page-next:focus:not(:focus-visible){outline:0}
 .story-screen #page-next:focus-visible{outline:0}
-.story-screen #narrative-content{display:block;text-align:left;white-space:pre-wrap;font:clamp(16px,4.85dvh,42px)/2 Zpix,"SimSun",serif;color:white;animation:page-in 1s both}
+.story-screen #narrative-content{display:block;text-align:left;white-space:pre-wrap;font:clamp(16px,4.85dvh,42px)/2 Zpix,"SimSun",serif;color:white;animation:page-in .25s both}
 .monologue-surface #narrative-content{width:72%;margin-left:25%}
 .chapter-title-surface #narrative-content{text-align:center;font-size:clamp(17px,3.55dvh,36px);line-height:1.95}
 .letter-surface #narrative-content{width:min(60vw,106dvh)}
@@ -76,7 +76,7 @@
 .comic-page progress::-webkit-progress-bar{background:#999}
 .comic-page progress::-webkit-progress-value{background:white}
 .comic-page progress::-moz-progress-bar{background:white}
-.campaign-shell .comic-next{position:absolute;left:81.46%;top:83.61%;width:7.8125%;height:13.89%;transform:translate(-50%,-50%);background-image:url('/assets/campaign/interface/next.png')}
+.campaign-shell .comic-next{position:absolute;left:81.46%;top:83.61%;width:7.8125%;height:13.89%;transform:translate(-50%,-50%);background-image:url('/assets/campaign/interface/next.webp')}
 .comic-page[data-chapter="2"] .comic-next{left:91.04%;top:86.30%}
 .comic-page[data-chapter="3"] .comic-next{left:91.93%;top:85.65%}
 .comic-page[data-chapter="4"] .comic-next{left:92.34%;top:86.76%}

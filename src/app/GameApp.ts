@@ -331,7 +331,7 @@ export class GameApp {
 
       const image = document.createElement('img');
       image.className = 'guide-image';
-      image.src = page.image.src;
+      image.src = import.meta.env.BASE_URL + page.image.src.replace(/^\//, '');
       image.width = page.image.width;
       image.height = page.image.height;
       image.alt = '';
@@ -408,7 +408,7 @@ export class GameApp {
       if (!page.image) continue;
       const image = new Image();
       image.decoding = 'async';
-      image.src = page.image.src;
+      image.src = import.meta.env.BASE_URL + page.image.src.replace(/^\//, '');
       this.storyImagePreloads.push(image);
     }
   }

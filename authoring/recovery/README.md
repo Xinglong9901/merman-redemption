@@ -55,6 +55,8 @@ node "$tools\validate_hdr_environment.mjs" "$stage\art\level1-environment"
 
 先查看 `art/compression-report.json` 及 `animation/verification.json`，再将 `web-art/` 中要替换的文件与 `public/assets/campaign/` 对应位置比对。按文件复制要采用的修改，运行 `npm run campaign:prepare` 更新素材清单，再运行 `npm test -- --maxWorkers=1` 和 `npm run build`。触发条件及覆盖格在 [authoring/levels](../levels/)，第三关树动画的两次触发要分别走一遍。
 
+重导出的四张 `chapter*.png` 与 [authoring/images/campaign](../images/campaign/) 的原图比对。采用新图后，在仓库根目录运行 `python tools/prepare-images.py` 生成同名 WebP，再更新素材清单。
+
 原发行包保存运行时网格、骨骼和烘好的纹理。分层插画、原始建模工程、音轨分轨及作者的粒子编辑工程仍需原作者的源文件。网页文字、合照、序章信纸、UI、字体和手工调整的操作逻辑有各自的维护入口，见[素材与关卡说明](../README.md)。合照不会从发行包再次生成。
 
 交接核对时，五个已有压缩场景与网页 GLB 的 SHA-256 全部一致。另用原发行包重提取了六色泉水特效，图集和发射器参数均与网页逐字节相同；四个可玩章节的十个动画事件与当前在用事件逐项一致。第三关的未压缩 GLB 重新压缩后通过 glTF 校验，哈希与网页版一致。此次使用已有全量导出件核对了打包过程，未重新导出五个完整场景。

@@ -69,12 +69,21 @@ export class FountainEffects {
   }
 
   static async load(chapter:number,maxSites:number,signal?:AbortSignal):Promise<FountainEffects>{
-    const response=await fetch(catalogURL+'emitters.json',{signal});
-    if(!response.ok)throw Error('无法加载泉眼粒子配置');
-    const catalog=await response.json();
-    const atlas=await new THREE.TextureLoader().loadAsync(catalogURL+'particles.png');
-    atlas.colorSpace=THREE.SRGBColorSpace;atlas.minFilter=THREE.LinearFilter;atlas.generateMipmaps=false;
-    return new FountainEffects(atlas,catalog,chapter,maxSites);
+    const [catalog,atlas]=await Promise.allSettled([
+      fetch(catalogURL+'emitters.json',{signal}).then(response=>{
+        if(!response.ok)throw Error('无法加载泉眼粒子配置');
+        return response.json() as Promise<Record<string,Emitter[]>>;
+      }),
+      new THREE.TextureLoader().loadAsync(catalogURL+'particles.png'),
+    ]);
+    if(atlas.status==='rejected')throw atlas.reason;
+    const texture=atlas.value;
+    try{
+      signal?.throwIfAborted();
+      if(catalog.status==='rejected')throw catalog.reason;
+      texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=THREE.LinearFilter;texture.generateMipmaps=false;
+      return new FountainEffects(texture,catalog.value,chapter,maxSites);
+    }catch(error){texture.dispose();throw error;}
   }
 
   sync(sites:FountainSite[],now:number):void {

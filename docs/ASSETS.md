@@ -7,7 +7,7 @@
 | 正式关卡场景、相机、灯光或动画 | [五关运行素材](../public/assets/campaign/) 中的 `levelN.glb` 是 Meshopt 压缩的场景，`levelN.presentation.json` 记录可见性、灯光和物件绑定，`levelN.timelines.json` 记录动画。碰撞格、机关和对话的入口见[关卡编辑说明](../authoring/README.md)。 |
 | 体素模型、调色板、早期城市样片 | [77 个原始 VOX](../authoring/vox/Assets/) 可用 MagicaVoxel 编辑。[模型清单](../public/assets/vox/manifest.json) 含每个模型的原项目路径、SHA-256、稳定 ID 和对应 GLB。 |
 | 主角和动作 | [character_v1.vox](../authoring/vox/Assets/NEWcharacter/character_v1.vox) 可改体素外观。[角色动画源件](../authoring/art/character/) 包含原 Unity 项目的待机、走路、慢走三个 `.anim` 及 GUID 元数据。[角色 GLB](../public/assets/campaign/merman.glb) 包含游戏使用的蒙皮和三个同名动作，可在支持 glTF 的编辑器打开。 |
-| 序章、章间插画、结算合照 | [序章三封信与图集来源](../public/assets/narrative/)、[章间插图及界面图](../public/assets/campaign/)、[原比例团队合照](../src/content/team-photo.jpg)。按当前文件名替换，序章还需更新旁边清单里的尺寸与哈希。 |
+| 序章、章间插画、结算合照 | [序章三封信与图集来源](../authoring/images/narrative/)、[原尺寸章间插图及界面图](../authoring/images/campaign/)、[原比例团队合照](../src/content/team-photo.jpg)。编辑 PNG 后运行 `python tools/prepare-images.py`，再运行 `npm run campaign:prepare`。更换信纸原图时也要更新原图清单、剧情数据尺寸和文字替代说明。 |
 | 音乐、音效和结尾影片 | [media.json](../public/assets/campaign/media.json) 用文件名对应 18 段录音和结尾 MP4。[cues.json](../public/assets/campaign/cues.json) 记录场景触发信息。 |
 
 ## 修改一个 VOX
@@ -47,6 +47,6 @@ npm run assets:validate
 | --- | --- |
 | 团队美术、模型、文字、章间插图和结尾影片 | 原作者或团队负责人确认可共享的源件、署名和允许的范围。两份素材清单保留 `original-project-public-use-unverified`、`project-authorship-review-required` 等原有标记。 |
 | 音乐和音效 | [媒体清单](../public/assets/campaign/media.json) 的许可字段为 `unknown`。逐项确认录音制作者、素材库或来源。Satie 的曲名只能识别作品，这里使用的具体演奏和录音仍需单独核实。结尾影片内的音轨也要计入。 |
-| 像素字体 | `interface/Zpix.ttf` 是随游戏提供的完整字库。交付完整字体文件前，核对项目用途及该版本的再分发条件，并保留权利人的说明。[Zpix 作者许可页](https://github.com/SolidZORO/zpix-pixel-font#license-and-pricing) |
+| 像素字体 | [原项目 TTF](../authoring/fonts/Zpix.ttf) 与作者 v1.2.1 中的 `dist/Zpix.ttf` 一致。网页使用同一标签下作者提供的完整 [Web 字体](../public/assets/campaign/interface/Zpix.woff2)，共有 22,044 个字形。更新时采用作者发布的成品并核对项目用途与许可。作者说明禁止自行转换、修改和拆分字体。[原版 TTF](https://github.com/SolidZORO/zpix-pixel-font/blob/v1.2.1/dist/Zpix.ttf) · [原版 WOFF2](https://github.com/SolidZORO/zpix-pixel-font/blob/v1.2.1/docs/zpix.woff2) · [许可说明](https://github.com/SolidZORO/zpix-pixel-font#license-and-pricing) |
 | 拾色、连线的粒子贴图 | `flow-effects/particles.png` 的来源为 Pixel Arsenal 的 Sparkle / Nova 效果。可从团队恢复档案的 `campaign/art/flow-effects/provenance.json` 追溯。原购买方应核实可访问源素材的成员及可公开分发的形式。 |
 | 结算合照 | 分别记录摄影者的授权，以及合照成员对游戏内展示、公开仓库下载和其他用途的同意范围。照片作为独立文件维护，许可单独登记。 |

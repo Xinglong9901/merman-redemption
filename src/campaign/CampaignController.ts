@@ -8,6 +8,13 @@ import { CampaignScene,FLOW_SYMBOLS } from '../render/CampaignScene';
 import { CampaignAudio } from './audio';
 
 interface Bundle {definition:LevelDefinitionV2;story:{page:number;title:boolean;text:string}[];stageDetails:any[];overrides:any;}
+interface ChapterLoad {
+  chapter:number;
+  controller:AbortController;
+  bundle:Promise<Bundle>;
+  model:Promise<ArrayBuffer>;
+  scene?:Promise<RuntimeLevel>;
+}
 const BASE=`${import.meta.env.BASE_URL}assets/campaign/`;
 const readLocal=(key:string):string|null=>{try{return localStorage.getItem(key);}catch{return null;}};
 export class CampaignController {
@@ -22,8 +29,8 @@ export class CampaignController {
   private busy=false;
   private disposed=false;
   private generation=0;
-  private loading:AbortController|null=null;
-  private preload:{chapter:number;model:Promise<ArrayBuffer|null>}|null=null;
+  private loading:ChapterLoad|null=null;
+  private comic:HTMLImageElement|null=null;
   private toastTimer=0;
   private sequence=0;
   private resolvePages:(()=>void)|null=null;
@@ -88,7 +95,7 @@ export class CampaignController {
     this.on('portal',()=>{const edge=this.level?.definition.edges.find(e=>e.kind==='portal'&&e.from===this.state?.flow.playerCell);if(edge)void this.moveTo(edge.to);});
     window.addEventListener('keydown',this.key,{signal:this.events.signal});
     // Every accepted action is already saved. An inactive tab must not overwrite a newer journey on close/HMR.
-    window.addEventListener('storage',event=>{if(event.key!==CAMPAIGN_SAVE_KEY)return;++this.generation;this.loading?.abort();this.resolvePages?.();this.stopVideo();this.save=parseCampaign(event.newValue);this.state=null;this.level=null;this.bundle=null;this.busy=false;this.stagePlaying=false;this.audio.setPaused(true);this.menu();this.toast('另一页面更新了进度，请从选关继续最新旅途。');},{signal:this.events.signal});
+    window.addEventListener('storage',event=>{if(event.key!==CAMPAIGN_SAVE_KEY)return;++this.generation;this.resolvePages?.();this.stopVideo();this.save=parseCampaign(event.newValue);this.state=null;this.level=null;this.bundle=null;this.busy=false;this.stagePlaying=false;this.audio.setPaused(true);this.menu();this.toast('另一页面更新了进度，请从选关继续最新旅途。');},{signal:this.events.signal});
     document.addEventListener('visibilitychange',()=>{
       const ending=this.overlay.matches('.ending-surface,.conclusion-surface')&&!this.overlay.hidden;
       this.audio.setPaused(document.hidden||ending);
@@ -109,6 +116,7 @@ export class CampaignController {
   }
   private setModal(value:boolean,sceneVisible=!value):void{this.modal=value;this.overlay.hidden=!value;this.overlay.inert=!value;this.hud.inert=value;this.scene.setRendering(sceneVisible);this.toggleSettings(false);if(!value)this.scene.canvas.focus({preventScroll:true});}
   private menu():void{
+    this.cancelLoading();
     this.audio.stopEffects();
     this.overlay.removeAttribute('aria-busy');
     this.fade?.cancel();this.fade=null;
@@ -136,43 +144,89 @@ export class CampaignController {
   }
   private async prologue():Promise<void>{
     const generation=this.generation;
-    await this.showPages(STORY_PAGES,'跳过序章');if(generation!==this.generation||this.disposed)return;this.save.prologueSeen=true;this.persist();await this.enter(1,false);
+    const pages=this.showPages(STORY_PAGES,'跳过序章');
+    void this.prepareScene(this.chapterLoad(1));
+    await pages;if(generation!==this.generation||this.disposed)return;this.save.prologueSeen=true;this.persist();await this.enter(1,false);
   }
   private confirmReset(message:string):Promise<boolean>{
     const wasModal=this.modal;this.setModal(true);this.overlay.className='campaign-overlay';this.overlay.innerHTML='<article class="conclusion-card"><h2>重新出发？</h2><p id="reset-description"></p><div class="menu-primary"><button id="reset-cancel">保留进度</button><button id="reset-confirm" class="primary-button">确认重新开始</button></div></article>';this.el('reset-description').textContent=message;
     return new Promise(resolve=>{this.el('reset-cancel').onclick=()=>{if(wasModal)this.menu();else this.setModal(false);resolve(false);};this.el('reset-confirm').onclick=()=>{this.setModal(false);resolve(true);};this.el('reset-cancel').focus();});
   }
-  private async enter(chapter:number,resume:boolean):Promise<void>{
-    if(!this.modal){this.overlay.className='campaign-overlay scene-transition';this.overlay.replaceChildren();}
-    const generation=++this.generation;this.loading?.abort();this.loading=new AbortController();this.busy=true;this.setModal(true);this.hud.hidden=true;
-    this.audio.stopEffects();
-    // Hold the selection, letter or comic until the next original chapter card is ready.
-    this.overlay.inert=true;
+  private cancelLoading():void{
+    this.loading?.controller.abort();
+    this.loading=null;
+    this.comic=null;
+  }
+  private chapterLoad(chapter:number):ChapterLoad{
+    if(this.loading?.chapter===chapter)return this.loading;
+    this.loading?.controller.abort();
+    const controller=new AbortController(), {signal}=controller;
+    const read=async(extension:string)=>{
+      const response=await fetch(`${BASE}level${chapter}.${extension}`,{signal});
+      if(!response.ok)throw Error(`第${chapter}章资源读取失败（${response.status}）`);
+      return response;
+    };
+    const bundle=read('json').then(response=>response.json() as Promise<Bundle>);
+    const model=read('glb').then(response=>response.arrayBuffer());
+    // These requests can settle during the preceding story, before enter() observes them.
+    void bundle.catch(()=>{});void model.catch(()=>{});
+    return this.loading={chapter,controller,bundle,model};
+  }
+  private prepareScene(load:ChapterLoad):Promise<RuntimeLevel>{
+    if(!load.scene){
+      load.scene=load.bundle.then(async bundle=>{
+        const {signal}=load.controller;
+        signal.throwIfAborted();
+        const level=normalizeGraph(bundle.definition);
+        await this.scene.load(level,load.model,signal);
+        signal.throwIfAborted();
+        this.scene.applyOverrides(bundle.overrides);
+        this.scene.finalizeStatics();
+        return level;
+      });
+      void load.scene.catch(()=>{});
+    }
+    return load.scene;
+  }
+  private showChapterWait(chapter:number):void{
+    this.overlay.className='campaign-overlay chapter-wait';
     this.overlay.setAttribute('aria-busy','true');
+    this.overlay.innerHTML=`<p role="status">正在进入第 ${chapter} 章…</p>`;
+  }
+  private async enter(chapter:number,resume:boolean):Promise<void>{
+    const generation=++this.generation;
+    this.busy=true;this.setModal(true);this.hud.hidden=true;this.audio.stopEffects();
+    this.bundle=null;this.level=null;this.state=null;this.comic=null;
+    this.showChapterWait(chapter);
+    const load=this.chapterLoad(chapter);
     try{
-      const response=await fetch(`${BASE}level${chapter}.json`,{signal:this.loading.signal});if(!response.ok)throw Error(`关卡读取失败：${response.status}`);const bundle=await response.json() as Bundle;
-      const level=normalizeGraph(bundle.definition);
-      const model=this.preload?.chapter===chapter?await this.preload.model:null;
+      const scene=this.prepareScene(load);
+      const bundle=await load.bundle;
       if(generation!==this.generation||this.disposed)return;
-      this.preload=null;await this.scene.load(level,model);
+      const title=bundle.story.find(page=>page.title);
+      let titleDismissed:Promise<void>|undefined;
+      if(!resume&&title){
+        this.overlay.removeAttribute('aria-busy');
+        titleDismissed=this.textPages([title.text],'进入关卡').then(()=>{
+          if(this.loading===load&&generation===this.generation)this.showChapterWait(chapter);
+        });
+      }
+      const [level]=await Promise.all([scene,titleDismissed]);
       if(generation!==this.generation||this.disposed)return;
+      this.loading=null;
       this.bundle=bundle;this.level=level;
       const saved=this.save.levels[level.definition.id];
       this.state=resume&&saved?.revision===level.definition.revision?restoreRuntime(level,saved.state):null;
       if(!this.state&&resume&&chapter===1)this.state=migrateFirstLevel(level,readLocal(OLD_SAVE_KEY));
       this.state??=initialRuntime(level);const resumed=reduceRuntime(level,this.state,{type:'Resume'});if(resumed.ok)this.state=resumed.state;this.save.current=chapter;this.busy=false;this.hud.hidden=false;
-      this.scene.applyOverrides(bundle.overrides);
-      this.scene.finalizeStatics();
       this.scene.restoreMechanisms(this.state);this.scene.setState(this.state);this.update();this.persist();void this.audio.chapter(chapter);
       this.overlay.removeAttribute('aria-busy');
-      const title=bundle.story.find(s=>s.title);
-      if(!resume&&title)await this.textPages([title.text],'进入关卡');
-      if(generation!==this.generation||this.disposed||!this.state)return;
       this.setModal(false);
-      if(!resume&&!matchMedia('(prefers-reduced-motion: reduce)').matches)this.scene.canvas.animate([{opacity:0},{opacity:1}],{duration:3000});
+      if(!resume&&!matchMedia('(prefers-reduced-motion: reduce)').matches)this.scene.canvas.animate([{opacity:0},{opacity:1}],{duration:350});
+      if(chapter===4)this.comicImage(4);
       if(this.state.pending)await this.handle({type:'cue',id:this.state.pending});
       else if(this.state.flow.phase==='victory')await this.finishChapter();
-    }catch(error){if(generation!==this.generation||this.disposed)return;this.busy=false;this.setModal(true);this.overlay.removeAttribute('aria-busy');this.overlay.className='campaign-overlay';this.overlay.innerHTML='<article class="loading-card"><h2>场景暂时没有加载成功</h2><p id="load-error"></p><button id="load-retry" class="primary-button">重试这一关</button><button id="load-menu">返回选关</button></article>';this.el('load-error').textContent=error instanceof Error?error.message:'请检查网络连接';this.el('load-retry').onclick=()=>void this.enter(chapter,resume);this.el('load-menu').onclick=()=>this.menu();}
+    }catch(error){if(generation!==this.generation||this.disposed)return;this.cancelLoading();this.resolvePages?.();this.busy=false;this.setModal(true);this.overlay.removeAttribute('aria-busy');this.overlay.className='campaign-overlay';this.overlay.innerHTML='<article class="loading-card"><h2>场景暂时没有加载成功</h2><p id="load-error"></p><button id="load-retry" class="primary-button">重试这一关</button><button id="load-menu">返回选关</button></article>';this.el('load-error').textContent=error instanceof Error?error.message:'请检查网络连接';this.el('load-retry').onclick=()=>void this.enter(chapter,resume);this.el('load-menu').onclick=()=>this.menu();}
   }
   private async moveTo(to:string):Promise<void>{
     if(!this.level||!this.state||this.busy||this.modal||this.level.definition.completion==='exhibit')return;
@@ -224,6 +278,10 @@ export class CampaignController {
     if(!this.state||!this.level||this.stagePlaying)return;this.stagePlaying=true;this.busy=true;this.scene.setEnabled(false);this.update();
     const generation=this.generation,chapter=this.level.definition.chapter,stage=this.level.definition.stages.find(s=>s.id===id)!,detail=this.bundle?.stageDetails.find(s=>s.id===id);
     try{
+      if(detail?.endsLevel&&chapter<CHAPTERS.length){
+        this.comicImage(chapter);
+        this.chapterLoad(chapter+1);
+      }
       const duration=detail?.seconds??(id==='final-offering'?8:id==='restoration'?8:1.2);
       const dialogues:Promise<void>[]=[];const requested=new Set<number>();
       const narrate=(page:number)=>{if(generation!==this.generation||this.disposed||requested.has(page))return;requested.add(page);dialogues.push(this.dialogue(page,(id==='restoration'&&chapter===2)||(id==='green-tree')?4:page));};
@@ -233,7 +291,7 @@ export class CampaignController {
       await movie;if(generation!==this.generation)return;
       if(detail?.endsLevel){
         if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-          this.fade=this.scene.canvas.animate([{opacity:1},{opacity:0}],{duration:3000,fill:'forwards'});
+          this.fade=this.scene.canvas.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'});
           try{await this.fade.finished;}catch{}
         }
         if(generation!==this.generation||this.disposed)return;
@@ -252,29 +310,29 @@ export class CampaignController {
     this.save.unlocked=Math.min(5,Math.max(this.save.unlocked,chapter+1));this.persist();
     this.fade?.cancel();this.fade=null;
     if(chapter===5){await this.ending();return;}
-    await this.showChapterCut(chapter);
+    this.showChapterCut(chapter);
   }
-  private async showChapterCut(chapter:number):Promise<void>{
+  private comicImage(chapter:number):HTMLImageElement{
+    if(this.comic?.dataset.chapter===String(chapter))return this.comic;
+    const image=new Image();
+    image.dataset.chapter=String(chapter);
+    image.fetchPriority='high';image.decoding='async';
+    image.alt=`第${chapter}章原版过场插画`;
+    image.src=BASE+(chapter===1?'chapter1-5.webp':`chapter${chapter}-2.webp`);
+    void image.decode().catch(()=>{});
+    return this.comic=image;
+  }
+  private showChapterCut(chapter:number):void{
     this.setModal(true);this.overlay.className='campaign-overlay chapter-cut';
-    const image=chapter===1?'chapter1-5.png':`chapter${chapter}-2.png`;
-    this.overlay.innerHTML=`<article class="comic-page" data-chapter="${chapter}"><img src="${BASE}${image}" alt="第${chapter}章原版过场插画"><progress id="chapter-loading" aria-label="下一章模型加载进度" max="1" value="0"></progress><button id="next-chapter" class="original-control comic-next" aria-label="前往${CHAPTERS[chapter].title}" hidden></button></article>`;
+    const image=this.comicImage(chapter);
+    this.overlay.innerHTML=`<article class="comic-page" data-chapter="${chapter}"><progress id="chapter-loading" aria-label="下一章准备中"></progress><button id="next-chapter" class="original-control comic-next" aria-label="前往${CHAPTERS[chapter].title}"></button></article>`;
     const next=this.el<HTMLButtonElement>('next-chapter'),bar=this.el<HTMLProgressElement>('chapter-loading');
-    const chapterModel=this.preloadModel(chapter+1,bar,this.loading?.signal);
-    this.preload={chapter:chapter+1,model:chapterModel};
-    next.onclick=()=>void this.enter(chapter+1,false);void this.audio.cut(chapter);
-    await chapterModel;if(!next.isConnected||this.disposed)return;
-    next.hidden=false;next.focus({preventScroll:true});
-  }
-  private async preloadModel(chapter:number,bar:HTMLProgressElement,signal?:AbortSignal):Promise<ArrayBuffer|null>{
-    try{
-      const response=await fetch(`${BASE}level${chapter}.glb`,{signal});
-      if(!response.ok)return null;
-      const total=Number(response.headers.get('content-length'));
-      if(!total||!response.body){bar.removeAttribute('value');return await response.arrayBuffer();}
-      const reader=response.body.getReader(),chunks:Uint8Array<ArrayBuffer>[]=[];let loaded=0;
-      while(true){const {value,done}=await reader.read();if(done)break;chunks.push(value);loaded+=value.length;bar.value=Math.min(.99,loaded/total);}
-      return await new Blob(chunks).arrayBuffer();
-    }catch{return null;}finally{bar.value=1;}
+    bar.before(image);
+    next.onclick=()=>void this.enter(chapter+1,false);
+    next.focus({preventScroll:true});
+    void this.audio.cut(chapter);
+    const ready=()=>{bar.value=1;};
+    void this.prepareScene(this.chapterLoad(chapter+1)).then(ready,()=>{bar.hidden=true;});
   }
   private async ending():Promise<void>{
     const generation=this.generation;
@@ -353,6 +411,14 @@ export class CampaignController {
   private help():Promise<void>{if(this.busy)return Promise.resolve();const generation=this.generation;return this.showPages(TUTORIAL_PAGES,'返回游戏').then(()=>{if(generation===this.generation&&!this.disposed)this.setModal(false);});}
   private showPages(pages:readonly StoryPage[],skip:string,subtitle=false):Promise<void>{
     if(!pages.length)return Promise.resolve();this.resolvePages?.();const sequence=++this.sequence;this.setModal(true,subtitle);let index=0,last=-Infinity,leaving=false;
+    let upcoming:HTMLImageElement|undefined;
+    const pageImage=(page:StoryPage)=>{
+      const src=import.meta.env.BASE_URL+page.image!.src.replace(/^\//,'');
+      if(upcoming?.getAttribute('src')===src)return upcoming;
+      const image=new Image();image.alt=page.body;image.draggable=false;
+      image.decoding='async';image.src=src;
+      return upcoming=image;
+    };
     return new Promise(resolve=>{
       const finish=()=>{if(sequence!==this.sequence||!this.resolvePages)return;this.pageKey=null;this.resolvePages=null;if(subtitle&&!this.disposed)this.setModal(false);resolve();};this.resolvePages=finish;
       const draw=()=>{const page=pages[index];const title=page.body.trimStart().startsWith('【');
@@ -361,12 +427,20 @@ export class CampaignController {
         if(cityLetter)this.overlay.classList.add('city-letter');
         if(subtitle&&this.level?.definition.chapter===5)this.overlay.classList.add('truth-subtitle');
         this.overlay.innerHTML=`<article class="narrative-sheet"><button id="page-next" aria-label="继续"><span id="narrative-content"></span></button></article><details class="story-options"><summary class="gear" aria-label="旁白设置"></summary><button id="page-back" ${index===0?'disabled':''}>上一页</button><button id="page-skip">${skip}</button></details>`;
-        const content=this.el('narrative-content');if(page.image){const image=new Image();image.src=import.meta.env.BASE_URL+page.image.src.replace(/^\//,'');image.alt=page.body;image.draggable=false;image.onerror=()=>{content.textContent=page.body;};content.append(image);}else this.richText(content,page.body,true);
+        const content=this.el('narrative-content');
+        if(page.image){
+          const image=pageImage(page);
+          const fallback=()=>{content.textContent=page.body;};
+          image.onerror=fallback;content.append(image);
+          if(image.complete&&!image.naturalWidth)fallback();
+        }else this.richText(content,page.body,true);
+        const nextImage=pages[index+1];
+        if(nextImage?.image)void pageImage(nextImage).decode().catch(()=>{});
         this.el('page-next').setAttribute('aria-label',page.body+'，点击继续');
         const reveal=subtitle&&!cityLetter?this.typeLines(content):null;
         const next=async()=>{const now=performance.now();if(leaving||now-last<170)return;last=now;if(reveal?.())return;
           if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(title||subtitle||page.id.startsWith('prologue-'))){
-            leaving=true;try{await content.animate([{opacity:1},{opacity:0}],{duration:subtitle?500:1000,fill:'forwards'}).finished;}catch{}leaving=false;
+            leaving=true;try{await content.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'}).finished;}catch{}leaving=false;
             if(sequence!==this.sequence||!this.resolvePages||this.disposed)return;
           }
           if(++index>=pages.length)finish();else draw();};
@@ -427,5 +501,5 @@ export class CampaignController {
   }
   private toast(text:string):void{const el=this.el('campaign-toast');el.textContent=text;el.classList.add('is-visible');clearTimeout(this.toastTimer);this.toastTimer=window.setTimeout(()=>el.classList.remove('is-visible'),3500);}
   private stopVideo():void{const video=this.root.querySelector<HTMLVideoElement>('#ending-video');if(video){video.onended=null;video.onerror=null;video.pause();video.removeAttribute('src');video.load();}}
-  dispose():void{if(this.disposed)return;this.disposed=true;++this.generation;this.loading?.abort();this.events.abort();this.resolvePages?.();this.fade?.cancel();this.stopVideo();this.scene.dispose();this.audio.dispose();clearTimeout(this.toastTimer);}
+  dispose():void{if(this.disposed)return;this.disposed=true;++this.generation;this.cancelLoading();this.events.abort();this.resolvePages?.();this.fade?.cancel();this.stopVideo();this.scene.dispose();this.audio.dispose();clearTimeout(this.toastTimer);}
 }

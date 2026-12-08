@@ -63,7 +63,7 @@ export const STORY_PAGES: readonly StoryPage[] = [
     body: '此地是色彩破碎之地，\n\n沉睡的王国在等待彩虹之泉的复原，\n\n破碎重圆，则山河重现。',
     surface: 'letter',
     image: {
-      src: '/assets/narrative/prologue-letter-01.png',
+      src: '/assets/narrative/prologue-letter-01.webp',
       width: 995,
       height: 644,
     },
@@ -75,7 +75,7 @@ export const STORY_PAGES: readonly StoryPage[] = [
     body: '彩虹泉的后人，\n\n请铭记能量修复的秘密，\n\n这是唤醒星球的指引。',
     surface: 'letter',
     image: {
-      src: '/assets/narrative/prologue-letter-02.png',
+      src: '/assets/narrative/prologue-letter-02.webp',
       width: 997,
       height: 646,
     },
@@ -87,7 +87,7 @@ export const STORY_PAGES: readonly StoryPage[] = [
     body: '当逃逸的霍乱被未亡人弥补，\n\n破碎的真相就藏在河流终结之处。\n\n能量的恢复需要生命的献祭，\n\n这里是前人最后的叮咛……',
     surface: 'letter',
     image: {
-      src: '/assets/narrative/prologue-letter-03.png',
+      src: '/assets/narrative/prologue-letter-03.webp',
       width: 1100,
       height: 712,
     },
